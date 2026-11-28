@@ -112,6 +112,7 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
     # 资源绝对路径
     html = html.replace('href="style.css"', 'href="/style.css"')
     html = html.replace('src="i18n.js"', 'src="/i18n.js"').replace('src="app.js"', 'src="/app.js"')
+    html = html.replace('src="baidu-tongji.js"', 'src="/baidu-tongji.js"')
     # body 属性
     html = html.replace("<body>", '<body data-page="%s" data-steel="%s">' % (path.replace("/", "-"), key), 1)
     # 导航 active：steel 子项

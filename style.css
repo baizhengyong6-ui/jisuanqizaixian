@@ -553,11 +553,17 @@
     width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;
   }
   .tf-close:hover{background:rgba(255,255,255,.16);}
+  .tf-badge{
+    display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;
+    font-size:11px;font-weight:600;color:#6ee7b7;
+    background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);
+  }
   .tf-notice{
     margin:10px 0 16px;padding:9px 12px;border-radius:10px;font-size:11.5px;
     color:var(--text-muted);background:rgba(111,157,255,.10);
     border-left:3px solid var(--op-color);
   }
+  .tf-empty{font-size:11.5px;color:var(--text-muted);margin:4px 0;}
   .tf-panel h3{font-size:13px;margin:18px 0 8px;color:var(--nav-active-color);}
   .tf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:4px;}
   .tf-kpi{

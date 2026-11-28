@@ -1,0 +1,4 @@
+{
+  "provider": "",
+  "note": "真实数据待接入：在 .env 配置 BAIDU_TONGJI_SITE_ID 与 BAIDU_TONGJI_TOKEN 后运行 python tools/fetch_baidu_traffic.py"
+}

@@ -317,6 +317,7 @@ def make_page(path, title, desc, keywords, h1, lead, formulas, example, active_v
     # 资源路径改绝对（子目录页面）
     html = html.replace('href="style.css"', 'href="/style.css"')
     html = html.replace('src="i18n.js"', 'src="/i18n.js"').replace('src="app.js"', 'src="/app.js"')
+    html = html.replace('src="baidu-tongji.js"', 'src="/baidu-tongji.js"')
     # body 属性
     attrs = 'data-page="%s"' % path.replace('/','-')
     if sub: attrs += ' data-sub="%s"' % sub
