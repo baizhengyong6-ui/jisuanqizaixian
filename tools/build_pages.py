@@ -16,7 +16,8 @@ _m = re.search(r'<!-- site-index:start -->.*?<!-- site-index:end -->', home, fla
 SITE_INDEX = _m.group(0) if _m else ''
 SUB_FOOTER = ('<footer class="seo-content">\n' + SITE_INDEX +
               '\n  <p class="seo-copy">© 工程计算工具箱 · 免费在线科学、工程、材料与几何计算工具 · '
-              '<a href="/">返回首页</a></p></footer>')
+              '<a href="/">返回首页</a> · '
+              '<a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p></footer>')
 
 with io.open(r"C:\Users\b\WorkBuddy\2026-11-23-20-52-24\geo_data.json", encoding="utf-8") as f:
     geo = json.load(f)
