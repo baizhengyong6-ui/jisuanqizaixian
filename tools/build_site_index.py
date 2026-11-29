@@ -4,10 +4,14 @@
 同时支持语言切换时索引文本随 data-en 切换。幂等：已有标记块则整体替换。
 英文几何名 / 字段 / 结果标签从 i18n.js 的 en 段自动提取。
 """
-import io, json, os, re
+import io, json, os, re, sys
 
-ROOT = r"C:\Users\b\WorkBuddy\2026-11-23-20-52-24\scientific-calculator"
-GEO_JSON = r"C:\Users\b\WorkBuddy\2026-11-23-20-52-24\geo_data.json"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import seo_common
+
+GEO_JSON = os.path.join(HERE, "geo_data.json")
 
 
 def load_i18n_blocks():
@@ -30,18 +34,7 @@ def en_of(zh_text):
     return EN_I18N.get(zh_text)
 
 
-GEO_SLUG = {
-    'cone_sa': 'cone-surface-area', 'frustum_sa': 'frustum-surface-area', 'cone_vol': 'cone-volume',
-    'frustum_vol': 'frustum-volume', 'cyl_lateral': 'cylinder-lateral-area', 'cyl_sa': 'cylinder-surface-area',
-    'cyl_vol': 'cylinder-volume', 'cuboid_vol': 'cuboid-volume', 'cuboid_sa': 'cuboid-surface-area',
-    'cube_vol': 'cube-volume', 'cube_sa': 'cube-surface-area', 'sector_area': 'sector-area',
-    'sector_perim': 'sector-perimeter', 'annulus_area': 'annulus-area', 'circle_area': 'circle-area',
-    'circle_perim': 'circle-circumference', 'trapezoid_area': 'trapezoid-area',
-    'trapezoid_perim': 'trapezoid-perimeter', 'rhombus_area': 'rhombus-area', 'rhombus_perim': 'rhombus-perimeter',
-    'para_perim': 'parallelogram-perimeter', 'para_area': 'parallelogram-area', 'tri_area': 'triangle-area',
-    'tri_perim': 'triangle-perimeter', 'square_perim': 'square-perimeter', 'square_area': 'square-area',
-    'rect_calc': 'rectangle-calculator', 'rect_area': 'rectangle-area', 'rect_perim': 'rectangle-perimeter',
-}
+GEO_SLUG = seo_common.GEO_SLUG
 
 ENG = [("/engineering/unit-conversion/", "工程单位换算器（长度 / 力 / 应力 / 力矩）",
         "Engineering unit converter (length / force / stress / moment)"),
@@ -93,8 +86,13 @@ def build_block():
     geo_items = []
     for g in geo:
         en_name = EN_I18N.get("geo." + g["id"], g["name"])
-        geo_items.append(("/geometry/%s/" % GEO_SLUG.get(g["id"], g["id"]),
-                          "%s在线计算" % g["name"], "%s calculator" % en_name))
+        zh_name = g["name"]
+        zh_label = zh_name if zh_name.endswith("计算") or zh_name.endswith("计算器") else ("%s在线计算" % zh_name)
+        en_base = re.sub(r"\s*calculator$", "", en_name, flags=re.I).strip() or en_name
+        en_label = en_base if en_name.lower().endswith("calculator") else ("%s calculator" % en_name)
+        if not en_label.lower().endswith("calculator"):
+            en_label = en_base + " calculator"
+        geo_items.append(("/geometry/%s/" % GEO_SLUG.get(g["id"], g["id"]), zh_label, en_label))
     total = 1 + len(ENG) + len(MAT) + len(geo_items) + len(STEEL)
 
     parts = []

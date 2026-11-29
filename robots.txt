@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /tools/
 Disallow: /.edgeone/
 
 Sitemap: https://engcalculator.work/sitemap.xml

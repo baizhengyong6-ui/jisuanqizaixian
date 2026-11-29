@@ -5,10 +5,13 @@
 /geometry/t-beam-size-list/  剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性
 复用 index.html 模板；body[data-steel] 隐藏四视图，注入数据表组件 + 文档区。
 """
-import os, re, json, io
+import os, re, json, io, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import seo_common
+
 BASE = "https://engcalculator.work"
 
 with io.open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
@@ -89,26 +92,11 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
     html = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % esc(desc), html, count=1)
     html = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % canonical, html, count=1)
     html = re.sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % esc(title), html, count=1)
-    html = re.sub(r'<meta name="twitter:description" content="[^"]*">', '<meta property="og:description" content="%s">' % esc(desc), html, count=1)
-    # JSON-LD
+    html = re.sub(r'<meta name="twitter:description" content="[^"]*">',
+                  '<meta name="twitter:description" content="%s">' % esc(desc), html, count=1)
+    # JSON-LD（FAQ 在文档区拼好后写入；先占位，下面补）
     crumbs = [("首页", "/"), ("几何计算器", "/geometry/"), (h1, "/" + path + "/")]
     crumbs_en = [("Home", "/"), ("Geometry Calculator", "/geometry/"), (h1_en or h1, "/" + path + "/")]
-    ld = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {"@type": "WebApplication", "name": h1, "url": canonical, "description": desc,
-             "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (Web Browser)",
-             "inLanguage": ["zh-CN", "zh-TW", "en"], "isAccessibleForFree": True,
-             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
-             "featureList": kw},
-            {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u}
-                for i, (n, u) in enumerate(crumbs)]},
-        ],
-    }
-    ld_json = json.dumps(ld, ensure_ascii=False, indent=2)
-    html = re.sub(r'<script type="application/ld\+json">.*?</script>',
-                  '<script type="application/ld+json">\n%s\n</script>' % ld_json, html, count=1, flags=re.S)
     # 资源绝对路径
     html = html.replace('href="style.css"', 'href="/style.css"')
     html = html.replace('src="i18n.js"', 'src="/i18n.js"').replace('src="app.js"', 'src="/app.js"')
@@ -161,27 +149,53 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
         body=table_body(key),
         note_zh=note_zh, note_en=note_en)
 
+    faqs = seo_common.build_faqs(formulas, example_rows, formulas_en, example_en)
+    links = seo_common.related_for(path)
+    tip_zh = (tip or "") + seo_common.DISCLAIMER_ZH
+    tip_en = (tip_en or tip or "") + " " + seo_common.DISCLAIMER_EN
     article = """<article class="tool-doc doc-lang-zh">
-  <nav class="doc-crumb">%(crumb)s</nav>
+  <nav class="doc-crumb" aria-label="breadcrumb">%(crumb)s</nav>
   <h1>%(h1)s</h1>
   <p class="doc-lead">%(lead)s</p>
   <section class="doc-sec"><h2>计算公式</h2><ul class="doc-formulas">%(f)s</ul></section>
   <section class="doc-sec"><h2>计算示例</h2><table class="doc-example">%(e)s</table></section>
+  %(faq)s
+  %(rel)s
   <p class="doc-tip">%(tip)s</p>
-</article>""" % dict(crumb=crumb_html, h1=esc(h1), lead=esc(lead), f=f_html, e=ex_html, tip=esc(tip))
+</article>""" % dict(crumb=crumb_html, h1=esc(h1), lead=esc(lead), f=f_html, e=ex_html,
+                     faq=seo_common.faq_html(faqs, "zh"), rel=seo_common.related_html(links, "zh"),
+                     tip=esc(tip_zh))
 
     if h1_en:
         f_html_en = "".join("<li><b>%s</b><span>%s</span></li>" % (esc(k2), esc(v2)) for k2, v2 in formulas_en)
         ex_html_en = "".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(k2), esc(v2)) for k2, v2 in example_en)
         crumb_html_en = " › ".join('<a href="%s">%s</a>' % (u, esc(n)) for n, u in crumbs_en)
         article += """<article class="tool-doc doc-lang-en">
-  <nav class="doc-crumb">%(crumb)s</nav>
+  <nav class="doc-crumb" aria-label="breadcrumb">%(crumb)s</nav>
   <h1>%(h1)s</h1>
   <p class="doc-lead">%(lead)s</p>
   <section class="doc-sec"><h2>Formulas</h2><ul class="doc-formulas">%(f)s</ul></section>
   <section class="doc-sec"><h2>Worked example</h2><table class="doc-example">%(e)s</table></section>
+  %(faq)s
+  %(rel)s
   <p class="doc-tip">%(tip)s</p>
-</article>""" % dict(crumb=crumb_html_en, h1=esc(h1_en), lead=esc(lead_en), f=f_html_en, e=ex_html_en, tip=esc(tip_en or tip))
+</article>""" % dict(crumb=crumb_html_en, h1=esc(h1_en), lead=esc(lead_en), f=f_html_en, e=ex_html_en,
+                     faq=seo_common.faq_html(faqs, "en"), rel=seo_common.related_html(links, "en"),
+                     tip=esc(tip_en))
+
+    ld = seo_common.ld_graph(h1, canonical, desc, kw, crumbs, faqs)
+    ld_json = json.dumps(ld, ensure_ascii=False, indent=2)
+    html = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                  '<script type="application/ld+json">\n%s\n</script>' % ld_json, html, count=1, flags=re.S)
+    title_en = (h1_en or h1) + " - Engineering Calculator Toolbox"
+    desc_en = lead_en or desc
+    seo = seo_common.seo_json(title, desc, title_en, desc_en)
+    html = re.sub(r'(<script type="application/json" id="seo-i18n">).*?(</script>)',
+                  lambda m: m.group(1) + seo + m.group(2), html, count=1, flags=re.S)
+    site_m = re.search(r'<!-- site-index:start -->.*?<!-- site-index:end -->', home, flags=re.S)
+    if site_m:
+        html = re.sub(r'<footer class="seo-content">.*?</footer>',
+                      lambda m: seo_common.sub_footer(site_m.group(0)), html, count=1, flags=re.S)
 
     mark_toggle_en = ('<label class="steel-mark-toggle"><input type="checkbox" id="steelMarkOnly">'
                       '<span data-zh="仅显示 △ 基准规格" data-en="Show only △ preferred sizes">仅显示 △ 基准规格</span></label>') if has_mark else ""

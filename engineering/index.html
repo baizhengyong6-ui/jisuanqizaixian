@@ -6,14 +6,14 @@
 <title>工程计算器 - 工程计算工具箱</title>
 <meta name="description" content="免费在线工程计算器，包含单位换算、截面几何特性、简支梁均布荷载与构件应力验算，附公式与算例。">
 <meta name="keywords" content="工程计算器,单位换算,截面特性,简支梁计算,应力验算">
-<meta name="author" content="工程计算工具箱">
+<meta name="author" content="鑫垚设计">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="theme-color" content="#6366f1">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://engcalculator.work/engineering/">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="工程计算工具箱">
 <meta property="og:title" content="工程计算器 - 工程计算工具箱">
@@ -41,7 +41,6 @@
       "operatingSystem": "Any (Web Browser)",
       "inLanguage": [
         "zh-CN",
-        "zh-TW",
         "en"
       ],
       "isAccessibleForFree": true,
@@ -50,7 +49,28 @@
         "price": "0",
         "priceCurrency": "CNY"
       },
-      "featureList": "工程计算器,单位换算,截面特性,简支梁计算,应力验算"
+      "featureList": "工程计算器,单位换算,截面特性,简支梁计算,应力验算",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "工程计算工具箱",
+        "url": "https://engcalculator.work/"
+      },
+      "publisher": {
+        "@id": "https://engcalculator.work/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://engcalculator.work/#organization",
+      "name": "鑫垚设计",
+      "legalName": "聊城鑫垚建筑设计有限公司",
+      "url": "https://engcalculator.work/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://engcalculator.work/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -68,10 +88,40 @@
           "item": "https://engcalculator.work/engineering/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这个栏目里有哪些工具？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分类工具：单位换算、截面几何特性、简支梁均布荷载、应力验算。每项都有独立网址，可从本页或页脚索引进入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "结果可以直接用于施工图或正式计算书吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "输入的数会上传到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。数值在您的浏览器里计算，不会提交到本站服务器。本机 localStorage 只保留语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。"
+          }
+        }
+      ]
     }
   ]
 }
 </script>
+<script type="application/json" id="seo-i18n">{"zh":{"title":"工程计算器 - 工程计算工具箱","description":"免费在线工程计算器，包含单位换算、截面几何特性、简支梁均布荷载与构件应力验算，附公式与算例。"},"en":{"title":"Engineering Calculator - Engineering Calculator Toolbox","description":"This category contains: Unit Converter, Section Properties, Simply Supported Beam (uniform load) and Stress Check. Open a tool from the side navigation or from the site index below."}}</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body data-page="engineering">
@@ -308,20 +358,24 @@
 
     <!-- 说明文档区：置于计算器下方，计算器功能优先展示 -->
     <article class="tool-doc doc-lang-zh">
-  <nav class="doc-crumb"><a href="/">首页</a> › <a href="/engineering/">工程计算器</a></nav>
+  <nav class="doc-crumb" aria-label="breadcrumb"><a href="/">首页</a> › <a href="/engineering/">工程计算器</a></nav>
   <h1>工程计算器</h1>
   <p class="doc-lead">本分类包含：单位换算、截面几何特性、简支梁均布荷载、应力验算。可通过左侧导航或下方全站索引进入对应工具页面。</p>
   <section class="doc-sec"><h2>计算公式</h2><ul class="doc-formulas"><li><b>分类工具</b><span>单位换算、截面几何特性、简支梁均布荷载、应力验算</span></li></ul></section>
   <section class="doc-sec"><h2>计算示例</h2><table class="doc-example"><tr><th>使用说明</th><td>选择上方任一工具进入独立页面</td></tr><tr><th>提示</th><td>所有计算在本地浏览器完成，数据不上传</td></tr></table></section>
-  <p class="doc-tip">以上结果由本页计算器实时生成，修改参数即可查看对应计算过程。所有计算均在浏览器本地完成，数据不上传服务器。</p>
+  <section class="doc-sec doc-faq"><h2>常见问题</h2><h3>这个栏目里有哪些工具？</h3><p>分类工具：单位换算、截面几何特性、简支梁均布荷载、应力验算。每项都有独立网址，可从本页或页脚索引进入。</p><h3>结果可以直接用于施工图或正式计算书吗？</h3><p>本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p><h3>输入的数会上传到服务器吗？</h3><p>不会。数值在您的浏览器里计算，不会提交到本站服务器。本机 localStorage 只保留语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。</p></section>
+  <section class="doc-sec doc-related"><h2>相关工具</h2><ul><li><a href="/engineering/unit-conversion/">单位换算</a></li><li><a href="/engineering/section-properties/">截面几何特性</a></li><li><a href="/engineering/simply-supported-beam/">简支梁均布荷载</a></li><li><a href="/engineering/stress-check/">应力验算</a></li><li><a href="/">返回首页</a></li></ul></section>
+  <p class="doc-tip">以上结果由本页计算器实时生成，修改参数即可查看对应计算过程。所有计算均在浏览器本地完成，数据不上传服务器。本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p>
 </article>
 <article class="tool-doc doc-lang-en">
-  <nav class="doc-crumb"><a href="/">Home</a> › <a href="/engineering/">Engineering Calculator</a></nav>
+  <nav class="doc-crumb" aria-label="breadcrumb"><a href="/">Home</a> › <a href="/engineering/">Engineering Calculator</a></nav>
   <h1>Engineering Calculator</h1>
   <p class="doc-lead">This category contains: Unit Converter, Section Properties, Simply Supported Beam (uniform load) and Stress Check. Open a tool from the side navigation or from the site index below.</p>
   <section class="doc-sec"><h2>Formulas</h2><ul class="doc-formulas"><li><b>Tools in this category</b><span>Unit Converter, Section Properties, Simply Supported Beam, Stress Check</span></li></ul></section>
   <section class="doc-sec"><h2>Worked example</h2><table class="doc-example"><tr><th>How to use</th><td>Open any tool above for its dedicated page</td></tr><tr><th>Note</th><td>All calculations run locally in your browser — no data is uploaded</td></tr></table></section>
-  <p class="doc-tip">Results are generated live by the on-page calculator; adjust the parameters to see the full working. All calculations run locally in your browser — no data is uploaded.</p>
+  <section class="doc-sec doc-faq"><h2>FAQ</h2><h3>Which tools are in this section?</h3><p>Tools in this category: Unit Converter, Section Properties, Simply Supported Beam, Stress Check. Each tool has its own URL, linked from this page and the site index.</p><h3>Can the result go straight into drawings or a formal calculation report?</h3><p>Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p><h3>Are the numbers I type uploaded?</h3><p>No. Numbers are calculated in your browser and are not submitted to this site's server. localStorage on this device keeps only language, theme, scientific-calculator history, the last geometry item, and a local visit log for the stats dialog.</p></section>
+  <section class="doc-sec doc-related"><h2>Related tools</h2><ul><li><a href="/engineering/unit-conversion/">Unit Converter</a></li><li><a href="/engineering/section-properties/">Section Properties</a></li><li><a href="/engineering/simply-supported-beam/">Simply Supported Beam</a></li><li><a href="/engineering/stress-check/">Stress Check</a></li><li><a href="/">Back to home</a></li></ul></section>
+  <p class="doc-tip">Results are generated live by the on-page calculator; adjust the parameters to see the full working. All calculations run locally in your browser — no data is uploaded. Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p>
 </article>
   </main>
 </div>
@@ -384,7 +438,7 @@
         <li><a href="/geometry/triangle-perimeter/" data-zh="三角形周长在线计算" data-en="Triangle perimeter calculator">三角形周长在线计算</a></li>
         <li><a href="/geometry/square-perimeter/" data-zh="正方形周长在线计算" data-en="Square perimeter calculator">正方形周长在线计算</a></li>
         <li><a href="/geometry/square-area/" data-zh="正方形面积在线计算" data-en="Square area calculator">正方形面积在线计算</a></li>
-        <li><a href="/geometry/rectangle-calculator/" data-zh="矩形计算器在线计算" data-en="Rectangle calculator calculator">矩形计算器在线计算</a></li>
+        <li><a href="/geometry/rectangle-calculator/" data-zh="矩形计算器" data-en="Rectangle calculator">矩形计算器</a></li>
         <li><a href="/geometry/rectangle-area/" data-zh="长方形面积在线计算" data-en="Rectangle area calculator">长方形面积在线计算</a></li>
         <li><a href="/geometry/rectangle-perimeter/" data-zh="长方形周长在线计算" data-en="Rectangle perimeter calculator">长方形周长在线计算</a></li>
       </ul>
@@ -400,7 +454,7 @@
   </div>
 </section>
 <!-- site-index:end -->
-  <p class="seo-copy">© 工程计算工具箱 · 免费在线科学、工程、材料与几何计算工具 · <a href="/">返回首页</a> · <a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p></footer>
+  <p class="seo-copy">© <a href="/about/">聊城鑫垚建筑设计有限公司</a>（鑫垚设计） · 工程计算工具箱 · <a href="/">返回首页</a> · <a href="/about/">关于</a> · <a href="/privacy/">隐私说明</a> · <a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p></footer>
 <script>
 var _hmt = _hmt || [];
 (function() {

@@ -195,7 +195,7 @@
       else{ el.textContent=txt; }
     });
     document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
-    document.documentElement.lang=lang;
+    document.documentElement.lang=(lang==='zh')?'zh-CN':(lang||'zh-CN');
     const meta=META.find(m=>m.code===lang);
     document.documentElement.dir=(meta&&meta.rtl)?'rtl':'ltr';
     // 动态文案区
@@ -655,7 +655,8 @@
     }
     let ratio='—';
     const fv=parseFloat(f);
-    if(!isNaN(fv)) ratio='L/'+nfmt(4000/fv,0);
+    // 挠度比用实际跨度：L 为米，挠度为毫米，得到 L/n，不再写死 4000 mm
+    if(!isNaN(fv)&&fv>0) ratio='L/'+nfmt((L*1000)/fv,0);
     else ratio=t('eng.beam.needEI');
     box.innerHTML=rowsHTML([[t('eng.beam.M'),nfmt(M,3)+' kN·m'],[t('eng.beam.V'),nfmt(V,3)+' kN'],[t('eng.beam.f'),f],[t('eng.beam.ratio'),ratio]]);
   }
@@ -1125,9 +1126,37 @@
   });
   document.getElementById('geoCalc').addEventListener('click',calcGeo);
   document.getElementById('geoClear').addEventListener('click',clearGeo);
+  function setMeta(attr, key, val){
+    const el=document.querySelector('meta['+attr+'="'+key+'"]');
+    if(el) el.setAttribute('content', val);
+  }
+  // 语言切换时同步 title / description / html lang。规范网址不变，不写入 ?lang=。
+  function applySeoHead(){
+    const node=document.getElementById('seo-i18n');
+    if(!node) return;
+    let pack; try{ pack=JSON.parse(node.textContent); }catch(e){ return; }
+    const useZh=(lang||'zh').indexOf('zh')===0;
+    const block=useZh ? (pack.zh||pack.en) : (pack.en||pack.zh);
+    if(!block) return;
+    if(block.title){
+      document.title=block.title;
+      setMeta('property','og:title',block.title);
+      setMeta('name','twitter:title',block.title);
+    }
+    if(block.description){
+      setMeta('name','description',block.description);
+      setMeta('property','og:description',block.description);
+      setMeta('name','twitter:description',block.description);
+    }
+    setMeta('property','og:locale', lang==='zh-TW' ? 'zh_TW' : (useZh ? 'zh_CN' : 'en_US'));
+  }
+  function isLikelyBot(){
+    return /bot|crawler|spider|slurp|bingpreview|googlebot|baiduspider|yandex|duckduckbot|bytespider|sogou|360spider|petalbot|applebot/i.test(navigator.userAgent||'');
+  }
   // 语言切换时重建几何下拉、字段与按钮导航：并入 applyLang
   const _applyLang=applyLang;
   applyLang=function(){ _applyLang();
+    applySeoHead();
     // 静态双语内容（data-zh / data-en）随语言切换：中文系语言显示中文，其余显示英文
     const isZh=((lang||'zh').indexOf('zh')===0);
     document.querySelectorAll('[data-en]').forEach(el=>{
@@ -1144,5 +1173,6 @@
   /* ==================== 启动 ==================== */
   render();
   applyLang();
-  if(!urlLangLocked) detectLangByIP().then(l=>{ if(l!==lang) setLang(l); }).catch(()=>{});
+  // 爬虫保持 HTML 里的简体中文规范页；只有真人访客才按 IP / 浏览器语言切换
+  if(!urlLangLocked && !isLikelyBot()) detectLangByIP().then(l=>{ if(l!==lang) setLang(l); }).catch(()=>{});
 })();
