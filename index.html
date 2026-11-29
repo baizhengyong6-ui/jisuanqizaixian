@@ -6,14 +6,14 @@
 <title>在线工程计算工具箱 - 科学计算器 | 工程计算器 | 材料计算器 | 几何计算器 | 型钢规格表</title>
 <meta name="description" content="免费在线工程计算工具箱，集成科学计算器、工程计算器、材料计算器与几何计算器，以及 H型钢、HK型钢、剖分T型钢规格表（GB/T 11263—2024）共 39 项功能。支持三角函数、单位换算、截面特性、简支梁、钢材理论重量、密度换算、圆锥圆台圆柱面积体积计算，无需安装，打开即用。">
 <meta name="keywords" content="在线计算器,在线工程计算器,科学计算器,工程计算器,材料计算器,几何计算器,钢材重量计算,截面特性计算,简支梁计算,圆台体积计算,圆锥表面积计算,单位换算,密度换算,免费计算工具">
-<meta name="author" content="工程计算工具箱">
+<meta name="author" content="鑫垚设计">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="theme-color" content="#6366f1">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://engcalculator.work/">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="工程计算工具箱">
 <meta property="og:title" content="在线工程计算工具箱 - 科学/工程/材料/几何计算器">
@@ -41,24 +41,44 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (Web Browser)",
       "browserRequirements": "需要启用 JavaScript 的现代浏览器",
-      "inLanguage": ["zh-CN", "zh-TW", "en"],
+      "inLanguage": ["zh-CN", "en"],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
       "featureList": "科学计算器,工程计算器,材料计算器,几何计算器,单位换算,截面几何特性,简支梁计算,应力验算,钢材理论重量,密度重量体积换算,圆锥表面积,圆台体积,圆柱体积,扇形面积",
-      "publisher": { "@type": "Organization", "name": "工程计算工具箱" }
+      "publisher": { "@id": "https://engcalculator.work/#organization" }
     },
     {
       "@type": "WebSite",
       "name": "工程计算工具箱",
       "url": "https://engcalculator.work/",
-      "inLanguage": "zh-CN"
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://engcalculator.work/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://engcalculator.work/#organization",
+      "name": "鑫垚设计",
+      "legalName": "聊城鑫垚建筑设计有限公司",
+      "url": "https://engcalculator.work/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://engcalculator.work/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://engcalculator.work/" }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {"@type":"Question","name":"这个在线计算器需要付费吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。工程计算工具箱所有功能免费开放，无需注册账号，打开网页即可使用。"}},
-        {"@type":"Question","name":"计算数据会上传或保存吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有计算都在浏览器本地执行，输入的数据不会发送到服务器，仅语言与主题偏好保存在本机。"}},
-        {"@type":"Question","name":"支持哪些语言？","acceptedAnswer":{"@type":"Answer","text":"支持简体中文、繁体中文、英文、日语、韩语、德语、法语、西班牙语、葡萄牙语、俄语、印地语、阿拉伯语等 21 种语言，可按 IP 自动选择。"}},
+        {"@type":"Question","name":"计算数据会上传或保存吗？","acceptedAnswer":{"@type":"Answer","text":"计算在浏览器本地执行，输入不会提交到本站服务器。本机 localStorage 会保留语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。说明见隐私页。"}},
+        {"@type":"Question","name":"支持哪些语言？","acceptedAnswer":{"@type":"Answer","text":"规范收录页为简体中文。界面可在浏览器内切换简体中文、繁体中文、英文等 21 种界面语言，偏好只保存在本机；切换语言不改变网址，也不把 ?lang= 当作独立页面。"}},
         {"@type":"Question","name":"几何计算的单位是什么？","acceptedAnswer":{"@type":"Answer","text":"长度单位为毫米（mm），面积为平方毫米（mm²），体积为立方毫米（mm³），周长为毫米（mm）。"}},
         {"@type":"Question","name":"可以在手机上使用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。页面采用响应式设计，在手机、平板和电脑上都能正常使用。"}},
         {"@type":"Question","name":"圆台体积如何计算？","acceptedAnswer":{"@type":"Answer","text":"圆台体积公式为 V = ⅓πh(r² + rR + R²)，r 为上底半径、R 为下底半径、h 为高。"}}
@@ -67,6 +87,7 @@
   ]
 }
 </script>
+<script type="application/json" id="seo-i18n">{"zh":{"title":"在线工程计算工具箱 - 科学计算器 | 工程计算器 | 材料计算器 | 几何计算器 | 型钢规格表","description":"免费在线工程计算工具箱，集成科学计算器、工程计算器、材料计算器与几何计算器，以及 H型钢、HK型钢、剖分T型钢规格表（GB/T 11263—2024）共 39 项功能。支持三角函数、单位换算、截面特性、简支梁、钢材理论重量、密度换算、圆锥圆台圆柱面积体积计算，无需安装，打开即用。"},"en":{"title":"Online Engineering Calculator Toolbox | Scientific, Engineering, Materials, Geometry and Steel Tables","description":"Free online engineering calculators: scientific calculator, unit conversion, section properties, simply supported beams, steel theoretical weight, density conversion and geometry. Calculations run locally in your browser."}}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -315,7 +336,15 @@
         <tr><th>简支梁</th><td>q=10 kN/m、L=6 m → 最大弯矩 M = 45 kN·m</td></tr>
         <tr><th>钢材重量</th><td>厚 10 mm、面积 2 m² 钢板 → 157 kg</td></tr>
       </table></section>
-      <p class="doc-tip">上述结果由本站计算器实时生成；进入各工具独立页面可修改参数并查看完整计算过程。</p>
+      <section class="doc-sec doc-related"><h2>常用工具</h2><ul>
+        <li><a href="/scientific/">科学计算器</a></li>
+        <li><a href="/engineering/simply-supported-beam/">简支梁均布荷载</a></li>
+        <li><a href="/engineering/section-properties/">截面几何特性</a></li>
+        <li><a href="/materials/steel-weight/">钢材理论重量</a></li>
+        <li><a href="/geometry/">几何计算器</a></li>
+        <li><a href="/geometry/h-beam-size-list/">H型钢规格表</a></li>
+      </ul></section>
+      <p class="doc-tip">上述结果由本站计算器实时生成；进入各工具独立页面可修改参数并查看完整计算过程。本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p>
     </article>
     <article class="tool-doc doc-lang-en">
       <h1>Online Engineering Calculator Toolbox</h1>
@@ -330,7 +359,15 @@
         <tr><th>Beam</th><td>q=10 kN/m, L=6 m → max bending moment M = 45 kN·m</td></tr>
         <tr><th>Steel plate</th><td>10 mm thick, 2 m² → 157 kg</td></tr>
       </table></section>
-      <p class="doc-tip">Results above are generated live by the on-page calculators; open each tool's page to adjust parameters and see the full working.</p>
+      <section class="doc-sec doc-related"><h2>Common tools</h2><ul>
+        <li><a href="/scientific/">Scientific Calculator</a></li>
+        <li><a href="/engineering/simply-supported-beam/">Simply Supported Beam</a></li>
+        <li><a href="/engineering/section-properties/">Section Properties</a></li>
+        <li><a href="/materials/steel-weight/">Steel Theoretical Weight</a></li>
+        <li><a href="/geometry/">Geometry Calculator</a></li>
+        <li><a href="/geometry/h-beam-size-list/">H-beam Size List</a></li>
+      </ul></section>
+      <p class="doc-tip">Results above are generated live by the on-page calculators; open each tool's page to adjust parameters and see the full working. Results are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p>
     </article>
   </main>
 </div>
@@ -339,7 +376,7 @@
 <footer class="seo-content">
   <section class="seo-sec">
     <h2 data-zh="关于工程计算工具箱" data-en="About Engineering Calculator Toolbox">关于工程计算工具箱</h2>
-    <p data-zh="工程计算工具箱是一个免费在线计算平台，把工程设计与日常工作常用的计算工具整合在一个页面里，无需安装软件、无需注册，打开浏览器即可使用。工具箱支持简体中文、繁体中文、英文等 21 种语言，并可根据访问者 IP 自动切换；支持深色与浅色主题，适配电脑和手机屏幕。" data-en="Engineering Calculator Toolbox is a free online calculation platform that brings the calculation tools used in engineering design and daily work together on one page — no software to install, no registration, just open your browser. It supports 21 languages including Simplified Chinese, Traditional Chinese and English, switches automatically by visitor IP, offers dark and light themes, and adapts to desktop and mobile screens.">工程计算工具箱是一个免费在线计算平台，把工程设计与日常工作常用的计算工具整合在一个页面里，无需安装软件、无需注册，打开浏览器即可使用。工具箱支持简体中文、繁体中文、英文等 21 种语言，并可根据访问者 IP 自动切换；支持深色与浅色主题，适配电脑和手机屏幕。</p>
+    <p data-zh="工程计算工具箱由聊城鑫垚建筑设计有限公司（鑫垚设计）维护，是一个免费在线计算平台。科学计算、工程计算、材料计算、几何计算和型钢规格表各自有独立网址，无需安装软件、无需注册。界面可切换简体中文、繁体中文、英文等 21 种界面语言，规范收录页为简体中文，切换语言不改变网址。支持深色与浅色主题，适配电脑和手机屏幕。" data-en="Engineering Calculator Toolbox is maintained by 聊城鑫垚建筑设计有限公司 (鑫垚设计). Scientific, engineering, materials and geometry tools, plus steel section tables, each have their own URL — no software to install, no registration. The interface can switch among 21 languages; the canonical page is Simplified Chinese and switching language does not change the URL. Dark and light themes, desktop and mobile.">工程计算工具箱由聊城鑫垚建筑设计有限公司（鑫垚设计）维护，是一个免费在线计算平台。科学计算、工程计算、材料计算、几何计算和型钢规格表各自有独立网址，无需安装软件、无需注册。界面可切换简体中文、繁体中文、英文等 21 种界面语言，规范收录页为简体中文，切换语言不改变网址。支持深色与浅色主题，适配电脑和手机屏幕。</p>
     <p data-zh="所有计算均在本地浏览器中完成，输入数据不会上传到服务器，适合工程师、设计师、施工人员、学生以及需要在现场快速核算的工程人员使用。" data-en="All calculations run locally in your browser; no input data is uploaded to any server. It is built for engineers, designers, site staff, students and anyone who needs quick verification on the job.">所有计算均在本地浏览器中完成，输入数据不会上传到服务器，适合工程师、设计师、施工人员、学生以及需要在现场快速核算的工程人员使用。</p>
   </section>
 
@@ -347,19 +384,19 @@
     <h2 data-zh="四大计算模块" data-en="Four Calculation Modules">四大计算模块</h2>
     <div class="seo-grid">
       <article>
-        <h3 data-zh="科学计算器" data-en="Scientific Calculator">科学计算器</h3>
+        <h3><a href="/scientific/" data-zh="科学计算器" data-en="Scientific Calculator">科学计算器</a></h3>
         <p data-zh="支持四则运算、括号、幂运算、阶乘、百分号与隐式乘法，内置正弦、余弦、正切及反三角函数、对数、自然对数与平方根，可切换角度制 DEG 与弧度制 RAD，支持 π、e、ANS 常量、表达式历史记录与键盘输入。回车计算时自动补全未闭合的右括号。" data-en="Arithmetic, brackets, powers, factorials, percent and implicit multiplication; built-in sine, cosine, tangent and inverse trigonometric functions, logarithms, natural log and square root; DEG/RAD switching; constants π, e and ANS; expression history and keyboard input. Pressing Enter auto-closes unbalanced brackets.">支持四则运算、括号、幂运算、阶乘、百分号与隐式乘法，内置正弦、余弦、正切及反三角函数、对数、自然对数与平方根，可切换角度制 DEG 与弧度制 RAD，支持 π、e、ANS 常量、表达式历史记录与键盘输入。回车计算时自动补全未闭合的右括号。</p>
       </article>
       <article>
-        <h3 data-zh="工程计算器" data-en="Engineering Calculator">工程计算器</h3>
+        <h3><a href="/engineering/" data-zh="工程计算器" data-en="Engineering Calculator">工程计算器</a></h3>
         <p data-zh="提供长度、力、应力、力矩、质量、功与功率等单位换算；矩形、圆形、环形截面的面积、惯性矩、截面模量与回转半径计算；简支梁均布荷载下的弯矩、剪力与挠度计算；以及轴心受力与受弯构件的应力验算。" data-en="Unit conversion for length, force, stress, moment, mass, work and power; area, second moment, section modulus and radius of gyration for rectangular, circular and annular sections; bending moment, shear force and deflection of simply supported beams under uniform load; and axial/bending stress checks.">提供长度、力、应力、力矩、质量、功与功率等单位换算；矩形、圆形、环形截面的面积、惯性矩、截面模量与回转半径计算；简支梁均布荷载下的弯矩、剪力与挠度计算；以及轴心受力与受弯构件的应力验算。</p>
       </article>
       <article>
-        <h3 data-zh="材料计算器" data-en="Materials Calculator">材料计算器</h3>
+        <h3><a href="/materials/" data-zh="材料计算器" data-en="Materials Calculator">材料计算器</a></h3>
         <p data-zh="计算钢板、钢筋、钢管、角钢、槽钢、工字钢等常用钢材的理论重量；提供常见材料的密度查询，支持由体积计算重量、由重量反算体积，覆盖 12 种常用工程材料，密度单位为吨每立方米。" data-en="Theoretical weight of steel plates, bars, pipes, angles, channels and I-beams; density lookup for common materials with weight-from-volume and volume-from-weight conversion across 12 engineering materials in t/m³.">计算钢板、钢筋、钢管、角钢、槽钢、工字钢等常用钢材的理论重量；提供常见材料的密度查询，支持由体积计算重量、由重量反算体积，覆盖 12 种常用工程材料，密度单位为吨每立方米。</p>
       </article>
       <article>
-        <h3 data-zh="几何计算器" data-en="Geometry Calculator">几何计算器</h3>
+        <h3><a href="/geometry/" data-zh="几何计算器" data-en="Geometry Calculator">几何计算器</a></h3>
         <p data-zh="包含 29 项常用几何计算：圆锥表面积、圆台表面积、圆锥体积、圆台体积、圆柱侧面积、圆柱表面积、圆柱体积、长方体体积与表面积、正方体体积与表面积、扇形面积与周长、环形面积、圆形面积与周长、梯形面积与周长、菱形面积与周长、平行四边形面积与周长、三角形面积与周长、正方形面积与周长、矩形与长方形面积及周长。每项均配有标注参数位置的几何示意图。" data-en="29 common geometry calculations: cone and frustum surface area, cone and frustum volume, cylinder lateral/surface area and volume, cuboid and cube volume and surface area, sector area and perimeter, annulus area, circle area and circumference, trapezoid, rhombus, parallelogram, triangle, square and rectangle area and perimeter. Each comes with a diagram marking the required parameters.">包含 29 项常用几何计算：圆锥表面积、圆台表面积、圆锥体积、圆台体积、圆柱侧面积、圆柱表面积、圆柱体积、长方体体积与表面积、正方体体积与表面积、扇形面积与周长、环形面积、圆形面积与周长、梯形面积与周长、菱形面积与周长、平行四边形面积与周长、三角形面积与周长、正方形面积与周长、矩形与长方形面积及周长。每项均配有标注参数位置的几何示意图。</p>
       </article>
     </div>
@@ -371,9 +408,9 @@
       <h3 data-zh="这个在线计算器需要付费吗？" data-en="Is this online calculator free to use?">这个在线计算器需要付费吗？</h3>
       <p data-zh="不需要。工程计算工具箱所有功能免费开放，无需注册账号，打开网页即可使用。" data-en="No. Every tool is free and open — no account needed, just open the page.">不需要。工程计算工具箱所有功能免费开放，无需注册账号，打开网页即可使用。</p>
       <h3 data-zh="计算数据会上传或保存吗？" data-en="Are my inputs uploaded or stored anywhere?">计算数据会上传或保存吗？</h3>
-      <p data-zh="不会。所有计算都在您的浏览器本地执行，输入的数据不会发送到服务器。仅语言与主题偏好会保存在本机浏览器中。" data-en="No. All calculations run locally in your browser and inputs are never sent to a server. Only your language and theme preferences are saved on your device.">不会。所有计算都在您的浏览器本地执行，输入的数据不会发送到服务器。仅语言与主题偏好会保存在本机浏览器中。</p>
+      <p data-zh="计算在浏览器本地执行，输入不会提交到本站服务器。本机只会记住语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。详见页脚的隐私说明。" data-en="Calculations run locally in your browser and inputs are not submitted to this site's server. This device only keeps language, theme, scientific-calculator history, the last geometry item, and a local visit log for the stats dialog. See the privacy note in the footer.">计算在浏览器本地执行，输入不会提交到本站服务器。本机只会记住语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。详见页脚的隐私说明。</p>
       <h3 data-zh="支持哪些语言？" data-en="Which languages are supported?">支持哪些语言？</h3>
-      <p data-zh="支持简体中文、繁体中文、英文、日语、韩语、德语、法语、西班牙语、葡萄牙语、俄语、印地语、阿拉伯语等 21 种语言，首次访问会根据 IP 自动选择，也可以手动切换。" data-en="21 languages including Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, Portuguese, Russian, Hindi and Arabic. The language is auto-selected by IP on first visit and can be switched manually.">支持简体中文、繁体中文、英文、日语、韩语、德语、法语、西班牙语、葡萄牙语、俄语、印地语、阿拉伯语等 21 种语言，首次访问会根据 IP 自动选择，也可以手动切换。</p>
+      <p data-zh="规范收录页为简体中文。界面可在浏览器内切换简体中文、繁体中文、英文等 21 种界面语言，偏好只保存在本机；切换语言不改变网址，也不把 ?lang= 当作独立页面。" data-en="The canonical page is Simplified Chinese. The interface can switch among 21 languages in the browser and the choice stays on this device. Switching language does not change the URL, and ?lang= is not a separate page.">规范收录页为简体中文。界面可在浏览器内切换简体中文、繁体中文、英文等 21 种界面语言，偏好只保存在本机；切换语言不改变网址，也不把 ?lang= 当作独立页面。</p>
       <h3 data-zh="几何计算的单位是什么？" data-en="What units does the geometry calculator use?">几何计算的单位是什么？</h3>
       <p data-zh="长度单位统一为毫米（mm），面积结果为平方毫米（mm²），体积结果为立方毫米（mm³），周长结果为毫米（mm）。" data-en="Lengths are in millimetres (mm), areas in square millimetres (mm²), volumes in cubic millimetres (mm³) and perimeters in millimetres (mm).">长度单位统一为毫米（mm），面积结果为平方毫米（mm²），体积结果为立方毫米（mm³），周长结果为毫米（mm）。</p>
       <h3 data-zh="可以在手机上使用吗？" data-en="Can I use it on a mobile phone?">可以在手机上使用吗？</h3>
@@ -438,7 +475,7 @@
         <li><a href="/geometry/triangle-perimeter/" data-zh="三角形周长在线计算" data-en="Triangle perimeter calculator">三角形周长在线计算</a></li>
         <li><a href="/geometry/square-perimeter/" data-zh="正方形周长在线计算" data-en="Square perimeter calculator">正方形周长在线计算</a></li>
         <li><a href="/geometry/square-area/" data-zh="正方形面积在线计算" data-en="Square area calculator">正方形面积在线计算</a></li>
-        <li><a href="/geometry/rectangle-calculator/" data-zh="矩形计算器在线计算" data-en="Rectangle calculator calculator">矩形计算器在线计算</a></li>
+        <li><a href="/geometry/rectangle-calculator/" data-zh="矩形计算器" data-en="Rectangle calculator">矩形计算器</a></li>
         <li><a href="/geometry/rectangle-area/" data-zh="长方形面积在线计算" data-en="Rectangle area calculator">长方形面积在线计算</a></li>
         <li><a href="/geometry/rectangle-perimeter/" data-zh="长方形周长在线计算" data-en="Rectangle perimeter calculator">长方形周长在线计算</a></li>
       </ul>
@@ -454,7 +491,7 @@
   </div>
 </section>
 <!-- site-index:end -->
-  <p class="seo-copy">© 工程计算工具箱 · 免费在线科学、工程、材料与几何计算工具 · <a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p>
+  <p class="seo-copy">© <a href="/about/">聊城鑫垚建筑设计有限公司</a>（鑫垚设计） · 工程计算工具箱 · <a href="/about/">关于</a> · <a href="/privacy/">隐私说明</a> · <a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p>
 </footer>
 <script>
 var _hmt = _hmt || [];

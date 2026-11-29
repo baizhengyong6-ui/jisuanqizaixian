@@ -432,6 +432,26 @@
   .doc-example th{background:var(--display-bg);color:var(--text);width:110px;white-space:nowrap;}
   .doc-example td{color:var(--text-muted);}
   .doc-tip{font-size:11px;color:var(--text-muted);line-height:1.6;margin:4px 0 14px;}
+  .doc-faq h3{font-size:13px;color:var(--text);margin:10px 0 4px;font-weight:650;}
+  .doc-faq p{font-size:12.5px;line-height:1.7;color:var(--text-muted);margin:0 0 8px;}
+  .doc-related ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;margin:0;padding:0;}
+  .doc-related li{font-size:12.5px;line-height:1.6;}
+  .doc-related a{color:var(--op-color);text-decoration:none;border-bottom:1px solid transparent;}
+  .doc-related a:hover{border-bottom-color:var(--op-color);}
+  .legal-wrap{width:100%;max-width:820px;}
+  .legal-top{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;margin-bottom:18px;}
+  .legal-top nav{display:flex;flex-wrap:wrap;gap:12px 16px;font-size:13px;}
+  .legal-top a{color:var(--op-color);text-decoration:none;}
+  .legal-card{
+    width:100%;background:var(--card);border:1px solid var(--card-border);
+    border-radius:18px;padding:26px 28px 22px;box-shadow:var(--shadow);
+  }
+  .legal-card h1{font-size:26px;line-height:1.35;margin:8px 0 12px;color:var(--text);}
+  .legal-card h2{font-size:16px;margin:18px 0 8px;color:var(--op-color);}
+  .legal-card p,.legal-card li{font-size:14px;line-height:1.75;color:var(--text);margin-bottom:8px;}
+  .legal-card ul{padding-left:1.2em;margin:0 0 8px;}
+  .legal-card a{color:var(--op-color);}
+  .legal-card .doc-crumb{margin-bottom:8px;}
   /* 子工具页：只显示目标卡片 */
   body[data-sub="eng-unit"] #view-eng .card:not(:first-child),
   body[data-sub="eng-sec"] #view-eng .card:not(:nth-child(2)),

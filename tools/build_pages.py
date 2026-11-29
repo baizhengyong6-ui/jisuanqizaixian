@@ -3,9 +3,13 @@
 每个页面：独立 head meta、可见 H1、公式说明、算例；复用完整 app DOM 保证功能不破坏。
 通过 body[data-sub] + CSS 只展示当前工具卡片；data-geo-item 用于几何子项预选。
 """
-import os, re, json, io
+import os, re, json, io, sys
 
-ROOT = r"C:\Users\b\WorkBuddy\2026-11-23-20-52-24\scientific-calculator"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import seo_common
+
 BASE = "https://engcalculator.work"
 
 with io.open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
@@ -14,12 +18,9 @@ with io.open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
 # 全站工具索引块（首页页脚内，供爬虫从任意子页走遍全站）；子页页脚保留该块
 _m = re.search(r'<!-- site-index:start -->.*?<!-- site-index:end -->', home, flags=re.S)
 SITE_INDEX = _m.group(0) if _m else ''
-SUB_FOOTER = ('<footer class="seo-content">\n' + SITE_INDEX +
-              '\n  <p class="seo-copy">© 工程计算工具箱 · 免费在线科学、工程、材料与几何计算工具 · '
-              '<a href="/">返回首页</a> · '
-              '<a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p></footer>')
+SUB_FOOTER = seo_common.sub_footer(SITE_INDEX)
 
-with io.open(r"C:\Users\b\WorkBuddy\2026-11-23-20-52-24\geo_data.json", encoding="utf-8") as f:
+with io.open(os.path.join(HERE, "geo_data.json"), encoding="utf-8") as f:
     geo = json.load(f)
 
 # ---------- 工具定义 ----------
@@ -102,7 +103,7 @@ TOOLS = [
          example=[("输入", "q=10 kN/m，L=6 m，E=206 GPa，I=1×10⁸ mm⁴"),
                   ("最大弯矩", "10×6²/8 = 45 kN·m"),
                   ("最大剪力", "10×6/2 = 30 kN"),
-                  ("跨中挠度", "约 8.8 mm（满足 L/400=15 mm）")],
+                  ("跨中挠度", "8.192 mm（小于参考限值 L/400 = 15 mm）")],
          nameen="Simply Supported Beam",
          h1en="Simply Supported Beam Calculator (Uniform Load)",
          leaden="Estimate the internal forces and deflection of a simply supported beam under a uniformly distributed load; the reference deflection limit is L/400.",
@@ -113,7 +114,7 @@ TOOLS = [
          exampleen=[("Input", "q=10 kN/m, L=6 m, E=206 GPa, I=1×10⁸ mm⁴"),
                     ("Max moment", "10×6²/8 = 45 kN·m"),
                     ("Max shear", "10×6/2 = 30 kN"),
-                    ("Deflection", "≈ 8.8 mm (within L/400 = 15 mm)")]),
+                    ("Deflection", "8.192 mm (below the L/400 = 15 mm reference limit)")]),
 
     dict(path="engineering/stress-check", view="view-eng", sub="eng-stress", nav="eng",
          name="应力验算", kw="应力验算,轴心受力,受弯应力,正应力计算,钢结构应力",
@@ -214,19 +215,7 @@ TOOLS = [
                     ("Units", "length mm, volume mm³")]),
 ]
 
-# 几何 29 项 slug
-GEO_SLUG = {
-    "cone_sa":"cone-surface-area","frustum_sa":"frustum-surface-area","cone_vol":"cone-volume",
-    "frustum_vol":"frustum-volume","cyl_lateral":"cylinder-lateral-area","cyl_sa":"cylinder-surface-area",
-    "cyl_vol":"cylinder-volume","cuboid_vol":"cuboid-volume","cuboid_sa":"cuboid-surface-area",
-    "cube_vol":"cube-volume","cube_sa":"cube-surface-area","sector_area":"sector-area",
-    "sector_perim":"sector-perimeter","annulus_area":"annulus-area","circle_area":"circle-area",
-    "circle_perim":"circle-circumference","trapezoid_area":"trapezoid-area","trapezoid_perim":"trapezoid-perimeter",
-    "rhombus_area":"rhombus-area","rhombus_perim":"rhombus-perimeter","para_perim":"parallelogram-perimeter",
-    "para_area":"parallelogram-area","tri_area":"triangle-area","tri_perim":"triangle-perimeter",
-    "square_perim":"square-perimeter","square_area":"square-area","rect_calc":"rectangle-calculator",
-    "rect_area":"rectangle-area","rect_perim":"rectangle-perimeter",
-}
+GEO_SLUG = seo_common.GEO_SLUG
 
 # ---------- i18n：zh/en 词条（供静态内容生成英文副本） ----------
 def _load_i18n_blocks():
@@ -252,38 +241,50 @@ def fmt_num(x):
         return s or "0"
     return str(x)
 
-def build_article(h1, lead, formulas, example, crumbs,
+def build_article(h1, lead, formulas, example, crumbs, path,
                   h1_en=None, lead_en=None, formulas_en=None, example_en=None, crumbs_en=None):
+    faqs = seo_common.build_faqs(formulas, example, formulas_en, example_en)
+    links = seo_common.related_for(path)
     def _one(h1_, lead_, formulas_, example_, crumbs_, lang_cls):
+        zh = lang_cls == "doc-lang-zh"
         crumb_html = " › ".join('<a href="%s">%s</a>' % (u, esc(n)) for n, u in crumbs_)
         frows = "".join("<li><b>%s</b><span>%s</span></li>" % (esc(k), esc(v)) for k, v in formulas_)
         erows = "".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(k), esc(v)) for k, v in example_)
         tip = ("以上结果由本页计算器实时生成，修改参数即可查看对应计算过程。所有计算均在浏览器本地完成，数据不上传服务器。"
-               if lang_cls == "doc-lang-zh" else
-               "Results are generated live by the on-page calculator; adjust the parameters to see the full working. All calculations run locally in your browser — no data is uploaded.")
-        sec_f = "计算公式" if lang_cls == "doc-lang-zh" else "Formulas"
-        sec_e = "计算示例" if lang_cls == "doc-lang-zh" else "Worked example"
+               + seo_common.DISCLAIMER_ZH
+               if zh else
+               "Results are generated live by the on-page calculator; adjust the parameters to see the full working. All calculations run locally in your browser — no data is uploaded. "
+               + seo_common.DISCLAIMER_EN)
+        sec_f = "计算公式" if zh else "Formulas"
+        sec_e = "计算示例" if zh else "Worked example"
         return """<article class="tool-doc %(cls)s">
-  <nav class="doc-crumb">%(crumb)s</nav>
+  <nav class="doc-crumb" aria-label="breadcrumb">%(crumb)s</nav>
   <h1>%(h1)s</h1>
   <p class="doc-lead">%(lead)s</p>
   <section class="doc-sec"><h2>%(secf)s</h2><ul class="doc-formulas">%(frows)s</ul></section>
   <section class="doc-sec"><h2>%(sece)s</h2><table class="doc-example">%(erows)s</table></section>
+  %(faq)s
+  %(rel)s
   <p class="doc-tip">%(tip)s</p>
 </article>""" % dict(cls=lang_cls, crumb=crumb_html, h1=esc(h1_), lead=esc(lead_),
-                     secf=sec_f, sece=sec_e, frows=frows, erows=erows, tip=esc(tip))
-    zh = _one(h1, lead, formulas, example, crumbs, "doc-lang-zh")
+                     secf=sec_f, sece=sec_e, frows=frows, erows=erows, tip=esc(tip),
+                     faq=seo_common.faq_html(faqs, "zh" if zh else "en"),
+                     rel=seo_common.related_html(links, "zh" if zh else "en"))
+    zh_html = _one(h1, lead, formulas, example, crumbs, "doc-lang-zh")
     if not h1_en:
-        return zh
-    en = _one(h1_en, lead_en, formulas_en, example_en, crumbs_en, "doc-lang-en")
-    return zh + "\n" + en
+        return zh_html, faqs
+    en_html = _one(h1_en, lead_en, formulas_en, example_en, crumbs_en, "doc-lang-en")
+    return zh_html + "\n" + en_html, faqs
 
 def make_page(path, title, desc, keywords, h1, lead, formulas, example, active_view, sub, nav_active, crumbs,
-              geo_item=None, h1_en=None, lead_en=None, formulas_en=None, example_en=None, crumbs_en=None):
+              geo_item=None, h1_en=None, lead_en=None, formulas_en=None, example_en=None, crumbs_en=None,
+              title_en=None, desc_en=None):
     canonical = BASE + "/" + path + "/"
-    article = build_article(h1, lead, formulas, example, crumbs,
+    article, faqs = build_article(h1, lead, formulas, example, crumbs, path,
                             h1_en=h1_en, lead_en=lead_en, formulas_en=formulas_en,
                             example_en=example_en, crumbs_en=crumbs_en)
+    title_en = title_en or ((h1_en or h1) + " - Engineering Calculator Toolbox")
+    desc_en = desc_en or (lead_en or desc)
     # 替换 head 中的 SEO meta（用标记法）
     html = home
     # 先移除首页模板自带的说明文档区（中英两份），避免与子页文档区重复
@@ -299,21 +300,13 @@ def make_page(path, title, desc, keywords, h1, lead, formulas, example, active_v
     html = re.sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % esc(title), html, count=1)
     html = re.sub(r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % esc(desc), html, count=1)
     # JSON-LD：替换整个块
-    ld = {
-        "@context":"https://schema.org",
-        "@graph":[
-            {"@type":"WebApplication","name":h1,"url":canonical,"description":desc,
-             "applicationCategory":"UtilitiesApplication","operatingSystem":"Any (Web Browser)",
-             "inLanguage":["zh-CN","zh-TW","en"],"isAccessibleForFree":True,
-             "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
-             "featureList":keywords},
-            {"@type":"BreadcrumbList","itemListElement":[
-                {"@type":"ListItem","position":i+1,"name":n,"item":BASE+u} for i,(n,u) in enumerate(crumbs)]},
-        ]
-    }
+    ld = seo_common.ld_graph(h1, canonical, desc, keywords, crumbs, faqs)
     ld_json = json.dumps(ld, ensure_ascii=False, indent=2)
     html = re.sub(r'<script type="application/ld\+json">.*?</script>',
                   '<script type="application/ld+json">\n%s\n</script>' % ld_json, html, count=1, flags=re.S)
+    seo = seo_common.seo_json(title, desc, title_en, desc_en)
+    html = re.sub(r'(<script type="application/json" id="seo-i18n">).*?(</script>)',
+                  lambda m: m.group(1) + seo + m.group(2), html, count=1, flags=re.S)
     # 资源路径改绝对（子目录页面）
     html = html.replace('href="style.css"', 'href="/style.css"')
     html = html.replace('src="i18n.js"', 'src="/i18n.js"').replace('src="app.js"', 'src="/app.js"')
@@ -413,17 +406,20 @@ for g in geo:
     formulas = [("计算公式", g["fx"])]
     for ff in g["fields"]:
         formulas.append((re.sub(r"\s*\(.*?\)", "", ff["label"]), "输入值 %s（单位见输入框）" % fmt_num(ff["value"])))
-    crumbs = [("首页","/"),("几何计算器","/geometry/"),(g["name"],"/"+path+"/")]
-    kw = "%s,%s计算,几何计算,在线计算器,%s公式" % (g["name"], g["name"], g["name"])
-    desc = "免费在线%s计算器。公式：%s。输入参数即时计算并给出结果，附参数标注示意图与计算示例。" % (g["name"], g["fx"])
+    base_name = g["name"][:-3] if g["name"].endswith("计算器") else g["name"]
+    h1_zh = g["name"] if g["name"].endswith("计算器") else (g["name"] + "计算器")
+    crumbs = [("首页","/"),("几何计算器","/geometry/"),(h1_zh,"/"+path+"/")]
+    kw = "%s,%s计算,几何计算,在线计算器,%s公式" % (h1_zh, base_name, base_name)
+    desc = "免费在线%s。公式：%s。输入参数即时计算并给出结果，附参数标注示意图与计算示例。" % (h1_zh, g["fx"])
 
     # ---- 英文副本（名称/字段/结果标签经 i18n zh→en 映射自动生成） ----
     name_en = en_of(g["name"]) or g["name"]
-    h1_en = name_en.title()
+    name_en_base = re.sub(r"\s*calculator$", "", name_en, flags=re.I).strip() or name_en
+    h1_en = name_en_base.title()
     if not h1_en.lower().endswith("calculator"):
         h1_en += " Calculator"
     lead_en = ("Online %s calculator: enter the parameters to get instant results, "
-               "with the required parameters marked on the diagram. All calculations run locally in your browser." % name_en)
+               "with the required parameters marked on the diagram. All calculations run locally in your browser." % name_en_base)
     fields_en_txt = ", ".join("%s = %s" % (en_of(ff["label"]) or ff["label"], fmt_num(ff["value"])) for ff in g["fields"])
     formulas_en = [("Formula", g["fx"])]
     for ff in g["fields"]:
@@ -434,9 +430,9 @@ for g in geo:
         ex_en.append((en_of(r["label"]) or r["label"], "%s %s" % (fmt_num(r["value"]), r["unit"])))
     ex_en.append(("Note", "Results are generated from the default parameters on this page; adjust the values to recalculate."))
 
-    make_page(path, "%s计算器 - 在线%s计算 - 工程计算工具箱" % (g["name"], g["name"]),
-              desc, kw, "%s计算器" % g["name"],
-              "在线%s计算器，输入参数即时得到计算结果，并在图形上标注所需参数的位置。" % g["name"],
+    make_page(path, "%s - 在线%s计算 - 工程计算工具箱" % (h1_zh, base_name),
+              desc, kw, h1_zh,
+              "在线%s，输入参数即时得到计算结果，并在图形上标注所需参数的位置。" % h1_zh,
               formulas, ex, "view-geo", None, "geo", crumbs, geo_item=g["id"],
               h1_en=h1_en, lead_en=lead_en, formulas_en=formulas_en, example_en=ex_en,
               crumbs_en=[("Home","/"),("Geometry Calculator","/geometry/"),(name_en,"/"+path+"/")])

@@ -1,0 +1,41 @@
+{
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:dir/index.html",
+      "destination": "/:dir/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:dir/:leaf/index.html",
+      "destination": "/:dir/:leaf/",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/*.css",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/*.js",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/*.png",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    },
+    {
+      "source": "/*.ico",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    },
+    {
+      "source": "/*.svg",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+    }
+  ]
+}

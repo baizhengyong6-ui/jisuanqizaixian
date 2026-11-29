@@ -2,21 +2,31 @@
 """生成 sitemap.xml：收录全部工具独立页，去掉 ?lang= 参数网址。"""
 import os, io
 
-ROOT = r"C:\Users\b\WorkBuddy\2026-11-23-20-52-24\scientific-calculator"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 BASE = "https://engcalculator.work"
-TODAY = "2026-11-24"
+TODAY = "2026-11-29"
 
-# 收集所有 index.html 的相对目录
+def meta_for(rel):
+    if rel == ".":
+        return ("1.0", "weekly")
+    if rel in ("about", "privacy"):
+        return ("0.3", "yearly")
+    if "/" not in rel:
+        return ("0.9", "weekly")
+    return ("0.8", "monthly")
+
+# 收集所有 index.html 的相对目录（不含构建脚本目录）
 urls = []
 for dirpath, dirnames, filenames in os.walk(ROOT):
-    if ".edgeone" in dirpath:
-        continue
+    dirnames[:] = [d for d in dirnames if d not in (".edgeone", ".git", "tools", "__pycache__")]
     if "index.html" in filenames:
         rel = os.path.relpath(dirpath, ROOT).replace("\\", "/")
+        pri, freq = meta_for(rel)
         if rel == ".":
-            urls.append(("/" , "1.0", "daily"))
+            urls.append(("/", pri, freq))
         else:
-            urls.append(("/" + rel + "/", "0.8", "weekly"))
+            urls.append(("/" + rel + "/", pri, freq))
 
 urls.sort(key=lambda x: (x[0].count("/"), x[0]))
 

@@ -21,7 +21,7 @@
 | 项目 | 说明 |
 | --- | --- |
 | 在线地址 | <https://engcalculator.work/> |
-| 站点规模 | 43 个页面（5 个栏目页 + 38 个功能页 + 首页） |
+| 站点规模 | 45 个页面（首页 + 栏目页 + 功能页 + 关于 / 隐私） |
 | 技术形态 | 纯静态 HTML / CSS / JavaScript，无框架、无构建、无后端 |
 | 数据存储 | 无。所有计算在浏览器端实时完成 |
 | 托管 | 腾讯云 EdgeOne Makers（全球边缘加速 + HTTPS） |
@@ -84,7 +84,7 @@
 - **计算过程透明**：每个计算器下方给出所用公式与一组代入算例，结果可手工复核。
 - **无需安装、无需登录**：没有 App、没有注册、没有广告弹窗，手机浏览器同样可用。
 - **完全离线可用**：断网状态下已缓存的页面照样能算（计算全部由本地 JS 完成）。
-- **SEO 友好**：`sitemap.xml`（43 条 URL）、`robots.txt`、canonical、JSON-LD 结构化数据、1200×630 OG 分享图俱全。
+- **SEO 友好**：`sitemap.xml` 只列规范网址（不含 `?lang=`）、`robots.txt`、canonical、可见 H1、BreadcrumbList 与鑫垚设计的 Organization（含 logo）、FAQ、1200×630 `og-image.png`、`favicon.ico`、`apple-touch-icon.png`。界面多语言仍由浏览器切换，不生成单独收录页。
 - **深色工业风 UI**：`#121622` 深色基底 + 蓝紫主色 + 毛玻璃面板，长时间盯屏幕不刺眼。
 
 ---
@@ -117,8 +117,11 @@
 │   ├── steel_data.json         # GB/T 11263—2024 规格数据（889 行）
 │   └── sync_to_github.sh       # 一键提交并推送（自动走代理通道）
 │
-├── sitemap.xml / robots.txt
-├── favicon.svg / favicon-*.png / og-image.png
+├── about/index.html            # 关于鑫垚设计
+├── privacy/index.html          # 隐私说明（本地计算）
+├── sitemap.xml / robots.txt / edgeone.json
+├── favicon.ico / apple-touch-icon.png / og-image.png
+├── <indexnow-key>.txt          # IndexNow 密钥文件（根目录）
 └── google8f482ec99a122998.html # Google Search Console 验证文件
 ```
 
@@ -160,6 +163,31 @@ edgeone makers deploy -n jisuanqizaixian
 ```
 
 > 若报 `SAFE_DELETE_BULK_CONFIRM_REQUIRED`，先清空本地部署缓存目录 `.edgeone/assets` 再部署。
+
+仓库根目录的 `edgeone.json` 会在下次部署时生效，不需要改 DNS：
+
+- `/index.html`、`/<目录>/index.html` 301 到带结尾斜杠的规范路径（`/`、`/about/`、`/geometry/circle-area/` 等）。
+- 静态 CSS / JS / 图片给出较长的 `Cache-Control`。HTML 仍由平台默认短缓存，避免改文案后长时间不更新。
+- 不要加「所有路径都重写到 `/index.html`」的 SPA 规则，否则各工具网址会变回首页。
+- 目录式页面（`path/index.html`）在 EdgeOne 上用 `/path/` 访问即可。不带斜杠的同一地址目前也会 200，和带斜杠内容重复；规范网址以各页 canonical（带斜杠）为准。若要在控制台再加「无斜杠 → 有斜杠」的 301，只针对不含文件后缀的路径，避免把 `/style.css` 重定向掉。
+- HTML 响应头的 `Content-Type` 目前不带 `charset`。页面内已有 `<meta charset="UTF-8">`。若控制台允许按路径加响应头，可为 HTML 补上 `text/html; charset=utf-8`。`edgeone.json` 的 `source` 匹配的是请求路径，`/geometry/circle-area/` 对不上 `/*.html`，所以没有在配置里全局改写 Content-Type。
+
+### 搜索引擎
+
+部署后在各站长平台提交 `https://engcalculator.work/sitemap.xml`：
+
+- Google Search Console（站点已有 `google8f482ec99a122998.html`）
+- Bing Webmaster
+- 百度搜索资源平台
+
+### IndexNow
+
+根目录有密钥文件 `<key>.txt`（内容就是密钥）。**本仓库不会在合并或构建时请求 IndexNow。** 确认线上能打开该文件后，再在本机执行：
+
+```bash
+python tools/notify_indexnow.py           # 只打印将提交的 URL
+python tools/notify_indexnow.py --send    # 向 https://api.indexnow.org/indexnow 提交 sitemap 中的规范 URL
+```
 
 ---
 
