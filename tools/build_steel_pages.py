@@ -41,7 +41,9 @@ def group_head(col_defs):
             + g("截面公称尺寸 mm", "Nominal dimensions (mm)", 5)
             + s("截面面积 cm²", "Area (cm²)") + s("理论重量 kg/m", "Theoretical weight (kg/m)") + s("外表面积 m²/m", "Surface area (m²/m)")
             + g("惯性矩 cm⁴", "Second moment I (cm⁴)", 2) + g("惯性半径 cm", "Gyration radius i (cm)", 2) + g("截面模数 cm³", "Section modulus W (cm³)", 2))
-    row2 = "".join('<th>%s</th>' % esc(n) for n, u, i in col_defs[:14])
+    # row1 中 A/理论重量/外表面积（及 T 型钢的 C_x/对应型号）已用 rowspan=2 占位，
+    # row2 只能补其余列，否则表头列数多于数据列，导致表头与数据错位
+    row2 = "".join('<th>%s</th>' % esc(n) for n, u, i in (col_defs[:5] + col_defs[8:14]))
     if len(col_defs) == 15:  # 剖分T型钢附加列
         row1 += s("重心 C_x cm", "Centroid Cx (cm)") + s("对应H型钢型号", "Corresponding H-beam")
         row2 += ""

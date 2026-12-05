@@ -143,7 +143,7 @@
   }
 
   function drawMini(r){
-    var svg=$('#rgSvg',root), W=440,H=320;
+    var svg=$('#rgSvg',root), W=520,H=380;
     var bw=r.draw.bbox[0],bh=r.draw.bbox[1];
     var mL=22,mR=112,mT=46,mB=74;
     var s=Math.min((W-mL-mR)/bw,(H-mT-mB)/bh);
@@ -163,9 +163,9 @@
     var ax1=Y(r.cy0),ax2=X(r.cx0);
     inner+='<line x1="'+(X(0)-8)+'" y1="'+ax1+'" x2="'+(X(bw)+8)+'" y2="'+ax1+'" stroke="#f87171" stroke-width="1" stroke-dasharray="5,4"/>'+
            '<line x1="'+ax2+'" y1="'+(Y(0)+8)+'" x2="'+ax2+'" y2="'+(Y(bh)-8)+'" stroke="#34d399" stroke-width="1" stroke-dasharray="5,4"/>'+
-           '<text x="'+(X(bw)+11)+'" y="'+(ax1+4)+'" font-size="13" fill="#f87171" font-style="italic">x</text>'+
-           '<text x="'+(ax2+6)+'" y="'+(Y(0)-4)+'" font-size="13" fill="#34d399" font-style="italic">y</text>';
-    inner+='<text x="'+mL+'" y="'+(H-14)+'" font-size="10.5" fill="#64748b">'+t('虚线为形心轴 · ix 绕 y 轴，iy 绕 x 轴','Dashed = centroidal axes · ix about y, iy about x')+'</text>';
+           '<text x="'+(X(bw)+11)+'" y="'+(ax1+4)+'" font-size="15" fill="#f87171" font-style="italic">x</text>'+
+           '<text x="'+(ax2+6)+'" y="'+(Y(0)-4)+'" font-size="15" fill="#34d399" font-style="italic">y</text>';
+    inner+='<text x="'+mL+'" y="'+(H-18)+'" font-size="12" fill="#64748b">'+t('虚线为形心轴 · ix 绕 y 轴，iy 绕 x 轴','Dashed = centroidal axes · ix about y, iy about x')+'</text>';
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     svg.innerHTML=inner;
   }

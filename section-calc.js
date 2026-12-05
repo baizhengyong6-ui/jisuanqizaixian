@@ -328,7 +328,7 @@ window.SecEngine = { TYPES: TYPES, computeAll: computeAll, fmt: fmt, num: num,
   }
 
   function drawSec(r,capParams,cap){
-    var svg=$('#scSvg',sc), W=440,H=340;
+    var svg=$('#scSvg',sc), W=520,H=400;
     var bw=r.draw.bbox[0],bh=r.draw.bbox[1];
     var mL=22,mR=112,mT=46,mB=74;
     var s=Math.min((W-mL-mR)/bw,(H-mT-mB)/bh);
@@ -349,20 +349,20 @@ window.SecEngine = { TYPES: TYPES, computeAll: computeAll, fmt: fmt, num: num,
     var ax1=Y(r.cy0),ax2=X(r.cx0);
     inner+='<line x1="'+(X(0)-8)+'" y1="'+ax1+'" x2="'+(X(bw)+8)+'" y2="'+ax1+'" stroke="#f87171" stroke-width="1" stroke-dasharray="5,4"/>'+
            '<line x1="'+ax2+'" y1="'+(Y(0)+8)+'" x2="'+ax2+'" y2="'+(Y(bh)-8)+'" stroke="#34d399" stroke-width="1" stroke-dasharray="5,4"/>'+
-           '<text x="'+(X(bw)+11)+'" y="'+(ax1+4)+'" font-size="13" fill="#f87171" font-style="italic">x</text>'+
-           '<text x="'+(ax2+6)+'" y="'+(Y(0)-4)+'" font-size="13" fill="#34d399" font-style="italic">y</text>'+
+           '<text x="'+(X(bw)+11)+'" y="'+(ax1+4)+'" font-size="15" fill="#f87171" font-style="italic">x</text>'+
+           '<text x="'+(ax2+6)+'" y="'+(Y(0)-4)+'" font-size="15" fill="#34d399" font-style="italic">y</text>'+
            '<circle cx="'+ax2+'" cy="'+ax1+'" r="2.6" fill="#e2e8f0"/>';
     for(var i=0;i<r.dims.length;i++){
       var dm=r.dims[i],x1=X(dm.x1),y1=Y(dm.y1),x2=X(dm.x2),y2=Y(dm.y2),tx=X(dm.tx),ty=Y(dm.ty);
-      var wTxt=dm.label.length*6.6+8;
+      var wTxt=dm.label.length*7.2+10;
       inner+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+dim+'" stroke-width="1"/>'+
              '<circle cx="'+x1+'" cy="'+y1+'" r="1.8" fill="'+dim+'"/><circle cx="'+x2+'" cy="'+y2+'" r="1.8" fill="'+dim+'"/>';
       var bx=dm.align==='mid'?tx-wTxt/2:tx;
-      inner+='<rect x="'+bx+'" y="'+(ty-9)+'" width="'+wTxt+'" height="15" fill="rgba(19,24,38,.9)" rx="3"/>'+
-             '<text x="'+(dm.align==='mid'?tx:tx+3)+'" y="'+(ty+3)+'" font-size="11" fill="#cbd5e1" text-anchor="'+(dm.align==='mid'?'middle':'start')+'">'+dm.label+'</text>';
+      inner+='<rect x="'+bx+'" y="'+(ty-10)+'" width="'+wTxt+'" height="17" fill="rgba(19,24,38,.9)" rx="3"/>'+
+             '<text x="'+(dm.align==='mid'?tx:tx+3)+'" y="'+(ty+4)+'" font-size="12" fill="#cbd5e1" text-anchor="'+(dm.align==='mid'?'middle':'start')+'">'+dm.label+'</text>';
     }
-    inner+='<text x="'+mL+'" y="'+(H-30)+'" font-size="11.5" fill="#94a3b8">'+capParams+'</text>'+
-           '<text x="'+mL+'" y="'+(H-12)+'" font-size="10.5" fill="#64748b">'+cap+'</text>';
+    inner+='<text x="'+mL+'" y="'+(H-36)+'" font-size="13" fill="#94a3b8">'+capParams+'</text>'+
+           '<text x="'+mL+'" y="'+(H-16)+'" font-size="12" fill="#64748b">'+cap+'</text>';
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     svg.innerHTML=inner;
   }
