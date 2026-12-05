@@ -622,3 +622,67 @@
     color:#fca5a5;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:11px;
   }
   .tf-clear:hover{background:rgba(239,68,68,.2);}
+
+/* ============ 型钢截面计算器（section-calc） ============ */
+.section-calc{
+  flex:none;padding:20px 22px 16px;
+}
+.sc-head{display:flex;flex-direction:column;gap:4px;margin-bottom:16px;}
+.sc-head h2{font-size:18px;margin:0;color:var(--text);}
+.sc-head p{font-size:11.5px;color:var(--text-muted);margin:0;line-height:1.6;}
+.sc-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  padding:12px 14px;margin-bottom:14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--card-border);border-radius:14px;
+}
+.sc-toolbar label{font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.sc-toolbar select,.sc-toolbar input[type="number"]{
+  background:var(--input-bg);border:1px solid var(--card-border);color:var(--text);
+  border-radius:8px;padding:6px 10px;font-size:12px;font-family:inherit;outline:none;
+}
+.sc-toolbar select{min-width:180px;cursor:pointer;}
+.sc-toolbar input[type="number"]{width:88px;-moz-appearance:textfield;}
+.sc-toolbar input[type="checkbox"]{accent-color:#6f9dff;width:14px;height:14px;cursor:pointer;}
+.sc-toolbar button{
+  background:rgba(111,157,255,.14);border:1px solid rgba(111,157,255,.35);color:var(--sci-color);
+  border-radius:8px;padding:6px 13px;font-size:11.5px;cursor:pointer;font-family:inherit;
+}
+.sc-toolbar button:hover{background:rgba(111,157,255,.24);}
+.sc-err{
+  display:none;padding:9px 12px;margin-bottom:12px;border-radius:9px;font-size:12px;
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#fca5a5;
+}
+.sc-grid{
+  display:grid;grid-template-columns:minmax(190px,1fr) minmax(340px,1.45fr) minmax(210px,1fr);
+  gap:14px;align-items:start;
+}
+.sc-panel{
+  background:rgba(255,255,255,.03);border:1px solid var(--card-border);
+  border-radius:14px;padding:14px;
+}
+.sc-panel h3{font-size:12px;color:var(--nav-active-color);margin:0 0 12px;font-weight:600;}
+.sc-fields{display:flex;flex-direction:column;gap:10px;}
+.sc-field{display:flex;flex-direction:column;gap:5px;}
+.sc-field label{font-size:11px;color:var(--text-muted);}
+.sc-field input{
+  background:var(--input-bg);border:1px solid var(--card-border);color:var(--text);
+  border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;width:100%;
+  -moz-appearance:textfield;
+}
+.sc-field input:focus{border-color:#6f9dff;box-shadow:0 0 0 2px rgba(111,157,255,.14);}
+.sc-fig{display:flex;flex-direction:column;gap:8px;align-items:center;}
+.sc-fig svg{width:100%;height:auto;max-width:450px;display:block;}
+.sc-fig-note{font-size:10.5px;color:var(--text-muted);line-height:1.55;margin:0;text-align:center;}
+.sc-results{display:flex;flex-direction:column;gap:5px;}
+.sc-gtitle{
+  font-size:11px;color:var(--nav-active-color);font-weight:600;
+  margin:8px 0 3px;padding-bottom:5px;border-bottom:1px solid var(--card-border);
+}
+.sc-gtitle:first-child{margin-top:0;}
+.sc-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;padding:3px 0;}
+.sc-row>span{color:var(--text-muted);}
+.sc-row>b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;}
+.sc-row>b small{font-size:9.5px;color:var(--text-muted);margin-left:3px;font-weight:400;}
+.sc-note{font-size:10px;color:var(--text-muted);line-height:1.55;margin:10px 0 0;}
+@media(max-width:1100px){.sc-grid{grid-template-columns:1fr 1fr;}.sc-panel-fig{grid-column:1/-1;order:-1;}}
+@media(max-width:720px){.sc-grid{grid-template-columns:1fr;}.sc-panel-fig{order:0;}}

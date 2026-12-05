@@ -60,11 +60,24 @@ STEEL = [("/geometry/h-beam-size-list/", "H 型钢规格表 · 公称尺寸 / �
 SCI_ITEM = ("/scientific/", "在线科学计算器（四则 / 幂 / 阶乘 / 三角与反三角函数 / 对数）",
             "Online scientific calculator (arithmetic / powers / factorial / trig & inverse trig / logarithms)")
 
+SEC_CALC = [
+    ("/geometry/h-beam-calculator/", "H型钢计算器（截面特性与理论重量）", "H-beam calculator (properties &amp; weight)"),
+    ("/geometry/i-beam-calculator/", "工字钢计算器（截面特性与理论重量）", "I-beam calculator (properties &amp; weight)"),
+    ("/geometry/channel-calculator/", "槽钢计算器（截面特性与理论重量）", "Channel calculator (properties &amp; weight)"),
+    ("/geometry/angle-calculator/", "角钢计算器（截面特性与理论重量）", "Angle calculator (properties &amp; weight)"),
+    ("/geometry/cshape-calculator/", "C型钢计算器（截面特性与理论重量）", "C-channel calculator (properties &amp; weight)"),
+    ("/geometry/zshape-calculator/", "Z型钢计算器（截面特性与理论重量）", "Z-purlin calculator (properties &amp; weight)"),
+    ("/geometry/tube-calculator/", "圆管重量计算器（截面特性与理论重量）", "Round tube weight calculator (properties &amp; weight)"),
+    ("/geometry/rect-tube-calculator/", "矩形管重量计算器（截面特性与理论重量）", "Rectangular tube weight calculator (properties &amp; weight)"),
+    ("/geometry/round-bar-calculator/", "圆钢计算器（截面特性与理论重量）", "Round bar weight calculator (properties &amp; weight)"),
+]
+
 GROUPS = [
     ("/scientific/", "科学计算器", "Scientific Calculator", 1),
     ("/engineering/", "工程计算器", "Engineering Calculator", len(ENG)),
     ("/materials/", "材料计算器", "Materials Calculator", len(MAT)),
     ("/geometry/", "几何计算器", "Geometry Calculator", 29),
+    ("/geometry/", "型钢截面计算器", "Steel Section Calculators", len(SEC_CALC)),
     ("/geometry/", "型钢规格表（GB/T 11263—2024）", "Steel Section Tables (GB/T 11263—2024)", 3),
 ]
 
@@ -93,7 +106,7 @@ def build_block():
         if not en_label.lower().endswith("calculator"):
             en_label = en_base + " calculator"
         geo_items.append(("/geometry/%s/" % GEO_SLUG.get(g["id"], g["id"]), zh_label, en_label))
-    total = 1 + len(ENG) + len(MAT) + len(geo_items) + len(STEEL)
+    total = 1 + len(ENG) + len(MAT) + len(geo_items) + len(SEC_CALC) + len(STEEL)
 
     parts = []
     parts.append('<!-- site-index:start -->')
@@ -125,6 +138,9 @@ def build_block():
         elif zh == "几何计算器":
             parts.append('      <ul class="si-cols">')
             parts.append(li(geo_items))
+        elif zh == "型钢截面计算器":
+            parts.append('      <ul class="si-cols">')
+            parts.append(li(SEC_CALC))
         else:
             parts.append('      <ul>')
             parts.append(li(STEEL))

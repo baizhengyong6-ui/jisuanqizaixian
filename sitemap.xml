@@ -67,7 +67,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://engcalculator.work/geometry/angle-calculator/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://engcalculator.work/geometry/annulus-area/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engcalculator.work/geometry/channel-calculator/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -92,6 +104,12 @@
   </url>
   <url>
     <loc>https://engcalculator.work/geometry/cone-volume/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engcalculator.work/geometry/cshape-calculator/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -151,6 +169,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://engcalculator.work/geometry/h-beam-calculator/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://engcalculator.work/geometry/h-beam-size-list/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -163,6 +187,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://engcalculator.work/geometry/i-beam-calculator/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://engcalculator.work/geometry/parallelogram-area/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -170,6 +200,12 @@
   </url>
   <url>
     <loc>https://engcalculator.work/geometry/parallelogram-perimeter/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engcalculator.work/geometry/rect-tube-calculator/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -200,6 +236,12 @@
   </url>
   <url>
     <loc>https://engcalculator.work/geometry/rhombus-perimeter/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engcalculator.work/geometry/round-bar-calculator/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -254,6 +296,18 @@
   </url>
   <url>
     <loc>https://engcalculator.work/geometry/triangle-perimeter/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engcalculator.work/geometry/tube-calculator/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://engcalculator.work/geometry/zshape-calculator/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

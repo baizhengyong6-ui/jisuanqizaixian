@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角钢计算器 - 工程计算工具箱</title>
+<meta name="description" content="在线角钢截面特性计算器，内置 20 种等边/不等边角钢国标规格下拉选型，也可手输肢宽与肢厚；计算截面面积、形心位置、惯性矩 Ix/Iy、抵抗矩、回转半径、静矩与每米理论重量，附带圆角的 L 形截面简图。">
+<meta name="keywords" content="角钢计算器,角钢截面特性,角钢惯性矩,角钢理论重量,不等边角钢,等边角钢,在线计算">
+<meta name="author" content="鑫垚设计">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="theme-color" content="#6366f1">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://engcalculator.work/geometry/angle-calculator/">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="工程计算工具箱">
+<meta property="og:title" content="角钢计算器 - 工程计算工具箱">
+<meta property="og:description" content="在线角钢截面特性计算器，内置 20 种等边/不等边角钢国标规格下拉选型，也可手输肢宽与肢厚；计算截面面积、形心位置、惯性矩 Ix/Iy、抵抗矩、回转半径、静矩与每米理论重量，附带圆角的 L 形截面简图。">
+<meta property="og:url" content="https://engcalculator.work/geometry/angle-calculator/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://engcalculator.work/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="角钢计算器 - 工程计算工具箱">
+<meta name="twitter:description" content="在线角钢截面特性计算器，内置 20 种等边/不等边角钢国标规格下拉选型，也可手输肢宽与肢厚；计算截面面积、形心位置、惯性矩 Ix/Iy、抵抗矩、回转半径、静矩与每米理论重量，附带圆角的 L 形截面简图。">
+<meta name="twitter:image" content="https://engcalculator.work/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "角钢计算器",
+      "url": "https://engcalculator.work/geometry/angle-calculator/",
+      "description": "在线角钢截面特性计算器，内置 20 种等边/不等边角钢国标规格下拉选型，也可手输肢宽与肢厚；计算截面面积、形心位置、惯性矩 Ix/Iy、抵抗矩、回转半径、静矩与每米理论重量，附带圆角的 L 形截面简图。",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": "角钢计算器,角钢截面特性,角钢惯性矩,角钢理论重量,不等边角钢,等边角钢,在线计算",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "工程计算工具箱",
+        "url": "https://engcalculator.work/"
+      },
+      "publisher": {
+        "@id": "https://engcalculator.work/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://engcalculator.work/#organization",
+      "name": "鑫垚设计",
+      "legalName": "聊城鑫垚建筑设计有限公司",
+      "url": "https://engcalculator.work/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://engcalculator.work/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://engcalculator.work/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "几何计算器",
+          "item": "https://engcalculator.work/geometry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "角钢计算器",
+          "item": "https://engcalculator.work/geometry/angle-calculator/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这个计算器使用什么公式？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本页与上方计算器使用同一套公式：截面面积 A：A ≈ t·(b1 + b2 − t) + 圆角修正；形心位置：由 L 形多边形一阶矩求形心 (cx, cy)；惯性矩 Ix / Iy：多边形积分，绕形心水平/竖直轴；非主惯性矩；理论重量：g = ρ·A，ρ 默认 7850 kg/m³。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有没有带单位的算例？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有。按下列取值：选型：下拉选 ∠100×63×8（b1=100, b2=63, t=8 mm）；截面面积：A ≈ 12.44 cm²；理论重量：g ≈ 9.76 kg/m；说明：Ix、Iy 为几何轴惯性矩，非主惯性矩。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "结果可以直接用于施工图或正式计算书吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "输入的数会上传到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。数值在您的浏览器里计算，不会提交到本站服务器。本机 localStorage 只保留语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/json" id="seo-i18n">{"zh":{"title":"角钢计算器 - 工程计算工具箱","description":"在线角钢截面特性计算器，内置 20 种等边/不等边角钢国标规格下拉选型，也可手输肢宽与肢厚；计算截面面积、形心位置、惯性矩 Ix/Iy、抵抗矩、回转半径、静矩与每米理论重量，附带圆角的 L 形截面简图。"},"en":{"title":"Angle Calculator - Engineering Calculator Toolbox","description":"Choose an equal or unequal angle, or enter b1, b2 and t to get area, centroid, moments and weight per metre instantly."}}</script>
+<link rel="stylesheet" href="/style.css">
+<style>body[data-section] .view{display:none!important;}</style>
+</head>
+<body data-page="geometry-angle-calculator" data-section="angle">
+<div class="app">
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">∑</span>
+      <span class="brand-txt"><strong data-i18n="app.name">工程计算工具箱</strong><small>Engineering Toolbox</small></span>
+    </div>
+    <div class="nav-caption" data-i18n="nav.section">工具</div>
+    <nav class="nav">
+      <a class="nav-item nav-sci" href="/scientific/" data-target="view-sci">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M7.5 7h9"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.sci">科学计算器</span><span class="nav-sub" data-i18n="nav.sci.sub">函数与运算</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-item nav-eng" href="/engineering/" data-target="view-eng">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L12 4 3 20z"/><path d="M8 13h8"/><path d="M12 4v16"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.eng">工程计算器</span><span class="nav-sub" data-i18n="nav.eng.sub">结构与力学</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-item nav-mat" href="/materials/" data-target="view-mat">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.mat">材料计算器</span><span class="nav-sub" data-i18n="nav.mat.sub">重量与密度</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-item active nav-geo" href="/geometry/" data-target="view-geo">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M12 3 19 12 12 21 5 12 12 3z"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.geo">几何计算器</span><span class="nav-sub" data-i18n="nav.geo.sub">面积与体积</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/h-beam-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="H型钢计算器" data-en="H-beam Calculator">H型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/i-beam-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="工字钢计算器" data-en="I-beam Calculator">工字钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/channel-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="槽钢计算器" data-en="Channel Calculator">槽钢计算器</span>
+      </a>
+      <a class="nav-sub-item active" href="/geometry/angle-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="角钢计算器" data-en="Angle Calculator">角钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/cshape-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="C型钢计算器" data-en="C-channel Calculator">C型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/zshape-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="Z型钢计算器" data-en="Z-purlin Calculator">Z型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/tube-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="圆管重量计算器" data-en="Round Tube Weight Calculator">圆管重量计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/rect-tube-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="矩形管重量计算器" data-en="Rectangular Tube Weight Calculator">矩形管重量计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/round-bar-calculator/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="圆钢计算器" data-en="Round Bar Weight Calculator">圆钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/h-beam-size-list/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="H型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="H-beam sections: nominal size, area, weight &amp; properties">H型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/hk-beam-size-list/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="HK型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="HK-beam sections: nominal size, area, weight &amp; properties">HK型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/t-beam-size-list/">
+        <span class="sub-dot"></span>
+        <span class="sub-txt" data-zh="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="Split T-sections: nominal size, area, weight &amp; properties">剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="lang-row">
+        <span class="lang-label" data-i18n="lang.label">语言</span>
+        <select class="lang-select" id="langSelect" title="Language">
+          <option value="zh">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <button class="tbtn theme-btn" id="themeBtn" title="theme">🌙 深色</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <article class="section-calc" id="sectionCalc">
+  <div class="sc-head">
+    <h2 data-zh="角钢计算器" data-en="Angle Calculator">角钢计算器</h2>
+    <p data-zh="下拉选等边或不等边角钢规格，或输入 b1、b2、t，即时得到角钢截面面积、形心位置、惯性矩与每米重量。" data-en="Choose an equal or unequal angle, or enter b1, b2 and t to get area, centroid, moments and weight per metre instantly.">下拉选等边或不等边角钢规格，或输入 b1、b2、t，即时得到角钢截面面积、形心位置、惯性矩与每米重量。</p>
+  </div>
+  <div class="sc-toolbar">
+    <label><span data-zh="常用规格（国标）" data-en="Common standard sizes">常用规格（国标）</span>
+      <select id="scPreset" aria-label="preset"></select></label>
+    <label><span data-zh="钢材密度 ρ" data-en="Steel density ρ">钢材密度 ρ</span>
+      <input id="scRho" type="number" value="7850" step="any" min="1"> kg/m³</label>
+    <label class="sc-weld" id="scWeldRow" style="display:none;"><input type="checkbox" id="scRolled" checked>
+      <span data-zh="计入轧制圆角" data-en="Include rolling fillets">计入轧制圆角</span></label>
+    <button type="button" id="scReset"><span data-zh="重置" data-en="Reset">重置</span></button>
+    <button type="button" id="scCopy"><span data-zh="复制结果" data-en="Copy results">复制结果</span></button>
+  </div>
+  <div class="sc-err" id="scErr"></div>
+  <div class="sc-grid">
+    <div class="sc-panel">
+      <h3 data-zh="输入截面参数" data-en="Section parameters">输入截面参数</h3>
+      <div class="sc-fields" id="scFields"></div>
+    </div>
+    <div class="sc-panel sc-panel-fig">
+      <h3 data-zh="截面示意（含圆角与尺寸）" data-en="Section diagram (fillets &amp; dimensions)">截面示意（含圆角与尺寸）</h3>
+      <div class="sc-fig"><svg id="scSvg" viewBox="0 0 430 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="section diagram"></svg>
+      <p class="sc-fig-note" id="scNote"></p></div>
+    </div>
+    <div class="sc-panel">
+      <h3 data-zh="计算结果" data-en="Results">计算结果</h3>
+      <div class="sc-results" id="scResult"></div>
+    </div>
+  </div>
+</article>
+    <!-- 视图一：科学计算器 -->
+    <section class="view active" id="view-sci">
+      <div class="toolbar">
+        <button class="tbtn active" id="angleBtn" title="DEG/RAD">DEG</button>
+        <button class="tbtn" id="histBtn" data-i18n="sci.history">历史</button>
+      </div>
+      <div class="display">
+        <div class="expr" id="expr">0</div>
+        <div class="result" id="result">0</div>
+      </div>
+      <div class="keyboard">
+        <div class="panel sci-panel" id="sciPanel"></div>
+        <div class="panel base-panel" id="basePanel"></div>
+      </div>
+      <div class="history" id="history">
+        <div class="hist-head">
+          <h3 data-i18n="sci.histTitle">计算历史</h3>
+          <button class="hist-clear" id="histClear" data-i18n="common.clear">清空</button>
+        </div>
+        <div class="hist-list" id="histList"></div>
+      </div>
+      <div class="foot" data-i18n="sci.foot">支持键盘输入 · Enter 计算 · Esc 清空 · ↑↓ 翻历史</div>
+    </section>
+
+    <!-- 视图二：工程计算器 -->
+    <section class="view" id="view-eng">
+      <div class="view-head">
+        <h2 data-i18n="eng.title">工程计算器</h2>
+        <p data-i18n="eng.subtitle">单位换算 · 截面几何特性 · 简支梁 · 应力验算</p>
+      </div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <h3 data-i18n="eng.unit.title">单位换算</h3>
+          <div class="row">
+            <select id="uGroup" title="category"></select>
+            <input type="number" id="uValue" value="1" step="any">
+            <select id="uFrom" title="from"></select>
+            <span class="arrow">→</span>
+            <select id="uTo" title="to"></select>
+          </div>
+          <div id="uResults"></div>
+          <p class="note" data-i18n="eng.unit.note">修改数值即时换算；切换“目标单位”会把结果回填并作为新的原单位，可连续换算。</p>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="eng.sec.title">截面几何特性</h3>
+          <div class="tabs" id="secTabs">
+            <button class="tab active" data-sec="rect" data-i18n="eng.sec.rect">矩形</button>
+            <button class="tab" data-sec="circle" data-i18n="eng.sec.circle">圆形</button>
+            <button class="tab" data-sec="ring" data-i18n="eng.sec.ring">环形</button>
+          </div>
+          <div class="fields" id="secFields"></div>
+          <button class="primary-btn" id="secCalc" data-i18n="eng.sec.calc">计算截面特性</button>
+          <div class="result-box" id="secResult"></div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="eng.beam.title">简支梁 · 均布荷载</h3>
+          <div class="fields">
+            <label data-i18n="eng.beam.q">均布荷载 q (kN/m)<input type="number" id="beamQ" value="10" step="any"></label>
+            <label data-i18n="eng.beam.L">跨度 L (m)<input type="number" id="beamL" value="6" step="any"></label>
+            <label data-i18n="eng.beam.E">弹性模量 E (GPa)<input type="number" id="beamE" value="206" step="any"></label>
+            <label data-i18n="eng.beam.I">惯性矩 I (mm⁴)<input type="number" id="beamI" value="100000000" step="any"></label>
+          </div>
+          <button class="primary-btn" id="beamCalc" data-i18n="eng.beam.calc">计算内力与挠度</button>
+          <div class="result-box" id="beamResult"></div>
+          <p class="note" data-i18n="eng.beam.note">M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；挠度参考按 L/400 估算。</p>
+        </section>
+
+        <section class="card span2">
+          <h3 data-i18n="eng.stress.title">应力验算</h3>
+          <div class="two-col">
+            <div>
+              <h4 data-i18n="eng.stress.axial">轴心受力 σ = N / A</h4>
+              <div class="fields">
+                <label data-i18n="eng.stress.N">轴力 N (kN)<input type="number" id="stressN" value="100" step="any"></label>
+                <label data-i18n="eng.stress.A">面积 A (mm²)<input type="number" id="stressA" value="1000" step="any"></label>
+              </div>
+              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算</button>
+              <div class="result-box" id="stressAxialResult"></div>
+            </div>
+            <div>
+              <h4 data-i18n="eng.stress.bend">受弯 σ = M / W</h4>
+              <div class="fields">
+                <label data-i18n="eng.stress.M">弯矩 M (kN·m)<input type="number" id="stressM" value="50" step="any"></label>
+                <label data-i18n="eng.stress.W">截面模量 W (mm³)<input type="number" id="stressW" value="500000" step="any"></label>
+              </div>
+              <button class="primary-btn" id="stressBendCalc" data-i18n="common.calc">计算</button>
+              <div class="result-box" id="stressBendResult"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 视图三：材料计算器 -->
+    <section class="view" id="view-mat">
+      <div class="view-head">
+        <h2 data-i18n="mat.title">材料计算器</h2>
+        <p data-i18n="mat.subtitle">钢材理论重量 · 密度与重量换算</p>
+      </div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <h3 data-i18n="mat.steel.title">钢材理论重量</h3>
+          <div class="row" style="margin-bottom:12px;">
+            <select id="matType" title="type" style="flex:1;"></select>
+          </div>
+          <div class="fields" id="matFields"></div>
+          <button class="primary-btn" id="matCalc" data-i18n="mat.steel.calc">计算重量</button>
+          <div class="result-box" id="matResult"></div>
+          <p class="note" id="matNote"></p>
+        </section>
+
+        <section class="card span2">
+          <h3 data-i18n="mat.dens.title">密度 / 重量 / 体积换算</h3>
+          <div class="row" style="margin-bottom:12px;">
+            <select id="densMat" title="material" style="flex:1;"></select>
+          </div>
+          <div class="fields">
+            <label data-i18n="mat.dens.vol">体积 (m³)<input type="number" id="densVol" value="1" step="any"></label>
+            <label data-i18n="mat.dens.weight">重量 (t)<input type="number" id="densWeight" value="" step="any" data-i18n-ph="mat.dens.weightPh" placeholder="填重量反算体积"></label>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button class="tbtn" id="densVolBtn" data-i18n="mat.dens.byVol">由体积算重量</button>
+            <button class="tbtn" id="densWeightBtn" data-i18n="mat.dens.byWeight">由重量算体积</button>
+          </div>
+          <div class="result-box" id="densResult"></div>
+          <p class="density-tip" data-i18n="mat.dens.tip">密度为常见参考值（t/m³），实际以材料质保书为准。</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 视图四：几何计算器 -->
+    <section class="view" id="view-geo">
+      <div class="view-head geo-view-head">
+        <div class="geo-head-txt">
+          <h2 data-i18n="geo.title">几何计算器</h2>
+          <p data-i18n="geo.subtitle">29 项常用几何面积 · 体积 · 周长计算</p>
+        </div>
+      </div>
+      <!-- 顶部横向平铺按钮导航：切换计算类型，每项独立网址，无下拉 -->
+      <div class="geo-chipbar" id="geoChipbar"></div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <select id="geoItem" title="item" class="geo-item-native" style="display:none;"></select>
+          <div class="geo-work">
+            <div class="geo-input">
+              <div class="fields" id="geoFields"></div>
+              <div class="row" style="margin-top:12px;">
+                <button class="primary-btn" id="geoCalc" data-i18n="common.calc" style="margin-top:0;">计算</button>
+                <button class="tbtn" id="geoClear" data-i18n="common.clear">清空</button>
+              </div>
+            </div>
+            <div class="geo-out">
+              <div class="geo-formula" id="geoFormula"></div>
+              <div class="result-box" id="geoResult"></div>
+            </div>
+          </div>
+          <div class="geo-figure">
+            <div class="geo-fig-title" data-i18n="geo.figTitle">图形示意（标注所需参数位置）</div>
+            <div id="geoFigure"></div>
+          </div>
+          <p class="note" data-i18n="geo.note">长度单位统一为 mm，面积结果为 mm²、体积为 mm³、周长为 mm。</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 说明文档区：置于计算器下方，计算器功能优先展示 -->
+    <article class="tool-doc doc-lang-zh">
+  <nav class="doc-crumb" aria-label="breadcrumb"><a href="/">首页</a> › <a href="/geometry/">几何计算器</a> › <a href="/geometry/angle-calculator/">角钢计算器</a></nav>
+  <h1>角钢计算器</h1>
+  <p class="doc-lead">下拉选等边或不等边角钢规格，或输入 b1、b2、t，即时得到角钢截面面积、形心位置、惯性矩与每米重量。</p>
+  <section class="doc-sec"><h2>适用规格</h2><p>等边 ∠40×4 ~ ∠160×16 与不等边 ∠100×63×8 等共 20 种；可输入参数：b1（水平肢宽）、b2（竖直肢宽）、t（肢厚）。</p></section>
+  <section class="doc-sec"><h2>计算公式</h2><ul class="doc-formulas"><li><b>截面面积 A</b><span>A ≈ t·(b1 + b2 − t) + 圆角修正</span></li><li><b>形心位置</b><span>由 L 形多边形一阶矩求形心 (cx, cy)</span></li><li><b>惯性矩 Ix / Iy</b><span>多边形积分，绕形心水平/竖直轴；非主惯性矩</span></li><li><b>理论重量</b><span>g = ρ·A，ρ 默认 7850 kg/m³</span></li></ul></section>
+  <section class="doc-sec"><h2>计算示例</h2><table class="doc-example"><tr><th>选型</th><td>下拉选 ∠100×63×8（b1=100, b2=63, t=8 mm）</td></tr><tr><th>截面面积</th><td>A ≈ 12.44 cm²</td></tr><tr><th>理论重量</th><td>g ≈ 9.76 kg/m</td></tr><tr><th>说明</th><td>Ix、Iy 为几何轴惯性矩，非主惯性矩</td></tr></table></section>
+  <section class="doc-sec doc-faq"><h2>常见问题</h2><h3>这个计算器使用什么公式？</h3><p>本页与上方计算器使用同一套公式：截面面积 A：A ≈ t·(b1 + b2 − t) + 圆角修正；形心位置：由 L 形多边形一阶矩求形心 (cx, cy)；惯性矩 Ix / Iy：多边形积分，绕形心水平/竖直轴；非主惯性矩；理论重量：g = ρ·A，ρ 默认 7850 kg/m³。</p><h3>有没有带单位的算例？</h3><p>有。按下列取值：选型：下拉选 ∠100×63×8（b1=100, b2=63, t=8 mm）；截面面积：A ≈ 12.44 cm²；理论重量：g ≈ 9.76 kg/m；说明：Ix、Iy 为几何轴惯性矩，非主惯性矩。</p><h3>结果可以直接用于施工图或正式计算书吗？</h3><p>本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p><h3>输入的数会上传到服务器吗？</h3><p>不会。数值在您的浏览器里计算，不会提交到本站服务器。本机 localStorage 只保留语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。</p></section>
+  <section class="doc-sec doc-related"><h2>相关工具</h2><ul><li><a href="/geometry/channel-calculator/">槽钢计算器</a></li><li><a href="/geometry/cshape-calculator/">C型钢计算器</a></li><li><a href="/engineering/section-properties/">截面几何特性</a></li><li><a href="/materials/steel-weight/">钢材理论重量</a></li><li><a href="/">返回首页</a></li></ul></section>
+  <p class="doc-tip">单角钢 Ix、Iy 为平行于肢边的几何轴惯性矩，不是主惯性矩；做轴心受压或压弯构件验算时须换算到主轴。本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p>
+</article>
+<article class="tool-doc doc-lang-en">
+  <nav class="doc-crumb" aria-label="breadcrumb"><a href="/">Home</a> › <a href="/geometry/">Geometry Calculator</a> › <a href="/geometry/angle-calculator/">Angle Calculator</a></nav>
+  <h1>Angle Calculator</h1>
+  <p class="doc-lead">Choose an equal or unequal angle, or enter b1, b2 and t to get area, centroid, moments and weight per metre instantly.</p>
+  <section class="doc-sec"><h2>Standard sizes</h2><p>20 equal and unequal leg angles from ∠40×4 to ∠160×16; editable parameters: b1 (horizontal leg), b2 (vertical leg), t (leg thickness).</p></section>
+  <section class="doc-sec"><h2>Formulas</h2><ul class="doc-formulas"><li><b>Area A</b><span>A ≈ t·(b1 + b2 − t) + fillet correction</span></li><li><b>Centroid</b><span>Centroid (cx, cy) from first moments of the L-polygon</span></li><li><b>Moments Ix / Iy</b><span>Polygon integration about centroidal horizontal/vertical axes (not principal axes)</span></li><li><b>Weight</b><span>g = ρ·A, ρ = 7850 kg/m³ by default</span></li></ul></section>
+  <section class="doc-sec"><h2>Worked example</h2><table class="doc-example"><tr><th>Selection</th><td>Choose ∠100×63×8 (b1=100, b2=63, t=8 mm)</td></tr><tr><th>Area</th><td>A ≈ 12.44 cm²</td></tr><tr><th>Weight</th><td>g ≈ 9.76 kg/m</td></tr><tr><th>Note</th><td>Ix, Iy are about geometric axes, not principal axes</td></tr></table></section>
+  <section class="doc-sec doc-faq"><h2>FAQ</h2><h3>What formula does this calculator use?</h3><p>This page uses the same formulas as the calculator above: Area A: A ≈ t·(b1 + b2 − t) + fillet correction; Centroid: Centroid (cx, cy) from first moments of the L-polygon; Moments Ix / Iy: Polygon integration about centroidal horizontal/vertical axes (not principal axes); Weight: g = ρ·A, ρ = 7850 kg/m³ by default.</p><h3>Is there a worked example with units?</h3><p>Yes. Using these values: Selection: Choose ∠100×63×8 (b1=100, b2=63, t=8 mm); Area: A ≈ 12.44 cm²; Weight: g ≈ 9.76 kg/m; Note: Ix, Iy are about geometric axes, not principal axes.</p><h3>Can the result go straight into drawings or a formal calculation report?</h3><p>Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p><h3>Are the numbers I type uploaded?</h3><p>No. Numbers are calculated in your browser and are not submitted to this site's server. localStorage on this device keeps only language, theme, scientific-calculator history, the last geometry item, and a local visit log for the stats dialog.</p></section>
+  <section class="doc-sec doc-related"><h2>Related tools</h2><ul><li><a href="/geometry/channel-calculator/">Channel Calculator</a></li><li><a href="/geometry/cshape-calculator/">C-channel Calculator</a></li><li><a href="/engineering/section-properties/">Section Properties</a></li><li><a href="/materials/steel-weight/">Steel Theoretical Weight</a></li><li><a href="/">Back to home</a></li></ul></section>
+  <p class="doc-tip">单角钢 Ix、Iy 为平行于肢边的几何轴惯性矩，不是主惯性矩；做轴心受压或压弯构件验算时须换算到主轴。 Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p>
+</article>
+  </main>
+</div>
+
+<!-- 静态可读内容：供搜索引擎抓取，不影响上方交互工具 -->
+<footer class="seo-content">
+<!-- site-index:start -->
+<section class="seo-sec site-index" id="site-index">
+  <h2 data-zh="全部计算工具索引（共 48 项）" data-en="All calculators &amp; steel tables (48 tools)">全部计算工具索引（共 48 项）</h2>
+  <p class="si-lead" data-zh="本站每项工具都有独立网址，可直接收藏、分享或从搜索引擎进入；点击下方任一名称即可打开对应计算器。型钢规格依据 GB/T 11263—2024 整理。" data-en="Every tool on this site has its own URL — bookmark, share or find it via search. Click any name below to open the calculator. Steel section data follows GB/T 11263—2024.">本站每项工具都有独立网址，可直接收藏、分享或从搜索引擎进入；点击下方任一名称即可打开对应计算器。型钢规格依据 GB/T 11263—2024 整理。</p>
+  <div class="si-groups">
+    <div class="si-group">
+      <h3><a href="/scientific/" data-zh="科学计算器" data-en="Scientific Calculator">科学计算器</a><span class="si-count">1</span></h3>
+      <ul>
+        <li><a href="/scientific/" data-zh="在线科学计算器（四则 / 幂 / 阶乘 / 三角与反三角函数 / 对数）" data-en="Online scientific calculator (arithmetic / powers / factorial / trig & inverse trig / logarithms)">在线科学计算器（四则 / 幂 / 阶乘 / 三角与反三角函数 / 对数）</a></li>
+      </ul>
+    </div>
+    <div class="si-group">
+      <h3><a href="/engineering/" data-zh="工程计算器" data-en="Engineering Calculator">工程计算器</a><span class="si-count">4</span></h3>
+      <ul>
+        <li><a href="/engineering/unit-conversion/" data-zh="工程单位换算器（长度 / 力 / 应力 / 力矩）" data-en="Engineering unit converter (length / force / stress / moment)">工程单位换算器（长度 / 力 / 应力 / 力矩）</a></li>
+        <li><a href="/engineering/section-properties/" data-zh="截面几何特性计算（面积 / 惯性矩 / 截面模量 / 回转半径）" data-en="Section properties (area / moment of inertia / modulus / radius of gyration)">截面几何特性计算（面积 / 惯性矩 / 截面模量 / 回转半径）</a></li>
+        <li><a href="/engineering/simply-supported-beam/" data-zh="简支梁均布荷载计算（弯矩 / 剪力 / 挠度）" data-en="Simply supported beam under uniform load (moment / shear / deflection)">简支梁均布荷载计算（弯矩 / 剪力 / 挠度）</a></li>
+        <li><a href="/engineering/stress-check/" data-zh="构件应力验算（轴心受力 / 受弯）" data-en="Member stress check (axial force / bending)">构件应力验算（轴心受力 / 受弯）</a></li>
+      </ul>
+    </div>
+    <div class="si-group">
+      <h3><a href="/materials/" data-zh="材料计算器" data-en="Materials Calculator">材料计算器</a><span class="si-count">2</span></h3>
+      <ul>
+        <li><a href="/materials/steel-weight/" data-zh="钢材理论重量计算器（型钢 / 钢板 / 钢管）" data-en="Steel theoretical weight calculator (sections / plates / pipes)">钢材理论重量计算器（型钢 / 钢板 / 钢管）</a></li>
+        <li><a href="/materials/density-conversion/" data-zh="密度重量体积换算（12 种工程材料）" data-en="Density–weight–volume converter (12 engineering materials)">密度重量体积换算（12 种工程材料）</a></li>
+      </ul>
+    </div>
+    <div class="si-group si-group-wide">
+      <h3><a href="/geometry/" data-zh="几何计算器" data-en="Geometry Calculator">几何计算器</a><span class="si-count">29</span></h3>
+      <ul class="si-cols">
+        <li><a href="/geometry/cone-surface-area/" data-zh="圆锥表面积在线计算" data-en="Cone surface area calculator">圆锥表面积在线计算</a></li>
+        <li><a href="/geometry/frustum-surface-area/" data-zh="圆台表面积在线计算" data-en="Frustum surface area calculator">圆台表面积在线计算</a></li>
+        <li><a href="/geometry/cone-volume/" data-zh="圆锥体积在线计算" data-en="Cone volume calculator">圆锥体积在线计算</a></li>
+        <li><a href="/geometry/frustum-volume/" data-zh="圆台体积在线计算" data-en="Frustum volume calculator">圆台体积在线计算</a></li>
+        <li><a href="/geometry/cylinder-lateral-area/" data-zh="圆柱侧面积在线计算" data-en="Cylinder lateral area calculator">圆柱侧面积在线计算</a></li>
+        <li><a href="/geometry/cylinder-surface-area/" data-zh="圆柱表面积在线计算" data-en="Cylinder surface area calculator">圆柱表面积在线计算</a></li>
+        <li><a href="/geometry/cylinder-volume/" data-zh="圆柱体积在线计算" data-en="Cylinder volume calculator">圆柱体积在线计算</a></li>
+        <li><a href="/geometry/cuboid-volume/" data-zh="长方体体积在线计算" data-en="Cuboid volume calculator">长方体体积在线计算</a></li>
+        <li><a href="/geometry/cuboid-surface-area/" data-zh="长方体表面积在线计算" data-en="Cuboid surface area calculator">长方体表面积在线计算</a></li>
+        <li><a href="/geometry/cube-volume/" data-zh="正方体体积在线计算" data-en="Cube volume calculator">正方体体积在线计算</a></li>
+        <li><a href="/geometry/cube-surface-area/" data-zh="正方体表面积在线计算" data-en="Cube surface area calculator">正方体表面积在线计算</a></li>
+        <li><a href="/geometry/sector-area/" data-zh="扇形面积在线计算" data-en="Sector area calculator">扇形面积在线计算</a></li>
+        <li><a href="/geometry/sector-perimeter/" data-zh="扇形周长在线计算" data-en="Sector perimeter calculator">扇形周长在线计算</a></li>
+        <li><a href="/geometry/annulus-area/" data-zh="环形面积在线计算" data-en="Annulus area calculator">环形面积在线计算</a></li>
+        <li><a href="/geometry/circle-area/" data-zh="圆形面积在线计算" data-en="Circle area calculator">圆形面积在线计算</a></li>
+        <li><a href="/geometry/circle-circumference/" data-zh="圆形周长在线计算" data-en="Circle circumference calculator">圆形周长在线计算</a></li>
+        <li><a href="/geometry/trapezoid-area/" data-zh="梯形面积在线计算" data-en="Trapezoid area calculator">梯形面积在线计算</a></li>
+        <li><a href="/geometry/trapezoid-perimeter/" data-zh="梯形周长在线计算" data-en="Trapezoid perimeter calculator">梯形周长在线计算</a></li>
+        <li><a href="/geometry/rhombus-area/" data-zh="菱形面积在线计算" data-en="Rhombus area calculator">菱形面积在线计算</a></li>
+        <li><a href="/geometry/rhombus-perimeter/" data-zh="菱形周长在线计算" data-en="Rhombus perimeter calculator">菱形周长在线计算</a></li>
+        <li><a href="/geometry/parallelogram-perimeter/" data-zh="平行四边形周长在线计算" data-en="Parallelogram perimeter calculator">平行四边形周长在线计算</a></li>
+        <li><a href="/geometry/parallelogram-area/" data-zh="平行四边形面积在线计算" data-en="Parallelogram area calculator">平行四边形面积在线计算</a></li>
+        <li><a href="/geometry/triangle-area/" data-zh="等腰/直角三角形面积在线计算" data-en="Isosceles/Right triangle area calculator">等腰/直角三角形面积在线计算</a></li>
+        <li><a href="/geometry/triangle-perimeter/" data-zh="三角形周长在线计算" data-en="Triangle perimeter calculator">三角形周长在线计算</a></li>
+        <li><a href="/geometry/square-perimeter/" data-zh="正方形周长在线计算" data-en="Square perimeter calculator">正方形周长在线计算</a></li>
+        <li><a href="/geometry/square-area/" data-zh="正方形面积在线计算" data-en="Square area calculator">正方形面积在线计算</a></li>
+        <li><a href="/geometry/rectangle-calculator/" data-zh="矩形计算器" data-en="Rectangle calculator">矩形计算器</a></li>
+        <li><a href="/geometry/rectangle-area/" data-zh="长方形面积在线计算" data-en="Rectangle area calculator">长方形面积在线计算</a></li>
+        <li><a href="/geometry/rectangle-perimeter/" data-zh="长方形周长在线计算" data-en="Rectangle perimeter calculator">长方形周长在线计算</a></li>
+      </ul>
+    </div>
+    <div class="si-group si-group-wide">
+      <h3><a href="/geometry/" data-zh="型钢截面计算器" data-en="Steel Section Calculators">型钢截面计算器</a><span class="si-count">9</span></h3>
+      <ul class="si-cols">
+        <li><a href="/geometry/h-beam-calculator/" data-zh="H型钢计算器（截面特性与理论重量）" data-en="H-beam calculator (properties &amp; weight)">H型钢计算器（截面特性与理论重量）</a></li>
+        <li><a href="/geometry/i-beam-calculator/" data-zh="工字钢计算器（截面特性与理论重量）" data-en="I-beam calculator (properties &amp; weight)">工字钢计算器（截面特性与理论重量）</a></li>
+        <li><a href="/geometry/channel-calculator/" data-zh="槽钢计算器（截面特性与理论重量）" data-en="Channel calculator (properties &amp; weight)">槽钢计算器（截面特性与理论重量）</a></li>
+        <li><a href="/geometry/angle-calculator/" data-zh="角钢计算器（截面特性与理论重量）" data-en="Angle calculator (properties &amp; weight)">角钢计算器（截面特性与理论重量）</a></li>
+        <li><a href="/geometry/cshape-calculator/" data-zh="C型钢计算器（截面特性与理论重量）" data-en="C-channel calculator (properties &amp; weight)">C型钢计算器（截面特性与理论重量）</a></li>
+        <li><a href="/geometry/zshape-calculator/" data-zh="Z型钢计算器（截面特性与理论重量）" data-en="Z-purlin calculator (properties &amp; weight)">Z型钢计算器（截面特性与理论重量）</a></li>
+        <li><a href="/geometry/tube-calculator/" data-zh="圆管重量计算器（截面特性与理论重量）" data-en="Round tube weight calculator (properties &amp; weight)">圆管重量计算器（截面特性与理论重量）</a></li>
+        <li><a href="/geometry/rect-tube-calculator/" data-zh="矩形管重量计算器（截面特性与理论重量）" data-en="Rectangular tube weight calculator (properties &amp; weight)">矩形管重量计算器（截面特性与理论重量）</a></li>
+        <li><a href="/geometry/round-bar-calculator/" data-zh="圆钢计算器（截面特性与理论重量）" data-en="Round bar weight calculator (properties &amp; weight)">圆钢计算器（截面特性与理论重量）</a></li>
+      </ul>
+    </div>
+    <div class="si-group si-group-wide">
+      <h3><a href="/geometry/" data-zh="型钢规格表（GB/T 11263—2024）" data-en="Steel Section Tables (GB/T 11263—2024)">型钢规格表（GB/T 11263—2024）</a><span class="si-count">3</span></h3>
+      <ul>
+        <li><a href="/geometry/h-beam-size-list/" data-zh="H 型钢规格表 · 公称尺寸 / 截面面积 / 理论重量 / 截面特性（431 行）" data-en="H-beam size list · dimensions / area / weight / properties (431 rows)">H 型钢规格表 · 公称尺寸 / 截面面积 / 理论重量 / 截面特性（431 行）</a></li>
+        <li><a href="/geometry/hk-beam-size-list/" data-zh="HK 型钢规格表 · 公称尺寸 / 截面面积 / 理论重量 / 截面特性（378 行）" data-en="HK-beam size list · dimensions / area / weight / properties (378 rows)">HK 型钢规格表 · 公称尺寸 / 截面面积 / 理论重量 / 截面特性（378 行）</a></li>
+        <li><a href="/geometry/t-beam-size-list/" data-zh="剖分 T 型钢规格表 · 公称尺寸 / 截面面积 / 理论重量 / 截面特性（80 行）" data-en="Split T-section list · dimensions / area / weight / properties (80 rows)">剖分 T 型钢规格表 · 公称尺寸 / 截面面积 / 理论重量 / 截面特性（80 行）</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- site-index:end -->
+  <p class="seo-copy">© <a href="/about/">聊城鑫垚建筑设计有限公司</a>（鑫垚设计） · 工程计算工具箱 · <a href="/">返回首页</a> · <a href="/about/">关于</a> · <a href="/privacy/">隐私说明</a> · <a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p></footer>
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?57f22699c134975ea4c1863b5deeb3c3";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+<script src="/section-calc.js"></script>
+<script src="/traffic.js"></script>
+</body>
+</html>
