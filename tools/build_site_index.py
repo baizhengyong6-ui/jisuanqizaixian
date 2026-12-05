@@ -43,7 +43,9 @@ ENG = [("/engineering/unit-conversion/", "工程单位换算器（长度 / 力 /
        ("/engineering/simply-supported-beam/", "简支梁均布荷载计算（弯矩 / 剪力 / 挠度）",
         "Simply supported beam under uniform load (moment / shear / deflection)"),
        ("/engineering/stress-check/", "构件应力验算（轴心受力 / 受弯）",
-        "Member stress check (axial force / bending)")]
+        "Member stress check (axial force / bending)"),
+       ("/engineering/radius-of-gyration-calculator/", "截面回转半径计算器（i=√(I/A) · 长细比 λ=l₀/i · GB 50017-2017 容许值校核）",
+        "Radius of gyration calculator (i=√(I/A), slenderness λ=l₀/i, GB 50017-2017 allowable check)")]
 
 MAT = [("/materials/steel-weight/", "钢材理论重量计算器（型钢 / 钢板 / 钢管）",
         "Steel theoretical weight calculator (sections / plates / pipes)"),

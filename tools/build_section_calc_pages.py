@@ -328,8 +328,8 @@ def build_page(p):
       <input id="scRho" type="number" value="7850" step="any" min="1"> kg/m³</label>
     <label class="sc-weld" id="scWeldRow" style="display:none;"><input type="checkbox" id="scRolled" checked>
       <span data-zh="计入轧制圆角" data-en="Include rolling fillets">计入轧制圆角</span></label>
-    <button type="button" id="scReset"><span data-zh="重置" data-en="Reset">重置</span></button>
-    <button type="button" id="scCopy"><span data-zh="复制结果" data-en="Copy results">复制结果</span></button>
+    <span class="sc-actions"><button type="button" id="scReset"><span data-zh="重置" data-en="Reset">重置</span></button>
+    <button type="button" id="scCopy"><span data-zh="复制结果" data-en="Copy results">复制结果</span></button></span>
   </div>
   <div class="sc-err" id="scErr"></div>
   <div class="sc-grid">

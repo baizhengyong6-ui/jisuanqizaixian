@@ -196,6 +196,9 @@ function fmt(v){
   const d=a>=1000?0:a>=100?1:a>=10?2:a>=1?3:4;
   return v.toFixed(d);
 }
+/* 暴露引擎给回转半径计算器等其他页面复用（与小程序同源，避免两套公式） */
+window.SecEngine = { TYPES: TYPES, computeAll: computeAll, fmt: fmt, num: num,
+  NAME_EN: {h:'H-beam',ibeam:'I-beam',channel:'Channel',angle:'Angle',cshape:'C-channel',zshape:'Z-purlin',tube:'Round tube',rect:'Rectangular tube',bar:'Round bar'} };
 
 
 /* ================= 多页 UI（按 body[data-section] 显示单一截面，双语，深色主题） ================= */
