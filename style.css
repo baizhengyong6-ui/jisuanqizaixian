@@ -136,7 +136,7 @@
   .nav-mat{--accent:#f59e0b;--accent-soft:rgba(245,158,11,.14);}
   .nav-geo{--accent:#ec4899;--accent-soft:rgba(236,72,153,.13);}
   .nav-item .ico{
-    width:32px;height:32px;border-radius:9px;
+    width:30px;height:30px;border-radius:9px;
     display:flex;align-items:center;justify-content:center;
     background:var(--card);color:var(--accent);
     box-shadow:0 2px 7px rgba(30,58,138,.08);
@@ -167,7 +167,7 @@
   .nav-sub-item{
     display:flex;align-items:center;gap:9px;
     box-sizing:border-box;
-    width:calc(100% - 20px);height:34px;
+    width:calc(100% - 20px);height:38px;
     margin:2px 10px;padding:0 10px;border-radius:9px;
     color:var(--text-muted);text-decoration:none;
     font-size:13px;line-height:1.2;font-weight:500;
@@ -176,20 +176,23 @@
   .nav-sub-item .sub-txt{
     min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
-  /* 子菜单图标：线性截面图标，形状与页面内截面图呼应，颜色跟随文字 */
+  /* 子菜单图标：与上组 .ico 完全同规格（30px 方块 + 18px 图标），颜色取各项 --sub-accent */
   .nav-sub-item .sub-ico{
-    flex:none;width:16px;height:16px;
+    flex:none;width:30px;height:30px;border-radius:9px;
     display:flex;align-items:center;justify-content:center;
-    color:var(--text-muted);opacity:.8;
-    transition:color .15s,opacity .15s;
+    background:var(--card);color:var(--sub-accent,#8b5cf6);
+    box-shadow:0 2px 7px rgba(30,58,138,.08);
+    transition:background .18s,color .18s,transform .18s;
   }
-  .nav-sub-item .sub-ico svg{width:16px;height:16px;display:block;}
+  .nav-sub-item .sub-ico svg{width:18px;height:18px;display:block;}
   .nav-sub-item:hover{background:var(--key-hover);color:var(--text);}
-  .nav-sub-item:hover .sub-ico{color:#8b5cf6;opacity:1;}
+  .nav-sub-item:hover .sub-ico{transform:scale(1.04);}
   .nav-sub-item.active{
     background:rgba(99,102,241,.14);color:#a5b4fc;font-weight:700;
   }
-  .nav-sub-item.active .sub-ico{color:#8b5cf6;opacity:1;}
+  .nav-sub-item.active .sub-ico{
+    background:var(--sub-accent,#8b5cf6);color:#fff;transform:scale(1.04);
+  }
   .sidebar-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--sidebar-border);}
   .tbtn{
     border:1px solid var(--tool-border);

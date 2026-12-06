@@ -1168,6 +1168,10 @@
     document.querySelectorAll('[data-en-ph]').forEach(el=>{
       el.placeholder = isZh ? (el.getAttribute('data-zh-ph')||el.placeholder) : el.getAttribute('data-en-ph');
     });
+    // 悬停提示（title）随语言切换
+    document.querySelectorAll('[data-en-title]').forEach(el=>{
+      el.title = isZh ? (el.getAttribute('data-zh-title')||el.title) : el.getAttribute('data-en-title');
+    });
     fillGeoItems(); renderGeoFields(); buildGeoChips(); };
 
   /* ==================== 启动 ==================== */
