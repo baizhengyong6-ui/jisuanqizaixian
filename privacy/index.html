@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="工程计算工具箱">
-<meta property="og:title" content="隐私说明 - 工程计算工具箱">
+<meta property="og:title" content="隐私说明 - 工程计算工具箱 - 鑫垚设计">
 <meta property="og:description" content="计算在浏览器本地完成。本机只保存语言、主题和本地记录，计算输入不会提交到本站服务器。">
 <meta property="og:url" content="https://engcalculator.work/privacy/">
 <meta property="og:image" content="https://engcalculator.work/og-image.png">
@@ -58,7 +58,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=20261206">
 </head>
 <body class="legal-body" data-theme="dark">
 <div class="legal-wrap">
@@ -99,10 +99,14 @@
 <script>
 var _hmt = _hmt || [];
 (function() {
-var hm = document.createElement("script");
-hm.src = "https://hm.baidu.com/hm.js?57f22699c134975ea4c1863b5deeb3c3";
-var s = document.getElementsByTagName("script")[0];
-s.parentNode.insertBefore(hm, s);
+  var load = function() {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?57f22699c134975ea4c1863b5deeb3c3";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  };
+  if (window.requestIdleCallback) requestIdleCallback(load, {timeout:2000});
+  else window.addEventListener("load", function(){ setTimeout(load, 0); });
 })();
 </script>
 </body>

@@ -204,10 +204,11 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
     # 重新拼 widget：mark_toggle 需要双语版
     widget = widget.replace(mark_toggle, mark_toggle_en) if has_mark else widget
 
-    html = html.replace("<main class=\"main\">", "<main class=\"main\">\n    " + widget, 1)
+    html = re.sub(r'(<main class="main"[^>]*>)', lambda m: m.group(1) + '\n    ' + widget, html, count=1)
     html = html.replace("  </main>", "    " + article + "\n  </main>", 1)
-    html = html.replace('<script src="/app.js"></script>',
-                        '<script src="/app.js"></script>\n<script src="/steel-table.js"></script>', 1)
+    html = re.sub(r'<script src="/app\.js(?:\?[^"]*)?"></script>',
+                  '<script src="/app.js?v=20261206"></script>\n<script src="/steel-table.js?v=20261206"></script>',
+                  html, count=1)
     target = os.path.join(ROOT, path, "index.html")
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with io.open(target, "w", encoding="utf-8") as f:
@@ -221,7 +222,7 @@ ex_t = pick_example("t")
 
 PAGES = [
     dict(key="h", path="geometry/h-beam-size-list",
-         title="H型钢截面公称尺寸、截面面积、理论重量及截面特性 - 工程计算工具箱",
+         title="H型钢规格表 | 截面特性查询 - 工程计算工具箱",
          desc="GB/T 11263—2024 热轧H型钢截面公称尺寸、截面面积、理论重量及截面特性完整规格表，含 %d 行规格数据，覆盖 HW/HM/HN 系列，支持型号、尺寸、参数关键字筛选与△基准规格过滤，附截面特性计算公式与算例。" % steel["h"]["count"],
          kw="H型钢规格表,GB/T 11263,H型钢理论重量,H型钢截面特性,热轧H型钢,H型钢尺寸表,HW,HM,HN,型钢截面面积",
          h1="H型钢截面公称尺寸、截面面积、理论重量及截面特性",
@@ -255,7 +256,7 @@ PAGES = [
          ],
          tipen="Data taken from the appendix of GB/T 11263—2024, for selection and quantity estimation; confirm the actual cutting weight against the mill certificate or weighbridge."),
     dict(key="hk", path="geometry/hk-beam-size-list",
-         title="HK型钢截面公称尺寸、截面面积、理论重量及截面特性 - 工程计算工具箱",
+         title="HK型钢规格表 | 截面特性查询 - 工程计算工具箱",
          desc="热轧HK型钢（欧标宽翼缘H型钢，EN 10034 系列）截面公称尺寸、截面面积、理论重量及截面特性完整规格表，含 %d 行规格数据，覆盖 HK100×100 至 HK1200×400，支持关键字筛选，附计算公式与算例。" % steel["hk"]["count"],
          kw="HK型钢规格表,HK型钢理论重量,欧标H型钢,EN 10034,HK型钢截面特性,宽翼缘H型钢,HK型钢尺寸表",
          h1="HK型钢截面公称尺寸、截面面积、理论重量及截面特性",
@@ -279,7 +280,7 @@ PAGES = [
          exampleen=None,  # 动态生成
          tipen="HK-beams are produced to EN 10034 and differ dimensionally from the Chinese GB/T 11263 series — check the correspondence when substituting. Weights are theoretical; verify against the mill certificate."),
     dict(key="t", path="geometry/t-beam-size-list",
-         title="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性 - 工程计算工具箱",
+         title="剖分T型钢规格表 | 截面特性查询 - 工程计算工具箱",
          desc="剖分T型钢（由热轧H型钢腹板剖分而成）截面公称尺寸、截面面积、理论重量及截面特性完整规格表，含 %d 行规格数据，附重心 Cx、对应H型钢系列型号，支持关键字筛选，附计算公式与算例。" % steel["t"]["count"],
          kw="剖分T型钢规格表,T型钢理论重量,剖分T型钢截面特性,GB/T 11263,T型钢尺寸表,TW,TM,TN",
          h1="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性",

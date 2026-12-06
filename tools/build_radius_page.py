@@ -23,12 +23,10 @@ def esc(x):
     return (x or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-title = H1 + " - 工程计算工具箱"
+title = "截面回转半径计算器 | 长细比核算 - 工程计算工具箱"
 canonical = BASE + "/" + PATH + "/"
-desc = ("在线结构力学截面回转半径计算器，依据《钢结构设计标准》GB 50017-2017。"
-        "内置 9 类型钢常用规格下拉选型，按 i=√(I/A) 计算回转半径 ix、iy 与最小回转半径 imin，"
-        "输入计算长度 l₀ 后按 λ=l₀/i 求长细比 λx、λy、λmax，并与 GB 50017-2017 表 7.4.6/7.4.7 "
-        "受压/受拉构件容许长细比 [λ] 自动对比，给出是否满足规范的判定。附截面示意与形心轴。")
+desc = ("依 GB 50017-2017，按 i=√(I/A) 算回转半径、按 λ=l₀/i 求长细比并与容许值对比判定。"
+        "内置 9 类型钢规格，附截面示意与形心轴，浏览器本地计算不上传。")
 desc_en = ("Online structural section radius-of-gyration calculator per GB 50017-2017. "
            "Pick from 9 steel section families, compute ix, iy and imin via i=√(I/A), enter effective "
            "lengths l₀ to get slenderness λ=l₀/i, and compare against the allowable slenderness limits "
@@ -188,10 +186,11 @@ if site_m:
     html = re.sub(r'<footer class="seo-content">.*?</footer>',
                   lambda m: seo_common.sub_footer(site_m.group(0)), html, count=1, flags=re.S)
 
-html = html.replace('<main class="main">', '<main class="main">\n    ' + widget, 1)
+html = re.sub(r'(<main class="main"[^>]*>)', lambda m: m.group(1) + '\n    ' + widget, html, count=1)
 html = html.replace('  </main>', '    ' + article + "\n  </main>", 1)
-html = html.replace('<script src="/traffic.js"></script>',
-                    '<script src="/section-calc.js"></script>\n<script src="/radius-calc.js"></script>\n<script src="/traffic.js"></script>', 1)
+html = re.sub(r'<script src="/traffic\.js(?:\?[^"]*)?"></script>',
+              '<script src="/section-calc.js?v=20261206"></script>\n<script src="/radius-calc.js?v=20261206"></script>\n<script src="/traffic.js?v=20261206"></script>',
+              html, count=1)
 html = re.sub(r'<h1 class="sr-only">.*?</h1>\s*', '', html, count=1, flags=re.S)
 target = os.path.join(ROOT, PATH, "index.html")
 os.makedirs(os.path.dirname(target), exist_ok=True)

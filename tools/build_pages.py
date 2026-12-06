@@ -241,6 +241,27 @@ def fmt_num(x):
         return s or "0"
     return str(x)
 
+def fmt_eng(x, sig=6):
+    """工程有效数字：默认 6 位，带千分位；极大/极小值用科学计数法。仅用于文档示例展示，不改变底层数值。"""
+    if not isinstance(x, (int, float)):
+        return str(x)
+    if x == 0:
+        return "0"
+    import math
+    a = abs(x)
+    if a >= 1e7 or a < 1e-4:
+        return ("%.3e" % x).replace("e+", "×10^").replace("e-", "×10^-")
+    d = max(0, sig - int(math.floor(math.log10(a))) - 1)
+    return format(round(x, d), ",.%df" % d).rstrip("0").rstrip(".") if d > 0 else format(int(round(x)), ",")
+
+def sub_unit(value, unit):
+    """体积/面积给次级单位换算，方便工程直接使用。"""
+    if unit == "mm³":
+        return "≈ %s L（1 L = 10⁶ mm³）" % fmt_eng(value / 1e6, 4)
+    if unit == "mm²":
+        return "≈ %s m²（1 m² = 10⁶ mm²）" % fmt_eng(value / 1e6, 4)
+    return None
+
 def build_article(h1, lead, formulas, example, crumbs, path,
                   h1_en=None, lead_en=None, formulas_en=None, example_en=None, crumbs_en=None):
     faqs = seo_common.build_faqs(formulas, example, formulas_en, example_en)
@@ -248,12 +269,17 @@ def build_article(h1, lead, formulas, example, crumbs, path,
     def _one(h1_, lead_, formulas_, example_, crumbs_, lang_cls):
         zh = lang_cls == "doc-lang-zh"
         crumb_html = " › ".join('<a href="%s">%s</a>' % (u, esc(n)) for n, u in crumbs_)
-        frows = "".join("<li><b>%s</b><span>%s</span></li>" % (esc(k), esc(v)) for k, v in formulas_)
+        # formulas_ 约定：首项为“名称+真公式”，其余项为“变量名+变量说明”。
+        # 只有首项进入“计算公式”区，其余进入独立的“参数说明”区，杜绝把默认值当公式。
+        frows = ("<li><b>%s</b><span>%s</span></li>" % (esc(formulas_[0][0]), esc(formulas_[0][1]))) if formulas_ else ""
+        vrows = "".join("<li><b>%s</b><span>%s</span></li>" % (esc(k), esc(v)) for k, v in formulas_[1:])
+        vars_sec = ('<section class="doc-sec"><h2>%s</h2><ul class="doc-vars">%s</ul></section>'
+                    % ("参数说明" if zh else "Variables", vrows)) if vrows else ""
         erows = "".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(k), esc(v)) for k, v in example_)
-        tip = ("以上结果由本页计算器实时生成，修改参数即可查看对应计算过程。所有计算均在浏览器本地完成，数据不上传服务器。"
+        tip = ("以上结果由本页计算器实时生成，修改参数即时重算。所有计算均在浏览器本地完成，数据不上传服务器。"
                + seo_common.DISCLAIMER_ZH
                if zh else
-               "Results are generated live by the on-page calculator; adjust the parameters to see the full working. All calculations run locally in your browser — no data is uploaded. "
+               "Results are generated live by the on-page calculator and update instantly as you change parameters. All calculations run locally in your browser — no data is uploaded. "
                + seo_common.DISCLAIMER_EN)
         sec_f = "计算公式" if zh else "Formulas"
         sec_e = "计算示例" if zh else "Worked example"
@@ -262,12 +288,13 @@ def build_article(h1, lead, formulas, example, crumbs, path,
   <h1>%(h1)s</h1>
   <p class="doc-lead">%(lead)s</p>
   <section class="doc-sec"><h2>%(secf)s</h2><ul class="doc-formulas">%(frows)s</ul></section>
+  %(varssec)s
   <section class="doc-sec"><h2>%(sece)s</h2><table class="doc-example">%(erows)s</table></section>
   %(faq)s
   %(rel)s
   <p class="doc-tip">%(tip)s</p>
 </article>""" % dict(cls=lang_cls, crumb=crumb_html, h1=esc(h1_), lead=esc(lead_),
-                     secf=sec_f, sece=sec_e, frows=frows, erows=erows, tip=esc(tip),
+                     secf=sec_f, sece=sec_e, frows=frows, varssec=vars_sec, erows=erows, tip=esc(tip),
                      faq=seo_common.faq_html(faqs, "zh" if zh else "en"),
                      rel=seo_common.related_html(links, "zh" if zh else "en"))
     zh_html = _one(h1, lead, formulas, example, crumbs, "doc-lang-zh")
@@ -401,11 +428,20 @@ for g in geo:
     path = "geometry/" + slug
     fields_txt = "、".join("%s=%s" % (re.sub(r"\s*\(.*?\)", "", ff["label"]), fmt_num(ff["value"])) for ff in g["fields"])
     res_txt = "；".join("%s = %s %s" % (r["label"], fmt_num(r["value"]), r["unit"]) for r in g["results"])
-    ex = [("输入参数", fields_txt)] + [(r["label"], "%s %s" % (fmt_num(r["value"]), r["unit"])) for r in g["results"]]
-    ex.append(("说明", "结果由本页计算器按默认参数实时生成，可修改参数重新计算"))
+    # P0-2：公式区只放真公式；参数放入“参数说明”区（formulas 首项之后的元素）
+    # P0-3：示例结果用工程有效数字 + 千分位 + 次级单位（数值不变，仅展示格式化）
+    ex = [("代入", fields_txt)]
+    for r in g["results"]:
+        disp = "%s %s" % (fmt_eng(r["value"]), r["unit"])
+        su = sub_unit(r["value"], r["unit"])
+        if su:
+            disp += "，" + su
+        ex.append((r["label"], disp))
+    ex.append(("说明", "以上为默认参数下的代入结果，修改参数即时重算"))
     formulas = [("计算公式", g["fx"])]
     for ff in g["fields"]:
-        formulas.append((re.sub(r"\s*\(.*?\)", "", ff["label"]), "输入值 %s（单位见输入框）" % fmt_num(ff["value"])))
+        formulas.append((LATIN.sub("", ff["label"]).strip() or ff["label"],
+                         "%s（单位见输入框，示例取 %s）" % (re.sub(r"\s*\(.*?\)", "", ff["label"]).strip(), fmt_num(ff["value"]))))
     base_name = g["name"][:-3] if g["name"].endswith("计算器") else g["name"]
     h1_zh = g["name"] if g["name"].endswith("计算器") else (g["name"] + "计算器")
     crumbs = [("首页","/"),("几何计算器","/geometry/"),(h1_zh,"/"+path+"/")]
@@ -423,14 +459,20 @@ for g in geo:
     fields_en_txt = ", ".join("%s = %s" % (en_of(ff["label"]) or ff["label"], fmt_num(ff["value"])) for ff in g["fields"])
     formulas_en = [("Formula", g["fx"])]
     for ff in g["fields"]:
-        formulas_en.append((en_of(ff["label"]) or LATIN.sub("", ff["label"]).strip() or ff["label"],
-                            "Input value = %s (unit shown in the input field)" % fmt_num(ff["value"])))
-    ex_en = [("Input", fields_en_txt)]
+        vname = en_of(ff["label"]) or LATIN.sub("", ff["label"]).strip() or ff["label"]
+        key = re.sub(r"\s*\(.*?\)", "", vname).strip()
+        formulas_en.append((key, "%s (see input field for unit; example: %s)" % (vname, fmt_num(ff["value"]))))
+    ex_en = [("Substitute", fields_en_txt)]
     for r in g["results"]:
-        ex_en.append((en_of(r["label"]) or r["label"], "%s %s" % (fmt_num(r["value"]), r["unit"])))
-    ex_en.append(("Note", "Results are generated from the default parameters on this page; adjust the values to recalculate."))
+        disp = "%s %s" % (fmt_eng(r["value"]), r["unit"])
+        su = sub_unit(r["value"], r["unit"])
+        if su:
+            disp += "; " + su
+        ex_en.append((en_of(r["label"]) or r["label"], disp))
+    ex_en.append(("Note", "Results above use the default parameters; they update instantly when you change inputs."))
 
-    make_page(path, "%s - 在线%s计算 - 工程计算工具箱" % (h1_zh, base_name),
+    short_title = ("%s - 工程计算工具箱" % h1_zh) if len(h1_zh) >= 12 else ("%s | 公式与在线计算 - 工程计算工具箱" % h1_zh)
+    make_page(path, short_title,
               desc, kw, h1_zh,
               "在线%s，输入参数即时得到计算结果，并在图形上标注所需参数的位置。" % h1_zh,
               formulas, ex, "view-geo", None, "geo", crumbs, geo_item=g["id"],

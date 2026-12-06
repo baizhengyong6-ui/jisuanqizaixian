@@ -142,7 +142,7 @@ PAGES = [
          params_en="h (web depth), b (flange width), c (lip), t (thickness)",
          presets="C140×50×20×2.0 ~ C250×80×20×3.0 共 10 种冷弯 C 型钢",
          presets_en="10 cold-formed C-channels from C140×50×20×2.0 to C250×80×20×3.0",
-         desc="在线 C 型钢（冷弯薄壁槽形钢）截面特性计算器，内置 10 种常用 C 型钢规格下拉选型，也可手输腹板高、翼缘宽、卷边与壁厚；计算截面面积、惯性矩、抵抗矩、回转半径、静矩与每米理论重量，截面图含冷弯圆角与卷边标注。",
+         desc="在线 C 型钢截面特性计算器，内置常用规格下拉，也可手输尺寸；算面积、惯性矩、抵抗矩、回转半径、静矩与每米理论重量，含冷弯圆角与尺寸图，本地计算不上传。",
          desc_en="Online C-channel (cold-formed thin-walled) section calculator with 10 common sizes, or enter web depth, flange width, lip and thickness. Computes area, moments, moduli, radii, first moments and weight per metre; diagram shows cold-formed corners and lips.",
          kw="C型钢计算器,C型钢截面特性,冷弯C型钢,C型钢惯性矩,C型钢理论重量,檩条计算,在线计算",
          lead="下拉选常用冷弯 C 型钢规格，或输入 h、b、c、t，即时得到 C 型钢截面特性与每米重量；卷边与冷弯圆角在简图中标注。",
@@ -223,7 +223,7 @@ PAGES = [
          params_en="B (width), H (height), t (wall thickness)",
          presets="□50×30×3 ~ □300×200×10 共 17 种常用矩形/方管",
          presets_en="17 common rectangular/square tubes from □50×30×3 to □300×200×10",
-         desc="在线矩形管（方矩管）重量与截面特性计算器，内置 17 种常用矩形/正方形钢管规格下拉选型，也可手输宽 B、高 H、壁厚 t；按带圆角的矩形空心截面计算面积、惯性矩 Ix/Iy、抵抗矩、回转半径、静矩与每米理论重量，附内外圆角标注的截面图。",
+         desc="在线矩形管重量与截面特性计算器，内置常用规格下拉，也可手输宽高壁厚；按带圆角空心截面算面积、惯性矩、抵抗矩、回转半径与每米理论重量，附截面图，本地计算不上传。",
          desc_en="Online rectangular/square hollow section weight and properties calculator with 17 common sizes, or enter width B, height H and wall thickness t. Computes area, Ix/Iy, moduli, radii, first moments and weight per metre for a rounded rectangular hollow section, with a dimensioned diagram.",
          kw="矩形管重量计算器,方矩管理论重量,矩形管截面特性,方管惯性矩,矩形空心截面,在线计算",
          lead="下拉选常用矩形/方管规格，或输入 B、H、t，即时得到截面面积、惯性矩、抵抗矩、回转半径与每米理论重量；内外圆角在简图中标出。",
@@ -250,7 +250,7 @@ PAGES = [
          params_en="d (diameter)",
          presets="φ12 ~ φ100 共 12 种常用圆钢直径",
          presets_en="12 common round bar diameters from φ12 to φ100",
-         desc="在线圆钢（实心圆棒）重量与截面特性计算器，内置 φ12~φ100 共 12 种常用直径下拉选型，也可手输任意直径 d；按闭式公式精确计算截面面积、惯性矩 I、抵抗矩 W、回转半径 i、半截面静矩与每米理论重量，附圆形截面尺寸图。",
+         desc="在线圆钢重量与截面特性计算器，内置常用直径下拉，也可手输直径；按闭式公式算面积、惯性矩、抵抗矩、回转半径与每米理论重量，附尺寸图，浏览器本地计算不上传。",
          desc_en="Online solid round bar weight and section calculator with 12 common diameters from φ12 to φ100, or enter any diameter d. Exact closed-form area, moment I, modulus W, radius i, half-section first moment and weight per metre, with a dimensioned circular diagram.",
          kw="圆钢计算器,圆钢理论重量,圆钢截面特性,圆钢重量表,实心圆钢,φ25重量,在线计算",
          lead="下拉选常用圆钢直径，或输入直径 d，即时得到圆钢截面面积、惯性矩、抵抗矩、回转半径与每米理论重量。",
@@ -406,14 +406,16 @@ def build_page(p):
         html = re.sub(r'<footer class="seo-content">.*?</footer>',
                       lambda m: seo_common.sub_footer(site_m.group(0)), html, count=1, flags=re.S)
     # 注入组件与文档
-    html = html.replace('<main class="main">', '<main class="main">\n    ' + widget, 1)
+    html = re.sub(r'(<main class="main"[^>]*>)',
+                  lambda m: m.group(1) + '\n    ' + widget, html, count=1)
     html = html.replace('  </main>', '    ' + article + "\n  </main>", 1)
     # 隐藏四视图（用样式而非 JS，保证首屏只见计算器）
     hide = '<style>body[data-section] .view{display:none!important;}</style>\n'
     html = html.replace('</head>', hide + '</head>', 1)
     # 引入 section-calc.js
-    html = html.replace('<script src="/traffic.js"></script>',
-                        '<script src="/section-calc.js"></script>\n<script src="/traffic.js"></script>', 1)
+    html = re.sub(r'<script src="/traffic\.js(?:\?[^"]*)?"></script>',
+                  '<script src="/section-calc.js?v=20261206"></script>\n<script src="/traffic.js?v=20261206"></script>',
+                  html, count=1)
     # sr-only h1 去掉，避免与可见 H1 重复
     html = re.sub(r'<h1 class="sr-only">.*?</h1>\s*', '', html, count=1, flags=re.S)
     target = os.path.join(ROOT, path, "index.html")

@@ -148,11 +148,31 @@ npx serve .
 
 页面不是手写一堆重复 HTML，而是**模板 + 脚本生成**：
 
+一键重建（推荐，顺序正确且全部幂等）：
+
 ```bash
-python tools/build_pages.py      # 重新生成各功能页（同步导航、头部、页脚）
-python tools/gen_sitemap.py      # 重新生成 sitemap.xml
-python tools/build_steel_pages.py  # 型钢表数据有更新时重新生成 3 张表
+python tools/rebuild_all.py
 ```
+
+它会依次：重建功能页 / 型钢计算器 / 回转半径 / 型钢表 → 重写首页全站索引 →
+后处理（注入「计算依据与版本」、删子页重复 site-index、删 meta keywords）→ 生成 sitemap。
+`postbuild.py` 幂等，可单独重复运行，不会重复注入。
+
+如需单独重建某一类：
+
+```bash
+python tools/build_pages.py            # 功能页 + 4 个分类页（同步导航/头部/页脚）
+python tools/build_section_calc_pages.py  # 9 个型钢截面计算器
+python tools/build_radius_page.py      # 回转半径计算器
+python tools/build_steel_pages.py      # 3 张型钢规格表
+python tools/build_site_index.py       # 首页全站索引
+python tools/postbuild.py              # 后处理：依据区块 / 删子页索引 / 删 keywords
+python tools/gen_sitemap.py            # sitemap.xml
+```
+
+注意：改了 `index.html` 模板后，`build_section_calc_pages.py` /
+`build_radius_page.py` / `build_steel_pages.py` 用正则匹配 `<main class="main">`
+与脚本引用（兼容 `id=` / `?v=` 版本号），无需改脚本即可继承模板改动。
 
 ## 部署
 

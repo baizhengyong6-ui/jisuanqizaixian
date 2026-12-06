@@ -215,11 +215,14 @@ def build_faqs(formulas, example, formulas_en, example_en):
     hub = bool(formulas) and formulas[0][0] in ("分类工具", "Tools in this category")
     faqs = []
     if formulas and not hub:
+        # 只引用真正的公式（首项），不要把“输入值/默认值”写进“用什么公式”的回答
+        f_zh = "%s：%s" % (formulas[0][0], formulas[0][1]) if formulas[0] else ""
+        f_en = "%s: %s" % (formulas_en[0][0], formulas_en[0][1]) if formulas_en and formulas_en[0] else ""
         faqs.append((
             "这个计算器使用什么公式？",
             "What formula does this calculator use?",
-            "本页与上方计算器使用同一套公式：" + _join_pairs(formulas) + "。",
-            "This page uses the same formulas as the calculator above: " + _join_pairs_en(formulas_en) + ".",
+            "本页与上方计算器使用同一套公式：" + f_zh + "。",
+            "This page uses the same formula as the calculator above: " + f_en + ".",
         ))
     elif hub:
         faqs.append((
@@ -318,7 +321,7 @@ def _fixed_or_geo(key):
     return None
 
 
-def related_for(path, limit=4):
+def related_for(path, limit=10):
     """path 如 engineering/simply-supported-beam 或 geometry/circle-area。"""
     path = (path or "").strip("/")
     out = []
@@ -349,6 +352,30 @@ def related_for(path, limit=4):
         add(FIXED["engineering"])
         add(FIXED["materials"])
         add(FIXED["geometry"])
+    # P1-5：补足到 8~12 条同组/相关链接（去重、排除自身）
+    is_steel = path.startswith("geometry/") and any(
+        path.endswith(k) for k in ("-calculator", "-size-list"))
+    if path.startswith("geometry/") and not is_steel:
+        # 几何页：补几个常用几何兄弟页
+        for k in ("circle-area", "triangle-area", "rectangle-area", "square-area",
+                  "cylinder-volume", "cone-volume", "sphere-volume", "circle-circumference"):
+            add(_fixed_or_geo(k))
+    elif is_steel:
+        # 型钢工具/规格表：补齐型钢兄弟页（这些是 FIXED 中的完整几何路径 key）
+        for k in ("geometry/h-beam-calculator", "geometry/i-beam-calculator",
+                  "geometry/channel-calculator", "geometry/angle-calculator",
+                  "geometry/cshape-calculator", "geometry/zshape-calculator",
+                  "geometry/tube-calculator", "geometry/rect-tube-calculator",
+                  "geometry/round-bar-calculator", "geometry/h-beam-size-list",
+                  "geometry/hk-beam-size-list", "geometry/t-beam-size-list"):
+            add(_fixed_or_geo(k))
+    else:
+        # 工程/材料/科学：补全套工程+材料相关页
+        for k in ("engineering/unit-conversion", "engineering/section-properties",
+                  "engineering/simply-supported-beam", "engineering/stress-check",
+                  "engineering/radius-of-gyration-calculator", "materials/steel-weight",
+                  "materials/density-conversion", "scientific"):
+            add(_fixed_or_geo(k))
     return out[:limit]
 
 

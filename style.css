@@ -3,7 +3,7 @@
     --card:#ffffff;
     --card-border:#e5eaf3;
     --text:#1e293b;
-    --text-muted:#94a3b8;
+    --text-muted:#5f6f85;
     --display-bg:#f7f9fd;
     --display-border:#e6ecf6;
     --key-bg:#ffffff;
@@ -434,10 +434,13 @@
   .doc-lead{font-size:13px;line-height:1.7;color:var(--text-muted);margin-bottom:16px;}
   .doc-sec{margin-bottom:15px;}
   .doc-sec h2{font-size:14px;color:var(--op-color);margin-bottom:8px;font-weight:700;}
-  .doc-formulas{list-style:none;display:flex;flex-direction:column;gap:5px;}
-  .doc-formulas li{display:flex;gap:10px;align-items:baseline;font-size:12px;line-height:1.6;}
+  .doc-formulas,.doc-vars{list-style:none;display:flex;flex-direction:column;gap:5px;}
+  .doc-formulas li,.doc-vars li{display:flex;gap:10px;align-items:baseline;font-size:12px;line-height:1.6;}
   .doc-formulas b{flex:none;min-width:74px;color:var(--text);}
-  .doc-formulas span{color:var(--text-muted);font-family:"SF Mono",Consolas,monospace;word-break:break-word;}
+  .doc-vars b{flex:none;min-width:46px;color:var(--text);}
+  .doc-formulas span,.doc-vars span{color:var(--text-muted);word-break:break-word;}
+  .doc-formulas span{font-family:"SF Mono",Consolas,monospace;}
+  .res-row b,.sc-row>b,.doc-example td{font-variant-numeric:tabular-nums;}
   .doc-example{border-collapse:collapse;width:100%;font-size:12px;}
   .doc-example th,.doc-example td{border:1px solid var(--key-border);padding:7px 10px;text-align:left;line-height:1.6;}
   .doc-example th{background:var(--display-bg);color:var(--text);width:110px;white-space:nowrap;}
@@ -731,3 +734,63 @@
 }
 .rg-verdict.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;}
 .rg-verdict.bad{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5;}
+
+/* ============ 任务书 P1/P2 增量：应力判定 / 无障碍 / 打印 / 性能 ============ */
+/* P1-2 应力验算满足/不满足判定条（与 .rg-verdict 同款，浅色用深色字保证对比度） */
+.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:600;line-height:1.6;}
+.verdict.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#0f766e;}
+.verdict.bad{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#b91c1c;}
+[data-theme="dark"] .verdict.ok{color:#6ee7b7;}
+[data-theme="dark"] .verdict.bad{color:#fca5a5;}
+.stress-disclaim{font-size:11px;color:var(--text-muted);line-height:1.6;margin-top:8px;}
+
+/* P1-6 结果区复制按钮 */
+.copy-btn{
+  position:absolute;top:6px;right:6px;z-index:2;
+  border:1px solid var(--key-border);background:var(--key-bg);color:var(--text-muted);
+  border-radius:6px;padding:3px 8px;font-size:10.5px;font-family:inherit;cursor:pointer;line-height:1.4;
+  transition:color .15s,border-color .15s;
+}
+.copy-btn:hover{color:var(--op-color);border-color:var(--op-color);}
+.result-box{padding-right:64px;}
+
+/* P2-2 无障碍：跳至主内容链接 */
+.skip-link{position:absolute;left:-9999px;top:-9999px;}
+.skip-link:focus{left:16px;top:16px;z-index:99999;padding:10px 16px;background:var(--card);color:var(--text);border:1px solid var(--op-color);border-radius:10px;box-shadow:var(--shadow);}
+/* P2-2 键盘焦点可见 */
+.key:focus-visible,.tab:focus-visible,.tbtn:focus-visible,.primary-btn:focus-visible,
+.nav-item:focus-visible,.nav-sub-item:focus-visible,.lang-select:focus-visible,
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{
+  outline:2px solid var(--op-color);outline-offset:2px;border-radius:6px;
+}
+/* P2-2 减少动态效果 */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+
+/* P1-3 移动端子工具横向滚动入口（替代 display:none） */
+@media(max-width:820px){
+  .nav-sub-item{display:flex;height:34px;font-size:12px;padding:0 12px;flex:0 0 auto;margin:0;border:1px solid var(--tool-border);background:var(--tool-bg);}
+  .nav-sub-item .sub-ico{display:none;}
+  .nav-sub-item .sub-txt{white-space:nowrap;}
+  .nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .nav::-webkit-scrollbar{display:none;}
+  .nav-sub-scroll{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .nav-sub-scroll::-webkit-scrollbar{display:none;}
+  /* P2-4 移动端关闭 backdrop-filter 降负载 */
+  .app{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+}
+
+/* P2-4 CLS：结果框预留最小高度，避免结果出现瞬间推动下方内容 */
+.result-box{min-height:42px;}
+
+/* P1-6 打印样式：只保留结果/输入/公式/依据，A4 一页 */
+@media print{
+  .sidebar,.keyboard,.geo-chipbar,.toolbar,.site-index,.seo-sec,.skip-link,
+  .nav,.brand,.sidebar-foot,.footer,.seo-copy,#trafficLink,.copy-btn,.share-btn,.print-btn{display:none!important;}
+  body{padding:0;background:#fff;color:#000;}
+  .app,.main,.view,.seo-content,.doc-wrap{width:100%;max-width:none;box-shadow:none;background:#fff;backdrop-filter:none;}
+  .view{display:block!important;}
+  .result-box,.doc-basis,.doc-formulas,.doc-vars,.doc-example{break-inside:avoid;}
+  a{color:#000;text-decoration:none;}
+}

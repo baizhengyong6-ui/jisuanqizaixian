@@ -7,7 +7,8 @@
       'app.name':'工程计算工具箱','lang.label':'语言',
       'nav.sci':'科学计算器','nav.eng':'工程计算器','nav.mat':'材料计算器',
       'theme.dark':'深色','theme.light':'浅色',
-      'common.clear':'清空','common.calc':'计算','common.history':'历史',
+      'common.clear':'清空','common.calc':'计算','common.history':'历史','common.skip':'跳到计算区',
+      'common.copy':'复制结果','common.copied':'已复制','common.print':'打印',
       'sci.history':'历史','sci.histTitle':'计算历史','sci.empty':'暂无计算记录',
       'sci.foot':'支持键盘输入 · Enter 计算 · Esc 清空 · ↑↓ 翻历史',
       'err.bracket':'括号不匹配','err.funcParen':'函数缺少括号',
@@ -30,6 +31,9 @@
       'eng.stress.title':'应力验算','eng.stress.axial':'轴心受力 σ = N / A','eng.stress.bend':'受弯 σ = M / W',
       'eng.stress.N':'轴力 N (kN)','eng.stress.A':'面积 A (mm²)','eng.stress.M':'弯矩 M (kN·m)','eng.stress.W':'截面模量 W (mm³)',
       'eng.stress.sigmaAxial':'轴心应力 σ','eng.stress.sigmaBend':'弯曲应力 σ','eng.stress.err':'请输入有效数值',
+      'eng.stress.f':'强度设计值 f (MPa)','eng.stress.ratio':'应力比 σ/f','eng.stress.fval':'强度设计值 f',
+      'eng.stress.ok':'满足要求（应力比 ≤ 1.0）','eng.stress.bad':'不满足要求（应力比 > 1.0）',
+      'eng.stress.disclaim':'仅做强度校核；未考虑稳定、局部承压、疲劳与抗震调整。',
       'mat.title':'材料计算器','mat.subtitle':'钢材理论重量 · 密度与重量换算','mat.steel.title':'钢材理论重量',
       'mat.steel.calc':'计算重量','mat.steel.one':'单件重量','mat.steel.total':'合计重量','mat.steel.ton':'合计吨数',
       'mat.steel.err':'请输入有效数值','mat.steel.errN':'数量须大于 0',
@@ -58,7 +62,8 @@
       'app.name':'工程計算工具箱','lang.label':'語言',
       'nav.sci':'科學計算器','nav.eng':'工程計算器','nav.mat':'材料計算器',
       'theme.dark':'深色','theme.light':'淺色',
-      'common.clear':'清空','common.calc':'計算','common.history':'歷史',
+      'common.clear':'清空','common.calc':'計算','common.history':'歷史','common.skip':'跳到計算區',
+      'common.copy':'複製結果','common.copied':'已複製','common.print':'列印',
       'sci.history':'歷史','sci.histTitle':'計算歷史','sci.empty':'暫無計算記錄',
       'sci.foot':'支援鍵盤輸入 · Enter 計算 · Esc 清空 · ↑↓ 翻歷史',
       'eng.title':'工程計算器','eng.subtitle':'單位換算 · 截面幾何特性 · 簡支梁 · 應力驗算',
@@ -80,6 +85,9 @@
       'eng.stress.title':'應力驗算','eng.stress.axial':'軸心受力 σ = N / A','eng.stress.bend':'受彎 σ = M / W',
       'eng.stress.N':'軸力 N (kN)','eng.stress.A':'面積 A (mm²)','eng.stress.M':'彎矩 M (kN·m)','eng.stress.W':'截面模數 W (mm³)',
       'eng.stress.sigmaAxial':'軸心應力 σ','eng.stress.sigmaBend':'彎曲應力 σ','eng.stress.err':'請輸入有效數值',
+      'eng.stress.f':'強度設計值 f (MPa)','eng.stress.ratio':'應力比 σ/f','eng.stress.fval':'強度設計值 f',
+      'eng.stress.ok':'滿足要求（應力比 ≤ 1.0）','eng.stress.bad':'不滿足要求（應力比 > 1.0）',
+      'eng.stress.disclaim':'僅做強度校核；未考慮穩定、局部承壓、疲勞與抗震調整。',
       'mat.title':'材料計算器','mat.subtitle':'鋼材理論重量 · 密度與重量換算','mat.steel.title':'鋼材理論重量',
       'mat.steel.calc':'計算重量','mat.steel.one':'單件重量','mat.steel.total':'合計重量','mat.steel.ton':'合計噸數',
       'mat.steel.err':'請輸入有效數值','mat.steel.errN':'數量須大於 0',
@@ -109,7 +117,8 @@
       'app.name':'Engineering Toolbox','lang.label':'Language',
       'nav.sci':'Scientific','nav.eng':'Engineering','nav.mat':'Materials',
       'theme.dark':'Dark','theme.light':'Light',
-      'common.clear':'Clear','common.calc':'Calculate','common.history':'History',
+      'common.clear':'Clear','common.calc':'Calculate','common.history':'History','common.skip':'Skip to calculator',
+      'common.copy':'Copy result','common.copied':'Copied','common.print':'Print',
       'sci.history':'History','sci.histTitle':'Calculation History','sci.empty':'No records yet',
       'sci.foot':'Keyboard supported · Enter = calculate · Esc = clear · ↑↓ = history',
       'eng.title':'Engineering Calculator','eng.subtitle':'Unit conversion · Section properties · Simply supported beam · Stress check',
@@ -131,6 +140,9 @@
       'eng.stress.title':'Stress Check','eng.stress.axial':'Axial stress σ = N / A','eng.stress.bend':'Bending stress σ = M / W',
       'eng.stress.N':'Axial force N (kN)','eng.stress.A':'Area A (mm²)','eng.stress.M':'Moment M (kN·m)','eng.stress.W':'Section modulus W (mm³)',
       'eng.stress.sigmaAxial':'Axial stress σ','eng.stress.sigmaBend':'Bending stress σ','eng.stress.err':'Enter valid values',
+      'eng.stress.f':'Strength design value f (MPa)','eng.stress.ratio':'Stress ratio σ/f','eng.stress.fval':'Strength design value f',
+      'eng.stress.ok':'OK (stress ratio ≤ 1.0)','eng.stress.bad':'Not adequate (stress ratio > 1.0)',
+      'eng.stress.disclaim':'Strength check only; stability, local bearing, fatigue and seismic adjustment are not considered.',
       'mat.title':'Material Calculator','mat.subtitle':'Steel theoretical weight · Density & weight conversion','mat.steel.title':'Steel Theoretical Weight',
       'mat.steel.calc':'Calculate Weight','mat.steel.one':'Unit weight','mat.steel.total':'Total weight','mat.steel.ton':'Total tonnage',
       'mat.steel.err':'Enter valid values','mat.steel.errN':'Quantity must be greater than 0',
@@ -264,11 +276,17 @@
   }catch(e){
     document.body.setAttribute('data-theme','dark');
   }
+  function syncThemeAria(){
+    const dark=document.body.getAttribute('data-theme')==='dark';
+    themeBtn.setAttribute('aria-pressed', dark?'true':'false');
+  }
+  syncThemeAria();
   themeBtn.addEventListener('click',function(){
     const dark=document.body.getAttribute('data-theme')==='dark';
     if(dark) document.body.removeAttribute('data-theme');
     else document.body.setAttribute('data-theme','dark');
     this.textContent=(!dark)?('☀️ '+t('theme.light')):('🌙 '+t('theme.dark'));
+    syncThemeAria();
     try{ localStorage.setItem('sci-calc-theme',dark?'light':'dark'); }catch(e){}
   });
 
@@ -547,6 +565,22 @@
   function rowsHTML(rows){ return rows.map(r=>'<div class="res-row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join(''); }
   function errHTML(msg){ return '<div class="res-err">'+msg+'</div>'; }
   const nfmt=(x,d)=>{ if(!isFinite(x)) return '—'; if(d===undefined) return String(parseFloat(x.toPrecision(10))); return x.toFixed(d); };
+  // 工程有效数字格式化：默认 6 位有效数字 + 千分位；极大/极小用科学计数法。仅影响展示，不改变数值。
+  function fmtEngJS(x, sig){
+    sig=sig||6;
+    if(!isFinite(x)) return '—';
+    if(x===0) return '0';
+    const a=Math.abs(x);
+    if(a>=1e7 || a<1e-4) return x.toExponential(3).replace('e+','×10^').replace('e-','×10^-');
+    const d=Math.max(0, sig-Math.floor(Math.log10(a))-1);
+    return x.toLocaleString('zh-CN',{minimumFractionDigits:0,maximumFractionDigits:d});
+  }
+  // 体积/面积给次级单位换算（与静态示例一致）
+  function subUnitJS(value, unit){
+    if(unit==='mm³') return ' ≈ '+fmtEngJS(value/1e6,4)+' L';
+    if(unit==='mm²') return ' ≈ '+fmtEngJS(value/1e6,4)+' m²';
+    return '';
+  }
 
   // 单位换算：单位项 [显示名, 每基准单位换算系数(换算为基准需除以它), i18n键]
   const UNIT_GROUPS={
@@ -664,19 +698,33 @@
 
   // 应力验算
   function calcStress(kind){
-    const box=document.getElementById(kind==='axial'?'stressAxialResult':'stressBendResult');
-    if(kind==='axial'){
+    const axial=(kind==='axial');
+    const box=document.getElementById(axial?'stressAxialResult':'stressBendResult');
+    const fEl=document.getElementById(axial?'stressFAxial':'stressFBend');
+    const f=parseFloat(fEl&&fEl.value);
+    let sigma,label;
+    if(axial){
       const N=parseFloat(document.getElementById('stressN').value);
       const A=parseFloat(document.getElementById('stressA').value);
       if(isNaN(N)||isNaN(A)||A<=0){ box.innerHTML=errHTML(t('eng.stress.err'));return; }
-      const sigma=N*1000/A;
-      box.innerHTML=rowsHTML([[t('eng.stress.sigmaAxial'),nfmt(sigma,3)+' MPa'],['= ',nfmt(sigma,3)+' N/mm²']]);
+      sigma=N*1000/A; label=t('eng.stress.sigmaAxial');
     }else{
       const M=parseFloat(document.getElementById('stressM').value);
       const W=parseFloat(document.getElementById('stressW').value);
       if(isNaN(M)||isNaN(W)||W<=0){ box.innerHTML=errHTML(t('eng.stress.err'));return; }
-      const sigma=M*1e6/W;
-      box.innerHTML=rowsHTML([[t('eng.stress.sigmaBend'),nfmt(sigma,3)+' MPa'],['= ',nfmt(sigma,3)+' N/mm²']]);
+      sigma=M*1e6/W; label=t('eng.stress.sigmaBend');
+    }
+    const rows=[[label,nfmt(sigma,3)+' MPa'],[t('eng.stress.fval'),nfmt(f,3)+' MPa']];
+    if(!isNaN(f)&&f>0){
+      const ratio=sigma/f;
+      rows.push([t('eng.stress.ratio'),nfmt(ratio,3)]);
+      const ok=ratio<=1.0;
+      rows.push(['=',nfmt(sigma,3)+' / '+nfmt(f,3)]);
+      box.innerHTML=rowsHTML(rows)
+        +'<div class="verdict '+(ok?'ok':'bad')+'" role="status">'+(ok?t('eng.stress.ok'):t('eng.stress.bad'))+'</div>'
+        +'<div class="stress-disclaim">'+t('eng.stress.disclaim')+'</div>';
+    }else{
+      box.innerHTML=rowsHTML(rows)+'<div class="stress-disclaim">'+t('eng.stress.disclaim')+'</div>';
     }
   }
   document.getElementById('stressAxialCalc').addEventListener('click',()=>calcStress('axial'));
@@ -1083,7 +1131,7 @@
       if(isNaN(x)||x<0){ document.getElementById('geoResult').innerHTML=errHTML(t('mat.steel.err'));return; }
       v[fld.k]=x;
     }
-    const rows=it.c(v).map(r=>[t(r[0]),nfmt(r[1],4)+' '+r[2]]);
+    const rows=it.c(v).map(r=>[t(r[0]),fmtEngJS(r[1])+' '+r[2]+subUnitJS(r[1],r[2])]);
     document.getElementById('geoResult').innerHTML=rowsHTML(rows);
   }
   function clearGeo(){
@@ -1172,11 +1220,45 @@
     document.querySelectorAll('[data-en-title]').forEach(el=>{
       el.title = isZh ? (el.getAttribute('data-zh-title')||el.title) : el.getAttribute('data-en-title');
     });
+    // 无障碍 aria-label 随语言切换
+    document.querySelectorAll('[data-aria-en]').forEach(el=>{
+      el.setAttribute('aria-label', isZh ? (el.getAttribute('data-aria-zh')||el.getAttribute('aria-label')) : el.getAttribute('data-aria-en'));
+    });
     fillGeoItems(); renderGeoFields(); buildGeoChips(); };
 
   /* ==================== 启动 ==================== */
+  // P1-6 结果区复制按钮：为每个结果框注入“复制结果”，复制其纯文本（含输入条件标题）
+  function initCopyButtons(){
+    document.querySelectorAll('.result-box').forEach(function(box){
+      if(box.querySelector('.copy-btn')) return;
+      box.style.position=box.style.position||'relative';
+      var btn=document.createElement('button');
+      btn.type='button'; btn.className='copy-btn';
+      btn.setAttribute('aria-label', t('common.copy'));
+      btn.textContent=t('common.copy');
+      btn.addEventListener('click',function(){
+        var url=location.origin+location.pathname;
+        var card=box.closest('.card');
+        var h=card&&card.querySelector('h3,h4');
+        var head=(h?h.textContent.trim():'')+' · '+url;
+        var text=head+'\n'+box.innerText.replace(/\n{2,}/g,'\n').trim();
+        var done=function(){ var old=btn.textContent; btn.textContent=t('common.copied');
+          setTimeout(function(){btn.textContent=old;},1500); };
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done,function(){ legacyCopy(text,done); });
+        }else{ legacyCopy(text,done); }
+      });
+      box.appendChild(btn);
+    });
+  }
+  function legacyCopy(text,done){
+    var ta=document.createElement('textarea'); ta.value=text;
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta);
+  }
   render();
   applyLang();
+  initCopyButtons();
   // 爬虫保持 HTML 里的简体中文规范页；只有真人访客才按 IP / 浏览器语言切换
   if(!urlLangLocked && !isLikelyBot()) detectLangByIP().then(l=>{ if(l!==lang) setLang(l); }).catch(()=>{});
 })();
