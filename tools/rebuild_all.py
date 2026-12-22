@@ -11,11 +11,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 STEPS = [
+    'gen_steel_database.py',
     'build_pages.py',
     'build_section_calc_pages.py',
     'build_radius_page.py',
     'build_steel_pages.py',
+    'build_steel_db_pages.py',
+    'build_teaching_pages.py',
     'build_site_index.py',
+    'inject_common_mistakes.py',
     'postbuild.py',
     'gen_sitemap.py',
 ]

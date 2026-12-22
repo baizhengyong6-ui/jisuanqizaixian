@@ -27,6 +27,7 @@
       'eng.beam.calc':'计算内力与挠度',
       'eng.beam.M':'最大弯矩 Mmax','eng.beam.V':'最大剪力 Vmax','eng.beam.f':'跨中挠度 f','eng.beam.ratio':'挠度参考',
       'eng.beam.needEI':'填 E、I 可算','eng.beam.err':'请输入有效荷载与跨度',
+      'eng.beam.type':'荷载类型','eng.beam.t.udl':'均布荷载 q','eng.beam.t.point':'跨中集中力 P','eng.beam.t.pointpos':'任意位置集中力 P','eng.beam.t.combo':'均布+跨中集中力','eng.beam.P':'集中力 P (kN)','eng.beam.a':'荷载位置 a (m)','eng.beam.RA':'左支座反力 RA','eng.beam.RB':'右支座反力 RB','eng.beam.errPos':'荷载位置须在 0 与跨度之间',
       'eng.beam.note':'M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；挠度参考按 L/400 估算。',
       'eng.stress.title':'应力验算','eng.stress.axial':'轴心受力 σ = N / A','eng.stress.bend':'受弯 σ = M / W',
       'eng.stress.N':'轴力 N (kN)','eng.stress.A':'面积 A (mm²)','eng.stress.M':'弯矩 M (kN·m)','eng.stress.W':'截面模量 W (mm³)',
@@ -34,6 +35,7 @@
       'eng.stress.f':'强度设计值 f (MPa)','eng.stress.ratio':'应力比 σ/f','eng.stress.fval':'强度设计值 f',
       'eng.stress.ok':'满足要求（应力比 ≤ 1.0）','eng.stress.bad':'不满足要求（应力比 > 1.0）',
       'eng.stress.disclaim':'仅做强度校核；未考虑稳定、局部承压、疲劳与抗震调整。',
+      'eng.stress.l0':'计算长度 l₀ (mm)','eng.stress.ix':'回转半径 i (mm)','eng.stress.cls':'截面分类','eng.stress.cls.a':'a 类','eng.stress.cls.b':'b 类','eng.stress.cls.c':'c 类','eng.stress.cls.d':'d 类','eng.stress.lambda':'长细比 λ=l₀/i','eng.stress.phi':'稳定系数 φ','eng.stress.stableN':'稳定应力 N/(φA)','eng.stress.stableRatio':'稳定应力比',
       'mat.title':'材料计算器','mat.subtitle':'钢材理论重量 · 密度与重量换算','mat.steel.title':'钢材理论重量',
       'mat.steel.calc':'计算重量','mat.steel.one':'单件重量','mat.steel.total':'合计重量','mat.steel.ton':'合计吨数',
       'mat.steel.err':'请输入有效数值','mat.steel.errN':'数量须大于 0',
@@ -81,6 +83,7 @@
       'eng.beam.calc':'計算內力與撓度',
       'eng.beam.M':'最大彎矩 Mmax','eng.beam.V':'最大剪力 Vmax','eng.beam.f':'跨中撓度 f','eng.beam.ratio':'撓度參考',
       'eng.beam.needEI':'填 E、I 可算','eng.beam.err':'請輸入有效荷載與跨度',
+      'eng.beam.type':'荷載類型','eng.beam.t.udl':'均布荷載 q','eng.beam.t.point':'跨中集中力 P','eng.beam.t.pointpos':'任意位置集中力 P','eng.beam.t.combo':'均布+跨中集中力','eng.beam.P':'集中力 P (kN)','eng.beam.a':'荷載位置 a (m)','eng.beam.RA':'左支座反力 RA','eng.beam.RB':'右支座反力 RB','eng.beam.errPos':'荷載位置須在 0 與跨度之間',
       'eng.beam.note':'M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；撓度參考按 L/400 估算。',
       'eng.stress.title':'應力驗算','eng.stress.axial':'軸心受力 σ = N / A','eng.stress.bend':'受彎 σ = M / W',
       'eng.stress.N':'軸力 N (kN)','eng.stress.A':'面積 A (mm²)','eng.stress.M':'彎矩 M (kN·m)','eng.stress.W':'截面模數 W (mm³)',
@@ -88,6 +91,7 @@
       'eng.stress.f':'強度設計值 f (MPa)','eng.stress.ratio':'應力比 σ/f','eng.stress.fval':'強度設計值 f',
       'eng.stress.ok':'滿足要求（應力比 ≤ 1.0）','eng.stress.bad':'不滿足要求（應力比 > 1.0）',
       'eng.stress.disclaim':'僅做強度校核；未考慮穩定、局部承壓、疲勞與抗震調整。',
+      'eng.stress.l0':'計算長度 l₀ (mm)','eng.stress.ix':'迴轉半徑 i (mm)','eng.stress.cls':'截面分類','eng.stress.cls.a':'a 類','eng.stress.cls.b':'b 類','eng.stress.cls.c':'c 類','eng.stress.cls.d':'d 類','eng.stress.lambda':'長細比 λ=l₀/i','eng.stress.phi':'穩定係數 φ','eng.stress.stableN':'穩定應力 N/(φA)','eng.stress.stableRatio':'穩定應力比',
       'mat.title':'材料計算器','mat.subtitle':'鋼材理論重量 · 密度與重量換算','mat.steel.title':'鋼材理論重量',
       'mat.steel.calc':'計算重量','mat.steel.one':'單件重量','mat.steel.total':'合計重量','mat.steel.ton':'合計噸數',
       'mat.steel.err':'請輸入有效數值','mat.steel.errN':'數量須大於 0',
@@ -136,6 +140,7 @@
       'eng.beam.calc':'Calculate Forces & Deflection',
       'eng.beam.M':'Max moment Mmax','eng.beam.V':'Max shear Vmax','eng.beam.f':'Midspan deflection f','eng.beam.ratio':'Deflection ref.',
       'eng.beam.needEI':'enter E, I','eng.beam.err':'Enter valid load and span',
+      'eng.beam.type':'Load type','eng.beam.t.udl':'Uniform load q','eng.beam.t.point':'Midspan point load P','eng.beam.t.pointpos':'Point load P at position','eng.beam.t.combo':'Uniform + midspan point','eng.beam.P':'Point load P (kN)','eng.beam.a':'Load position a (m)','eng.beam.RA':'Left reaction RA','eng.beam.RB':'Right reaction RB','eng.beam.errPos':'Load position must be between 0 and span',
       'eng.beam.note':'M=qL²/8, V=qL/2, f=5qL⁴/(384EI); deflection reference uses L/400.',
       'eng.stress.title':'Stress Check','eng.stress.axial':'Axial stress σ = N / A','eng.stress.bend':'Bending stress σ = M / W',
       'eng.stress.N':'Axial force N (kN)','eng.stress.A':'Area A (mm²)','eng.stress.M':'Moment M (kN·m)','eng.stress.W':'Section modulus W (mm³)',
@@ -143,6 +148,7 @@
       'eng.stress.f':'Strength design value f (MPa)','eng.stress.ratio':'Stress ratio σ/f','eng.stress.fval':'Strength design value f',
       'eng.stress.ok':'OK (stress ratio ≤ 1.0)','eng.stress.bad':'Not adequate (stress ratio > 1.0)',
       'eng.stress.disclaim':'Strength check only; stability, local bearing, fatigue and seismic adjustment are not considered.',
+      'eng.stress.l0':'Effective length l₀ (mm)','eng.stress.ix':'Radius of gyration i (mm)','eng.stress.cls':'Section category','eng.stress.cls.a':'Class a','eng.stress.cls.b':'Class b','eng.stress.cls.c':'Class c','eng.stress.cls.d':'Class d','eng.stress.lambda':'Slenderness λ=l₀/i','eng.stress.phi':'Stability factor φ','eng.stress.stableN':'Stable stress N/(φA)','eng.stress.stableRatio':'Stability ratio',
       'mat.title':'Material Calculator','mat.subtitle':'Steel theoretical weight · Density & weight conversion','mat.steel.title':'Steel Theoretical Weight',
       'mat.steel.calc':'Calculate Weight','mat.steel.one':'Unit weight','mat.steel.total':'Total weight','mat.steel.ton':'Total tonnage',
       'mat.steel.err':'Enter valid values','mat.steel.errN':'Quantity must be greater than 0',
@@ -673,29 +679,65 @@
   renderSecFields('rect');
   document.getElementById('secCalc').addEventListener('click',calcSection);
 
-  // 简支梁
+  // 简支梁（多荷载类型）
   function calcBeam(){
-    const q=parseFloat(document.getElementById('beamQ').value);
+    const typeEl=document.getElementById('beamType');
+    const type=typeEl?typeEl.value:'udl';
+    const q=parseFloat(document.getElementById('beamQ').value)||0;
+    const P=parseFloat(document.getElementById('beamP').value)||0;
+    const a=parseFloat(document.getElementById('beamA').value)||0;
     const L=parseFloat(document.getElementById('beamL').value);
     const E=parseFloat(document.getElementById('beamE').value);
     const Ix=parseFloat(document.getElementById('beamI').value);
     const box=document.getElementById('beamResult');
-    if(isNaN(q)||isNaN(L)||L<=0){ box.innerHTML=errHTML(t('eng.beam.err'));return; }
-    const M=q*L*L/8,V=q*L/2;
-    let f='—';
+    if(isNaN(L)||L<=0){ box.innerHTML=errHTML(t('eng.beam.err'));return; }
+    let RA,RB,Mmax,Vmax;
+    const b=L-a;
+    if(type==='udl'){
+      RA=RB=q*L/2; Mmax=q*L*L/8; Vmax=q*L/2;
+    }else if(type==='point-mid'){
+      RA=RB=P/2; Mmax=P*L/4; Vmax=P/2;
+    }else if(type==='point-pos'){
+      if(a<=0||a>=L){ box.innerHTML=errHTML(t('eng.beam.errPos'));return; }
+      RA=P*b/L; RB=P*a/L; Mmax=P*a*b/L; Vmax=Math.max(RA,RB);
+    }else{ // udl-point
+      RA=RB=(q*L+P)/2; Mmax=q*L*L/8+P*L/4; Vmax=q*L/2+P/2;
+    }
+    // 挠度（跨中，mm）；q kN/m、P kN、L m、E GPa(=1e3 N/mm²)、I mm⁴
+    let f='—',fv=NaN;
     if(!isNaN(E)&&E>0&&!isNaN(Ix)&&Ix>0){
-      const fmm=5*q*Math.pow(L*1000,4)/(384*(E*1000)*Ix);
-      f=nfmt(fmm,3)+' mm';
+      const EI=E*1e3*Ix; // N·mm²
+      const Lmm=L*1000;
+      let fm=0; // N·mm^3 / (N·mm²) => mm
+      if(type==='udl') fm=5*(q)*Math.pow(Lmm,4)/(384*EI);           // q kN/m = N/mm
+      else if(type==='point-mid') fm=P*1000*Math.pow(Lmm,3)/(48*EI);
+      else if(type==='point-pos'){
+        const am=a*1000,bm=b*1000;
+        // 集中力作用点挠度近似（简支梁，荷载点处）：P a² b² /(3 E I L)
+        fm=P*1000*am*am*bm*bm/(3*EI*Lmm);
+      }else fm=5*q*Math.pow(Lmm,4)/(384*EI)+P*1000*Math.pow(Lmm,3)/(48*EI);
+      fv=fm; f=nfmt(fm,3)+' mm';
     }
     let ratio='—';
-    const fv=parseFloat(f);
-    // 挠度比用实际跨度：L 为米，挠度为毫米，得到 L/n，不再写死 4000 mm
     if(!isNaN(fv)&&fv>0) ratio='L/'+nfmt((L*1000)/fv,0);
     else ratio=t('eng.beam.needEI');
-    box.innerHTML=rowsHTML([[t('eng.beam.M'),nfmt(M,3)+' kN·m'],[t('eng.beam.V'),nfmt(V,3)+' kN'],[t('eng.beam.f'),f],[t('eng.beam.ratio'),ratio]]);
+    const rows=[[t('eng.beam.RA'),nfmt(RA,3)+' kN'],[t('eng.beam.RB'),nfmt(RB,3)+' kN'],
+                [t('eng.beam.M'),nfmt(Mmax,3)+' kN·m'],[t('eng.beam.V'),nfmt(Vmax,3)+' kN'],
+                [t('eng.beam.f'),f],[t('eng.beam.ratio'),ratio]];
+    box.innerHTML=rowsHTML(rows);
   }
   document.getElementById('beamCalc').addEventListener('click',calcBeam);
 
+  // GB 50017-2017 轴心受压稳定系数 φ（附录D，Perry-Robertson 型；fy=235 Q235，E=206000）
+  function phiStable(lambda, cls){
+    const A={a:[0.41,0.986,0.152],b:[0.65,0.965,0.300],c:[0.73,0.906,0.595],d:[1.35,0.868,0.915]};
+    const p=A[cls]||A.b; const E=206000,fy=235;
+    const ln=lambda/Math.PI*Math.sqrt(fy/E);
+    if(ln<=0.215) return 1-p[0]*ln*ln;
+    const t=p[1]+p[2]*ln+ln*ln;
+    const phi=(t-Math.sqrt(t*t-4*ln*ln))/(2*ln*ln);
+    return isFinite(phi)?Math.min(1,phi):phi;
+  }
   // 应力验算
   function calcStress(kind){
     const axial=(kind==='axial');
@@ -715,17 +757,32 @@
       sigma=M*1e6/W; label=t('eng.stress.sigmaBend');
     }
     const rows=[[label,nfmt(sigma,3)+' MPa'],[t('eng.stress.fval'),nfmt(f,3)+' MPa']];
+    let ok=true;
     if(!isNaN(f)&&f>0){
-      const ratio=sigma/f;
+      const ratio=sigma/f; ok=ratio<=1.0;
       rows.push([t('eng.stress.ratio'),nfmt(ratio,3)]);
-      const ok=ratio<=1.0;
-      rows.push(['=',nfmt(sigma,3)+' / '+nfmt(f,3)]);
-      box.innerHTML=rowsHTML(rows)
-        +'<div class="verdict '+(ok?'ok':'bad')+'" role="status">'+(ok?t('eng.stress.ok'):t('eng.stress.bad'))+'</div>'
-        +'<div class="stress-disclaim">'+t('eng.stress.disclaim')+'</div>';
-    }else{
-      box.innerHTML=rowsHTML(rows)+'<div class="stress-disclaim">'+t('eng.stress.disclaim')+'</div>';
     }
+    // 轴心受压稳定验算
+    if(axial){
+      const l0=parseFloat(document.getElementById('stressL0').value);
+      const ix=parseFloat(document.getElementById('stressIx').value);
+      const cls=(document.getElementById('stressCls')||{}).value||'b';
+      if(!isNaN(l0)&&!isNaN(ix)&&ix>0&&!isNaN(f)&&f>0){
+        const lambda=l0/ix, phi=phiStable(lambda,cls);
+        const N=parseFloat(document.getElementById('stressN').value);
+        const A=parseFloat(document.getElementById('stressA').value);
+        const stable=phi>0?(N*1000/(phi*A)):NaN; // MPa
+        rows.push([t('eng.stress.lambda'),nfmt(lambda,1)]);
+        rows.push([t('eng.stress.phi')+' ('+cls+')',nfmt(phi,3)]);
+        rows.push([t('eng.stress.stableN'),nfmt(stable,3)+' MPa']);
+        const sr=stable/f;
+        rows.push([t('eng.stress.stableRatio'),nfmt(sr,3)]);
+        if(sr>1) ok=false;
+      }
+    }
+    box.innerHTML=rowsHTML(rows)
+      +'<div class="verdict '+(ok?'ok':'bad')+'" role="status">'+(ok?t('eng.stress.ok'):t('eng.stress.bad'))+'</div>'
+      +'<div class="stress-disclaim">'+t('eng.stress.disclaim')+'</div>';
   }
   document.getElementById('stressAxialCalc').addEventListener('click',()=>calcStress('axial'));
   document.getElementById('stressBendCalc').addEventListener('click',()=>calcStress('bend'));
@@ -1256,9 +1313,31 @@
     ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
     ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta);
   }
+  // P2-3 导出计算书：生成 A4 打印页眉（标题/网址/时间），仅打印输入、结果、公式与依据
+  function initPrintReport(){
+    var btn=document.getElementById('printReportBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var old=document.getElementById('printHeader'); if(old) old.remove();
+      var main=document.getElementById('mainContent')||document.querySelector('main'); if(!main) return;
+      var active=main.querySelector('.view.active')||main;
+      var h=active.querySelector('h1,.sc-head h2,.view-head h2,.teach-hero h2,.steel-doc h2')||main.querySelector('h1');
+      var title=h?h.textContent.trim():document.title;
+      var head=document.createElement('div'); head.id='printHeader'; head.className='print-header';
+      var b=document.createElement('div'); b.className='ph-brand';
+      b.textContent='聊城鑫垚建筑设计有限公司 · 工程计算工具箱 / Liaocheng Xinyao Architectural Design Co., Ltd.';
+      var h1=document.createElement('h1'); h1.textContent=title;
+      var meta=document.createElement('div'); meta.className='ph-meta';
+      meta.textContent=location.origin+location.pathname+'  ·  '+new Date().toLocaleString('zh-CN');
+      head.appendChild(b); head.appendChild(h1); head.appendChild(meta);
+      main.insertBefore(head,main.firstChild);
+      window.print();
+      setTimeout(function(){ if(head.parentNode) head.parentNode.removeChild(head); },1500);
+    });
+  }
   render();
   applyLang();
   initCopyButtons();
+  initPrintReport();
   // 爬虫保持 HTML 里的简体中文规范页；只有真人访客才按 IP / 浏览器语言切换
   if(!urlLangLocked && !isLikelyBot()) detectLangByIP().then(l=>{ if(l!==lang) setLang(l); }).catch(()=>{});
 })();

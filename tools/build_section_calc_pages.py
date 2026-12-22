@@ -344,6 +344,8 @@ def build_page(p):
     </div>
     <div class="sc-panel">
       <h3 data-zh="计算结果" data-en="Results">计算结果</h3>
+      <div class="sc-extra"><label for="scShiftD"><span data-zh="移轴距离 d (mm)" data-en="Shift distance d (mm)">移轴距离 d (mm)</span>
+        <input id="scShiftD" type="number" step="any" min="0" placeholder="0" data-zh-ph="0（不移轴）" data-en-ph="0 (none)" aria-label="shift distance"></label></div>
       <div class="sc-results" id="scResult"></div>
     </div>
   </div>

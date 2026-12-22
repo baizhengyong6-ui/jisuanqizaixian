@@ -244,6 +244,7 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
         </select>
       </div>
       <button class="tbtn theme-btn" id="themeBtn" title="theme" aria-pressed="false" aria-label="切换深色模式 / Toggle dark mode">🌙 深色</button>
+      <button class="tbtn print-btn" id="printReportBtn" title="导出计算书 / Print report" data-zh="📄 导出计算书" data-en="📄 Print report" data-zh-title="导出计算书（A4 打印 / 存 PDF）" data-en-title="Export calculation report (A4 print / PDF)" data-aria-zh="导出计算书（A4 打印或另存为 PDF）" data-aria-en="Export calculation report (A4 print or save as PDF)" aria-label="导出计算书">📄 导出计算书</button>
     </div>
   </aside>
 
@@ -276,6 +277,8 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
     </div>
     <div class="sc-panel">
       <h3 data-zh="计算结果" data-en="Results">计算结果</h3>
+      <div class="sc-extra"><label for="scShiftD"><span data-zh="移轴距离 d (mm)" data-en="Shift distance d (mm)">移轴距离 d (mm)</span>
+        <input id="scShiftD" type="number" step="any" min="0" placeholder="0" data-zh-ph="0（不移轴）" data-en-ph="0 (none)" aria-label="shift distance"></label></div>
       <div class="sc-results" id="scResult"></div>
     </div>
   </div>
@@ -337,16 +340,24 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
         </section>
 
         <section class="card">
-          <h3 data-i18n="eng.beam.title">简支梁 · 均布荷载</h3>
+          <h3 data-i18n="eng.beam.title">简支梁 · 多荷载</h3>
           <div class="fields">
+            <label data-i18n="eng.beam.type">荷载类型<select id="beamType">
+              <option value="udl" data-i18n="eng.beam.t.udl">均布荷载 q</option>
+              <option value="point-mid" data-i18n="eng.beam.t.point">跨中集中力 P</option>
+              <option value="point-pos" data-i18n="eng.beam.t.pointpos">任意位置集中力 P</option>
+              <option value="udl-point" data-i18n="eng.beam.t.combo">均布 + 跨中集中力</option>
+            </select></label>
             <label data-i18n="eng.beam.q">均布荷载 q (kN/m)<input type="number" id="beamQ" value="10" step="any"></label>
+            <label data-i18n="eng.beam.P">集中力 P (kN)<input type="number" id="beamP" value="20" step="any"></label>
+            <label data-i18n="eng.beam.a">荷载位置 a (m，自左支座)<input type="number" id="beamA" value="2" step="any"></label>
             <label data-i18n="eng.beam.L">跨度 L (m)<input type="number" id="beamL" value="6" step="any"></label>
             <label data-i18n="eng.beam.E">弹性模量 E (GPa)<input type="number" id="beamE" value="206" step="any"></label>
             <label data-i18n="eng.beam.I">惯性矩 I (mm⁴)<input type="number" id="beamI" value="100000000" step="any"></label>
           </div>
           <button class="primary-btn" id="beamCalc" data-i18n="eng.beam.calc">计算内力与挠度</button>
           <div class="result-box" id="beamResult" role="status" aria-live="polite" aria-atomic="true"></div>
-          <p class="note" data-i18n="eng.beam.note">M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；挠度参考按 L/400 估算。</p>
+          <p class="note" data-i18n="eng.beam.note">均布：M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；集中力按静力公式；挠度参考按 L/400 估算。</p>
         </section>
 
         <section class="card span2">
@@ -358,8 +369,16 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
                 <label data-i18n="eng.stress.N">轴力 N (kN)<input type="number" id="stressN" value="100" step="any"></label>
                 <label data-i18n="eng.stress.A">面积 A (mm²)<input type="number" id="stressA" value="1000" step="any"></label>
                 <label data-i18n="eng.stress.f">强度设计值 f (MPa)<input type="number" id="stressFAxial" value="215" step="any"></label>
+                <label data-i18n="eng.stress.l0">计算长度 l₀ (mm)<input type="number" id="stressL0" value="3000" step="any"></label>
+                <label data-i18n="eng.stress.ix">回转半径 i (mm)<input type="number" id="stressIx" value="30" step="any"></label>
+                <label data-i18n="eng.stress.cls">截面分类<select id="stressCls">
+                  <option value="a" data-i18n="eng.stress.cls.a">a 类</option>
+                  <option value="b" selected data-i18n="eng.stress.cls.b">b 类</option>
+                  <option value="c" data-i18n="eng.stress.cls.c">c 类</option>
+                  <option value="d" data-i18n="eng.stress.cls.d">d 类</option>
+                </select></label>
               </div>
-              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算</button>
+              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算（含稳定）</button>
               <div class="result-box" id="stressAxialResult" role="status" aria-live="polite" aria-atomic="true"></div>
             </div>
             <div>
@@ -459,6 +478,7 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
   <section class="doc-sec"><h2>计算示例</h2><table class="doc-example"><tr><th>选型</th><td>下拉选 Z200×70×20×2.5（h=200, b=70, c=20, t=2.5 mm）</td></tr><tr><th>说明</th><td>Z 形截面对原点不对称，形心由多边形计算</td></tr><tr><th>计算</th><td>输出 A、Ix、Iy、Wx、Wy、ix、iy 与 g</td></tr><tr><th>注意</th><td>Ix、Iy 为几何轴惯性矩，非主惯性矩</td></tr></table></section>
   <section class="doc-sec doc-faq"><h2>常见问题</h2><h3>这个计算器使用什么公式？</h3><p>本页与上方计算器使用同一套公式：截面面积 A：薄壁展开 A ≈ (h + 2b + 2c − 4t)·t + 圆角修正。</p><h3>有没有带单位的算例？</h3><p>有。按下列取值：选型：下拉选 Z200×70×20×2.5（h=200, b=70, c=20, t=2.5 mm）；说明：Z 形截面对原点不对称，形心由多边形计算；计算：输出 A、Ix、Iy、Wx、Wy、ix、iy 与 g；注意：Ix、Iy 为几何轴惯性矩，非主惯性矩。</p><h3>结果可以直接用于施工图或正式计算书吗？</h3><p>本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p><h3>输入的数会上传到服务器吗？</h3><p>不会。数值在您的浏览器里计算，不会提交到本站服务器。本机 localStorage 只保留语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。</p></section>
   <section class="doc-sec doc-related"><h2>相关工具</h2><ul><li><a href="/geometry/cshape-calculator/">C型钢计算器</a></li><li><a href="/geometry/rect-tube-calculator/">矩形管重量计算器</a></li><li><a href="/engineering/section-properties/">截面几何特性</a></li><li><a href="/materials/steel-weight/">钢材理论重量</a></li><li><a href="/geometry/h-beam-calculator/">H型钢计算器</a></li><li><a href="/geometry/i-beam-calculator/">工字钢计算器</a></li><li><a href="/geometry/channel-calculator/">槽钢计算器</a></li><li><a href="/geometry/angle-calculator/">角钢计算器</a></li><li><a href="/geometry/tube-calculator/">圆管重量计算器</a></li><li><a href="/geometry/round-bar-calculator/">圆钢计算器</a></li><li><a href="/">返回首页</a></li></ul></section>
+  <section class="doc-sec doc-mistakes" data-mistakes="1"><h2 data-zh="常见错误与误用提示" data-en="Common mistakes &amp; misuse">常见错误与误用提示</h2><ul class="doc-vars"><li>Z 型钢檩条需考虑屋面坡向与风吸力下的侧向约束，单靠强轴强度不足。</li><li>单位混淆：尺寸以 mm 输入，惯性矩结果以 cm⁴、抵抗矩以 cm³ 输出；跨单位代入会导致 10²～10⁴ 倍错误。</li><li>把理论重量当作结算重量：未计入尺寸负偏差、轧制圆角与镀锌层，采购结算应以质保书或过磅为准。</li></ul></section>
   <section class="doc-sec doc-basis" data-basis="1"><h2>计算依据与版本</h2><ul class="doc-vars"><li><b>公式来源</b><span>薄壁截面特性计算（含圆角）</span></li><li><b>参考规范</b><span>GB/T 2978—2013《冷弯型钢》</span></li><li><b>数据版本</b><span>型钢数据依据 GB/T 11263—2024，2026-12 校核</span></li><li><b>适用范围</b><span>方案比选与快速校核；不替代施工图设计与正式计算书</span></li><li><b>维护单位</b><span>聊城鑫垚建筑设计有限公司（鑫垚设计）</span></li></ul></section>
   <p class="doc-tip">Z 型钢做檩条可搭接布置；Ix、Iy 为几何轴惯性矩，非主惯性矩，受力计算时若需主轴惯性矩请自行换算。本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p>
 </article>
@@ -471,6 +491,7 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
   <section class="doc-sec"><h2>Worked example</h2><table class="doc-example"><tr><th>Selection</th><td>Choose Z200×70×20×2.5 (h=200, b=70, c=20, t=2.5 mm)</td></tr><tr><th>Note</th><td>Z-section is point-asymmetric; centroid from polygon</td></tr><tr><th>Output</th><td>A, Ix, Iy, Wx, Wy, ix, iy and g</td></tr><tr><th>Caution</th><td>Ix, Iy are about geometric axes, not principal axes</td></tr></table></section>
   <section class="doc-sec doc-faq"><h2>FAQ</h2><h3>What formula does this calculator use?</h3><p>This page uses the same formula as the calculator above: Area A: Thin-wall A ≈ (h + 2b + 2c − 4t)·t + corner correction.</p><h3>Is there a worked example with units?</h3><p>Yes. Using these values: Selection: Choose Z200×70×20×2.5 (h=200, b=70, c=20, t=2.5 mm); Note: Z-section is point-asymmetric; centroid from polygon; Output: A, Ix, Iy, Wx, Wy, ix, iy and g; Caution: Ix, Iy are about geometric axes, not principal axes.</p><h3>Can the result go straight into drawings or a formal calculation report?</h3><p>Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p><h3>Are the numbers I type uploaded?</h3><p>No. Numbers are calculated in your browser and are not submitted to this site's server. localStorage on this device keeps only language, theme, scientific-calculator history, the last geometry item, and a local visit log for the stats dialog.</p></section>
   <section class="doc-sec doc-related"><h2>Related tools</h2><ul><li><a href="/geometry/cshape-calculator/">C-channel Calculator</a></li><li><a href="/geometry/rect-tube-calculator/">Rectangular Tube Calculator</a></li><li><a href="/engineering/section-properties/">Section Properties</a></li><li><a href="/materials/steel-weight/">Steel Theoretical Weight</a></li><li><a href="/geometry/h-beam-calculator/">H-beam Calculator</a></li><li><a href="/geometry/i-beam-calculator/">I-beam Calculator</a></li><li><a href="/geometry/channel-calculator/">Channel Calculator</a></li><li><a href="/geometry/angle-calculator/">Angle Calculator</a></li><li><a href="/geometry/tube-calculator/">Round Tube Weight Calculator</a></li><li><a href="/geometry/round-bar-calculator/">Round Bar Weight Calculator</a></li><li><a href="/">Back to home</a></li></ul></section>
+  <section class="doc-sec doc-mistakes" data-mistakes="1"><h2 data-zh="Common mistakes &amp; misuse" data-en="Common mistakes &amp; misuse">Common mistakes &amp; misuse</h2><ul class="doc-vars"><li>Z-purlins need lateral restraint checks under wind uplift; strong-axis strength alone is insufficient.</li><li>Unit mix-up: dimensions are entered in mm while I is reported in cm⁴ and W in cm³; mixing units causes 10²–10⁴ times errors.</li><li>Treating theoretical weight as settlement weight: tolerances, rolling fillets and zinc coating are excluded; use mill certificates or weighing.</li></ul></section>
   <section class="doc-sec doc-basis" data-basis="1"><h2>Basis &amp; Version</h2><ul class="doc-vars"><li><b>Source</b><span>Thin-walled section properties (fillets included)</span></li><li><b>Reference code</b><span>GB/T 2978-2013 Cold-formed steel sections</span></li><li><b>Data version</b><span>Steel data per GB/T 11263-2024, checked 2026-12</span></li><li><b>Scope</b><span>Scheme comparison and quick checks; not a substitute for construction drawings or formal calculations</span></li><li><b>Maintained by</b><span>Liaocheng Xinyao Architectural Design Co., Ltd.</span></li></ul></section>
   <p class="doc-tip">Z 型钢做檩条可搭接布置；Ix、Iy 为几何轴惯性矩，非主惯性矩，受力计算时若需主轴惯性矩请自行换算。 Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p>
 </article>

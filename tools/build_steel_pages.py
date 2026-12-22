@@ -27,13 +27,13 @@ def esc(x):
 COLS_H = [("H","mm",0),("B","mm",1),("t₁","mm",2),("t₂","mm",3),("r","mm",4),
           ("A","cm²",5),("理论重量","kg/m",6),("外表面积","m²/m",7),
           ("I_x","cm⁴",8),("I_y","cm⁴",9),("i_x","cm",10),("i_y","cm",11),
-          ("W_x","cm³",12),("W_y","cm³",13)]
+          ("W_x","cm³",12),("W_y","cm³",13),("C_y","cm",14)]
 COLS_T = [("h","mm",0),("B","mm",1),("t₁","mm",2),("t₂","mm",3),("r","mm",4),
           ("A","cm²",5),("理论重量","kg/m",6),("外表面积","m²/m",7),
           ("I_x","cm⁴",8),("I_y","cm⁴",9),("i_x","cm",10),("i_y","cm",11),
           ("W_x","cm³",12),("W_y","cm³",13),("C_x","cm",14)]
 
-def group_head(col_defs):
+def group_head(col_defs, key):
     """两行表头：行1组名，行2列名（th 带双语 data 属性，由 applyLang 切换）"""
     g = lambda zh, en, span: '<th class="grp" colspan="%d" data-zh="%s" data-en="%s">%s</th>' % (span, esc(zh), esc(en), esc(zh))
     s = lambda zh, en: '<th rowspan="2" data-zh="%s" data-en="%s">%s</th>' % (esc(zh), esc(en), esc(zh))
@@ -44,11 +44,17 @@ def group_head(col_defs):
     # row1 中 A/理论重量/外表面积（及 T 型钢的 C_x/对应型号）已用 rowspan=2 占位，
     # row2 只能补其余列，否则表头列数多于数据列，导致表头与数据错位
     row2 = "".join('<th>%s</th>' % esc(n) for n, u, i in (col_defs[:5] + col_defs[8:14]))
-    if len(col_defs) == 15:  # 剖分T型钢附加列
+    if key == "t":  # 剖分T型钢：C_x 与对应H型钢型号
         row1 += s("重心 C_x cm", "Centroid Cx (cm)") + s("对应H型钢型号", "Corresponding H-beam")
-        row2 += ""
+    else:  # H/HK 双轴对称截面：重心距下边缘 C_y = h/2
+        row1 += s("重心 C_y cm", "Centroid Cy (cm)")
+    row1 += s("★", "★")
     return ("<thead><tr class='grp'>%s</tr><tr>%s</tr></thead>"
             % (row1, row2))
+
+def fmt_centroid(v):
+    s = "%.2f" % v
+    return s.rstrip("0").rstrip(".") if "." in s else s
 
 def table_body(key):
     d = steel[key]
@@ -61,11 +67,18 @@ def table_body(key):
         mark_html = '<span class="mark-tri">△</span>' if r["mark"] else ""
         tds = ['<td>%s%s</td>' % (mark_html, esc(r["model"]))]
         for n, u, i in col_defs:
-            tds.append("<td>%s</td>" % esc(r["cells"][i]))
+            if i == 14 and key != "t":
+                tds.append("<td>%s</td>" % fmt_centroid(float(r["cells"][0]) / 20.0))
+            elif i < 5:
+                tds.append('<td data-mm="1">%s</td>' % esc(r["cells"][i]))
+            else:
+                tds.append("<td>%s</td>" % esc(r["cells"][i]))
         if key == "t":
             tds.append("<td>%s</td>" % esc(r["cells"][15]))  # 对应H型钢型号
+        favk = "%s|%s" % (key, r["model"])
+        tds.append('<td><button type="button" class="db-fav" data-fav="%s" aria-label="favorite" title="收藏">☆</button></td>' % esc(favk))
         attr = ' data-mark="1"' if r["mark"] else ""
-        rows.append("<tr%s%s>%s</tr>" % (attr, gs, "".join(tds)))
+        rows.append("<tr%s%s data-fav-key=\"%s\">%s</tr>" % (attr, gs, esc(favk), "".join(tds)))
     return "".join(rows)
 
 def pick_example(key):
@@ -114,7 +127,10 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
     # 注入：数据表组件（main 顶部）+ tool-doc（main 底部）
     has_mark = key != "t"
     mark_toggle = ('<label class="steel-mark-toggle"><input type="checkbox" id="steelMarkOnly">'
-                   '仅显示 △ 基准规格</label>') if has_mark else ""
+                   '<span data-zh="仅显示 △ 基准规格" data-en="Show only △ preferred sizes">仅显示 △ 基准规格</span></label>') if has_mark else ""
+    extra_toggles = ('<button type="button" id="steelUnit" class="db-btn" data-zh="单位 mm/kg" data-en="Units mm/kg">单位 mm/kg</button>'
+                     '<label class="steel-mark-toggle"><input type="checkbox" id="steelFavOnly">'
+                     '<span data-zh="只看 ★ 收藏" data-en="Favorites ★ only">只看 ★ 收藏</span></label>')
     ex = example_rows
     ex_html = "".join("<tr><th>%s</th><td>%s</td></tr>" % (esc(k2), esc(v2)) for k2, v2 in ex)
     f_html = "".join("<li><b>%s</b><span>%s</span></li>" % (esc(k2), esc(v2)) for k2, v2 in formulas)
@@ -124,8 +140,8 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
         marknote_zh = "剖分T型钢由对应 H 型钢于腹板中部剖分而成，C<sub>x</sub> 为截面重心至翼缘外侧距离。"
         marknote_en = "Split T-sections are cut from the corresponding H-beam along the mid-web; C<sub>x</sub> is the distance from the centroid to the flange outer face."
     else:
-        marknote_zh = "带 <b>△</b> 标记的为标准推荐优先订货的基准规格。"
-        marknote_en = "Rows marked with <b>△</b> are the preferred (baseline) sizes recommended for ordering."
+        marknote_zh = "带 <b>△</b> 标记的为标准推荐优先订货的基准规格；H/HK 为双轴对称截面，重心距下边缘 C<sub>y</sub>=h/2（距左边缘 C<sub>x</sub>=B/2），外表面积按不含圆角增量的理论展开面积计。"
+        marknote_en = "Rows marked with <b>△</b> are preferred (baseline) sizes; H/HK sections are doubly symmetric, so centroid C<sub>y</sub>=h/2 (C<sub>x</sub>=B/2); surface area is the theoretical developed area excluding fillet increment."
     note_zh = ("数据来源：<b>GB/T 11263—2024《热轧H型钢和剖分T型钢》</b>附录规格表；%(markNote)s单击行内数据可直接阅读。"
                "筛选支持型号、任意尺寸与参数关键字。" % dict(markNote=marknote_zh))
     note_en = ("Source: appendix tables of <b>GB/T 11263—2024 Hot-rolled H-sections and split T-sections</b>; %(markNote)s"
@@ -134,6 +150,7 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
   <div class="steel-toolbar">
     <input type="text" id="steelFilter" data-zh-ph="筛选：输入型号 / 尺寸 / 参数，如 100×50、H400、t2=12" data-en-ph="Filter by model / size / parameter, e.g. 100×50, H400, t2=12" placeholder="筛选：输入型号 / 尺寸 / 参数，如 100×50、H400、t2=12" aria-label="筛选数据">
     %(mark)s
+    %(extra)s
     <span class="steel-count" id="steelCount" data-zh="共 %(count)d 行" data-en="%(count)d rows in total">共 %(count)d 行</span>
   </div>
   <div class="steel-scroller">
@@ -146,8 +163,8 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
   </div>
   <p class="steel-note" data-zh="%(note_zh)s" data-en="%(note_en)s">%(note_zh)s</p>
 </article>""" % dict(
-        mark=mark_toggle, count=count_txt,
-        head=group_head(COLS_T if key == "t" else COLS_H),
+        mark=mark_toggle, extra=extra_toggles, count=count_txt,
+        head=group_head(COLS_T if key == "t" else COLS_H, key),
         body=table_body(key),
         note_zh=note_zh, note_en=note_en)
 

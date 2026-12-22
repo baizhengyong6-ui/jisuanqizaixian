@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简支梁影响线 | 反力/剪力/弯矩与最不利荷载 - 工程计算工具箱</title>
+<meta name="description" content="结构力学影响线教学：简支梁支座反力 RA/RB、任意截面剪力 VC 与弯矩 MC 的影响线公式与 SVG 图，机动法（Müller-Breslau）原理、最不利荷载位置判别与算例。">
+<meta name="author" content="鑫垚设计">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="theme-color" content="#6366f1">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://engcalculator.work/engineering/influence-line/">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="工程计算工具箱">
+<meta property="og:title" content="简支梁影响线 | 反力/剪力/弯矩与最不利荷载 - 工程计算工具箱">
+<meta property="og:description" content="结构力学影响线教学：简支梁支座反力 RA/RB、任意截面剪力 VC 与弯矩 MC 的影响线公式与 SVG 图，机动法（Müller-Breslau）原理、最不利荷载位置判别与算例。">
+<meta property="og:url" content="https://engcalculator.work/engineering/influence-line/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://engcalculator.work/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="简支梁影响线 | 反力/剪力/弯矩与最不利荷载 - 工程计算工具箱">
+<meta name="twitter:description" content="结构力学影响线教学：简支梁支座反力 RA/RB、任意截面剪力 VC 与弯矩 MC 的影响线公式与 SVG 图，机动法（Müller-Breslau）原理、最不利荷载位置判别与算例。">
+<meta name="twitter:image" content="https://engcalculator.work/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "简支梁影响线与最不利荷载位置",
+      "url": "https://engcalculator.work/engineering/influence-line/",
+      "description": "结构力学影响线教学：简支梁支座反力 RA/RB、任意截面剪力 VC 与弯矩 MC 的影响线公式与 SVG 图，机动法（Müller-Breslau）原理、最不利荷载位置判别与算例。",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": "影响线,简支梁影响线,最不利荷载位置,机动法,Muller-Breslau,剪力影响线,弯矩影响线,结构力学",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "工程计算工具箱",
+        "url": "https://engcalculator.work/"
+      },
+      "publisher": {
+        "@id": "https://engcalculator.work/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://engcalculator.work/#organization",
+      "name": "鑫垚设计",
+      "legalName": "聊城鑫垚建筑设计有限公司",
+      "url": "https://engcalculator.work/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://engcalculator.work/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://engcalculator.work/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "工程计算器",
+          "item": "https://engcalculator.work/engineering/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "影响线",
+          "item": "https://engcalculator.work/engineering/influence-line/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "影响线与内力图有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "How is an influence line different from a force diagram?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "剪力影响线为什么在 C 点有跃变？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Why does the shear influence line jump at C?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "机动法适用于超静定结构吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Does the kinematic method apply to indeterminate structures?"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/json" id="seo-i18n">{"zh":{"title":"简支梁影响线 | 反力/剪力/弯矩与最不利荷载 - 工程计算工具箱","description":"结构力学影响线教学：简支梁支座反力 RA/RB、任意截面剪力 VC 与弯矩 MC 的影响线公式与 SVG 图，机动法（Müller-Breslau）原理、最不利荷载位置判别与算例。"},"en":{"title":"Influence Lines of Simply Supported Beams - Engineering Calculator Toolbox","description":"Influence lines and equations for reactions, shear and bending moment under a unit moving load P=1, used to locate the worst-case position of moving loads."}}</script>
+<link rel="stylesheet" href="/style.css?v=20261206">
+</head>
+<body data-page="engineering-influence-line" data-doc="1">
+<script>
+/* P2-4 主题初始化前置：避免深色用户首屏白闪（与 app.js 的 body[data-theme] + sci-calc-theme 保持一致） */
+try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.setAttribute('data-theme','dark');}catch(e){document.body.setAttribute('data-theme','dark');}
+</script>
+<a class="skip-link" href="#mainContent" data-i18n="common.skip">跳到计算区</a>
+<div class="app">
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">∑</span>
+      <span class="brand-txt"><strong data-i18n="app.name">工程计算工具箱</strong><small>Engineering Toolbox</small></span>
+    </div>
+    <div class="nav-caption" data-i18n="nav.section">工具</div>
+    <nav class="nav" aria-label="工具导航" data-aria-zh="工具导航" data-aria-en="Tools navigation">
+      <a class="nav-item" href="/scientific/" data-target="view-sci">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M7.5 7h9"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.sci">科学计算器</span><span class="nav-sub" data-i18n="nav.sci.sub">函数与运算</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-item nav-eng" href="/engineering/" data-target="view-eng">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L12 4 3 20z"/><path d="M8 13h8"/><path d="M12 4v16"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.eng">工程计算器</span><span class="nav-sub" data-i18n="nav.eng.sub">结构与力学</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-sub-item" href="/engineering/radius-of-gyration-calculator/" title="结构力学截面回转半径计算器" data-zh-title="结构力学截面回转半径计算器" data-en-title="Section Radius of Gyration Calculator" style="--sub-accent:#3b82f6">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l5.6-5.6"/></svg></span>
+        <span class="sub-txt" data-zh="结构力学截面回转半径计算器" data-en="Section Radius of Gyration Calculator">结构力学截面回转半径计算器</span>
+      </a>
+      <a class="nav-item active nav-mat" href="/materials/" data-target="view-mat">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.mat">材料计算器</span><span class="nav-sub" data-i18n="nav.mat.sub">重量与密度</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-item nav-geo" href="/geometry/" data-target="view-geo">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M12 3 19 12 12 21 5 12 12 3z"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.geo">几何计算器</span><span class="nav-sub" data-i18n="nav.geo.sub">面积与体积</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/h-beam-calculator/" title="H型钢计算器" data-zh-title="H型钢计算器" data-en-title="H-beam Calculator" style="--sub-accent:#8b5cf6">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M4 5h16M4 19h16M12 5v14"/></svg></span>
+        <span class="sub-txt" data-zh="H型钢计算器" data-en="H-beam Calculator">H型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/i-beam-calculator/" title="工字钢计算器" data-zh-title="工字钢计算器" data-en-title="I-beam Calculator" style="--sub-accent:#06b6d4">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M8 4h8M8 20h8M12 4v16"/></svg></span>
+        <span class="sub-txt" data-zh="工字钢计算器" data-en="I-beam Calculator">工字钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/channel-calculator/" title="槽钢计算器" data-zh-title="槽钢计算器" data-en-title="Channel Calculator" style="--sub-accent:#84cc16">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.5 4H7v16h10.5v-3.6H10.6V7.6h6.9z"/></svg></span>
+        <span class="sub-txt" data-zh="槽钢计算器" data-en="Channel Calculator">槽钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/angle-calculator/" title="角钢计算器" data-zh-title="角钢计算器" data-en-title="Angle Calculator" style="--sub-accent:#f97316">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6.5 4h3.6v12.9H20v3.6H6.5z"/></svg></span>
+        <span class="sub-txt" data-zh="角钢计算器" data-en="Angle Calculator">角钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/cshape-calculator/" title="C型钢计算器" data-zh-title="C型钢计算器" data-en-title="C-channel Calculator" style="--sub-accent:#ef4444">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M17 6H9v12h8"/></svg></span>
+        <span class="sub-txt" data-zh="C型钢计算器" data-en="C-channel Calculator">C型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/zshape-calculator/" title="Z型钢计算器" data-zh-title="Z型钢计算器" data-en-title="Z-purlin Calculator" style="--sub-accent:#d946ef">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M17 6H9v6h6v6H7"/></svg></span>
+        <span class="sub-txt" data-zh="Z型钢计算器" data-en="Z-purlin Calculator">Z型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/tube-calculator/" title="圆管重量计算器" data-zh-title="圆管重量计算器" data-en-title="Round Tube Weight Calculator" style="--sub-accent:#14b8a6">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/></svg></span>
+        <span class="sub-txt" data-zh="圆管重量计算器" data-en="Round Tube Weight Calculator">圆管重量计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/rect-tube-calculator/" title="矩形管重量计算器" data-zh-title="矩形管重量计算器" data-en-title="Rectangular Tube Weight Calculator" style="--sub-accent:#6366f1">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1"/><rect x="7" y="10" width="10" height="4" rx=".5"/></svg></span>
+        <span class="sub-txt" data-zh="矩形管重量计算器" data-en="Rectangular Tube Weight Calculator">矩形管重量计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/round-bar-calculator/" title="圆钢计算器" data-zh-title="圆钢计算器" data-en-title="Round Bar Weight Calculator" style="--sub-accent:#eab308">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="8"/></svg></span>
+        <span class="sub-txt" data-zh="圆钢计算器" data-en="Round Bar Weight Calculator">圆钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/h-beam-size-list/" title="H型钢截面公称尺寸、截面面积、理论重量及截面特性" data-zh-title="H型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en-title="H-beam sections: nominal size, area, weight &amp; properties" style="--sub-accent:#22c55e">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M9.5 10v9M15 10v9"/></svg></span>
+        <span class="sub-txt" data-zh="H型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="H-beam sections: nominal size, area, weight &amp; properties">H型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/hk-beam-size-list/" title="HK型钢截面公称尺寸、截面面积、理论重量及截面特性" data-zh-title="HK型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en-title="HK-beam sections: nominal size, area, weight &amp; properties" style="--sub-accent:#22c55e">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M9.5 10v9M15 10v9"/></svg></span>
+        <span class="sub-txt" data-zh="HK型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="HK-beam sections: nominal size, area, weight &amp; properties">HK型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/t-beam-size-list/" title="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性" data-zh-title="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en-title="Split T-sections: nominal size, area, weight &amp; properties" style="--sub-accent:#22c55e">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M9.5 10v9M15 10v9"/></svg></span>
+        <span class="sub-txt" data-zh="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="Split T-sections: nominal size, area, weight &amp; properties">剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="lang-row">
+        <span class="lang-label" data-i18n="lang.label">语言</span>
+        <select class="lang-select" id="langSelect" title="Language" aria-label="界面语言 / Interface language">
+          <option value="zh">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <button class="tbtn theme-btn" id="themeBtn" title="theme" aria-pressed="false" aria-label="切换深色模式 / Toggle dark mode">🌙 深色</button>
+      <button class="tbtn print-btn" id="printReportBtn" title="导出计算书 / Print report" data-zh="📄 导出计算书" data-en="📄 Print report" data-zh-title="导出计算书（A4 打印 / 存 PDF）" data-en-title="Export calculation report (A4 print / PDF)" data-aria-zh="导出计算书（A4 打印或另存为 PDF）" data-aria-en="Export calculation report (A4 print or save as PDF)" aria-label="导出计算书">📄 导出计算书</button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent">
+    <article class="teach-hero"><h2 data-zh="四条基本影响线速览" data-en="Four basic influence lines">四条基本影响线速览</h2><p data-zh="P=1 从左向右移动，纵标即所求量值；弯矩影响线峰值在截面 C，剪力影响线在 C 处跃变 1。" data-en="As P=1 moves from A to B, the ordinate equals the response; the moment line peaks at C and the shear line jumps by 1 at C.">P=1 从左向右移动，纵标即所求量值；弯矩影响线峰值在截面 C，剪力影响线在 C 处跃变 1。</p><div class="teach-figs"><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="支座反力 RA 影响线" data-en="Influence line for reaction RA">支座反力 RA 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,30 270,115" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2.5"/><text x="38" y="26" data-zh="1" data-en="1">1</text><text x="96" y="75" data-zh="(L−x)/L" data-en="(L−x)/L">(L−x)/L</text></svg><figcaption data-zh="支座反力 RA 影响线" data-en="Influence line for reaction RA">支座反力 RA 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="支座反力 RB 影响线" data-en="Influence line for reaction RB">支座反力 RB 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 270,30" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2.5"/><text x="256" y="26" data-zh="1" data-en="1">1</text><text x="140" y="75" data-zh="x/L" data-en="x/L">x/L</text></svg><figcaption data-zh="支座反力 RB 影响线" data-en="Influence line for reaction RB">支座反力 RB 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="截面 C 剪力 VC 影响线" data-en="Influence line for shear at section C">截面 C 剪力 VC 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 120,35 120,115" fill="rgba(248,113,113,.2)" stroke="#f87171" stroke-width="2"/><polygon points="120,115 120,20 270,115" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2"/><line x1="120" y1="18" x2="120" y2="120" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/><text x="112" y="148" data-zh="C" data-en="C">C</text><text x="35" y="92" data-zh="−a/L" data-en="−a/L">−a/L</text><text x="200" y="92" data-zh="b/L" data-en="b/L">b/L</text></svg><figcaption data-zh="截面 C 剪力 VC 影响线" data-en="Influence line for shear at section C">截面 C 剪力 VC 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="截面 C 弯矩 MC 影响线" data-en="Influence line for moment at section C">截面 C 弯矩 MC 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 120,35 270,115" fill="rgba(111,157,255,.22)" stroke="#6f9dff" stroke-width="2.5"/><line x1="120" y1="18" x2="120" y2="120" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/><text x="112" y="148" data-zh="C" data-en="C">C</text><text x="125" y="30" data-zh="ab/L" data-en="ab/L">ab/L</text><text x="60" y="140" data-zh="a" data-en="a">a</text><text x="185" y="140" data-zh="b" data-en="b">b</text></svg><figcaption data-zh="截面 C 弯矩 MC 影响线" data-en="Influence line for moment at section C">截面 C 弯矩 MC 影响线</figcaption></figure></div></article>
+    <!-- 视图一：科学计算器 -->
+    <section class="view active" id="view-sci">
+      <div class="toolbar">
+        <button class="tbtn active" id="angleBtn" title="DEG/RAD">DEG</button>
+        <button class="tbtn" id="histBtn" data-i18n="sci.history">历史</button>
+      </div>
+      <div class="display">
+        <div class="expr" id="expr">0</div>
+        <div class="result" id="result">0</div>
+      </div>
+      <div class="keyboard">
+        <div class="panel sci-panel" id="sciPanel"></div>
+        <div class="panel base-panel" id="basePanel"></div>
+      </div>
+      <div class="history" id="history">
+        <div class="hist-head">
+          <h3 data-i18n="sci.histTitle">计算历史</h3>
+          <button class="hist-clear" id="histClear" data-i18n="common.clear">清空</button>
+        </div>
+        <div class="hist-list" id="histList"></div>
+      </div>
+      <div class="foot" data-i18n="sci.foot">支持键盘输入 · Enter 计算 · Esc 清空 · ↑↓ 翻历史</div>
+    </section>
+
+    <!-- 视图二：工程计算器 -->
+    <section class="view" id="view-eng">
+      <div class="view-head">
+        <h2 data-i18n="eng.title">工程计算器</h2>
+        <p data-i18n="eng.subtitle">单位换算 · 截面几何特性 · 简支梁 · 应力验算</p>
+      </div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <h3 data-i18n="eng.unit.title">单位换算</h3>
+          <div class="row">
+            <select id="uGroup" title="category"></select>
+            <input type="number" id="uValue" value="1" step="any">
+            <select id="uFrom" title="from"></select>
+            <span class="arrow">→</span>
+            <select id="uTo" title="to"></select>
+          </div>
+          <div id="uResults" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="note" data-i18n="eng.unit.note">修改数值即时换算；切换“目标单位”会把结果回填并作为新的原单位，可连续换算。</p>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="eng.sec.title">截面几何特性</h3>
+          <div class="tabs" id="secTabs">
+            <button class="tab active" data-sec="rect" data-i18n="eng.sec.rect">矩形</button>
+            <button class="tab" data-sec="circle" data-i18n="eng.sec.circle">圆形</button>
+            <button class="tab" data-sec="ring" data-i18n="eng.sec.ring">环形</button>
+          </div>
+          <div class="fields" id="secFields"></div>
+          <button class="primary-btn" id="secCalc" data-i18n="eng.sec.calc">计算截面特性</button>
+          <div class="result-box" id="secResult" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="eng.beam.title">简支梁 · 多荷载</h3>
+          <div class="fields">
+            <label data-i18n="eng.beam.type">荷载类型<select id="beamType">
+              <option value="udl" data-i18n="eng.beam.t.udl">均布荷载 q</option>
+              <option value="point-mid" data-i18n="eng.beam.t.point">跨中集中力 P</option>
+              <option value="point-pos" data-i18n="eng.beam.t.pointpos">任意位置集中力 P</option>
+              <option value="udl-point" data-i18n="eng.beam.t.combo">均布 + 跨中集中力</option>
+            </select></label>
+            <label data-i18n="eng.beam.q">均布荷载 q (kN/m)<input type="number" id="beamQ" value="10" step="any"></label>
+            <label data-i18n="eng.beam.P">集中力 P (kN)<input type="number" id="beamP" value="20" step="any"></label>
+            <label data-i18n="eng.beam.a">荷载位置 a (m，自左支座)<input type="number" id="beamA" value="2" step="any"></label>
+            <label data-i18n="eng.beam.L">跨度 L (m)<input type="number" id="beamL" value="6" step="any"></label>
+            <label data-i18n="eng.beam.E">弹性模量 E (GPa)<input type="number" id="beamE" value="206" step="any"></label>
+            <label data-i18n="eng.beam.I">惯性矩 I (mm⁴)<input type="number" id="beamI" value="100000000" step="any"></label>
+          </div>
+          <button class="primary-btn" id="beamCalc" data-i18n="eng.beam.calc">计算内力与挠度</button>
+          <div class="result-box" id="beamResult" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="note" data-i18n="eng.beam.note">均布：M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；集中力按静力公式；挠度参考按 L/400 估算。</p>
+        </section>
+
+        <section class="card span2">
+          <h3 data-i18n="eng.stress.title">应力验算</h3>
+          <div class="two-col">
+            <div>
+              <h4 data-i18n="eng.stress.axial">轴心受力 σ = N / A</h4>
+              <div class="fields">
+                <label data-i18n="eng.stress.N">轴力 N (kN)<input type="number" id="stressN" value="100" step="any"></label>
+                <label data-i18n="eng.stress.A">面积 A (mm²)<input type="number" id="stressA" value="1000" step="any"></label>
+                <label data-i18n="eng.stress.f">强度设计值 f (MPa)<input type="number" id="stressFAxial" value="215" step="any"></label>
+                <label data-i18n="eng.stress.l0">计算长度 l₀ (mm)<input type="number" id="stressL0" value="3000" step="any"></label>
+                <label data-i18n="eng.stress.ix">回转半径 i (mm)<input type="number" id="stressIx" value="30" step="any"></label>
+                <label data-i18n="eng.stress.cls">截面分类<select id="stressCls">
+                  <option value="a" data-i18n="eng.stress.cls.a">a 类</option>
+                  <option value="b" selected data-i18n="eng.stress.cls.b">b 类</option>
+                  <option value="c" data-i18n="eng.stress.cls.c">c 类</option>
+                  <option value="d" data-i18n="eng.stress.cls.d">d 类</option>
+                </select></label>
+              </div>
+              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算（含稳定）</button>
+              <div class="result-box" id="stressAxialResult" role="status" aria-live="polite" aria-atomic="true"></div>
+            </div>
+            <div>
+              <h4 data-i18n="eng.stress.bend">受弯 σ = M / W</h4>
+              <div class="fields">
+                <label data-i18n="eng.stress.M">弯矩 M (kN·m)<input type="number" id="stressM" value="50" step="any"></label>
+                <label data-i18n="eng.stress.W">截面模量 W (mm³)<input type="number" id="stressW" value="500000" step="any"></label>
+                <label data-i18n="eng.stress.f">强度设计值 f (MPa)<input type="number" id="stressFBend" value="215" step="any"></label>
+              </div>
+              <button class="primary-btn" id="stressBendCalc" data-i18n="common.calc">计算</button>
+              <div class="result-box" id="stressBendResult" role="status" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 视图三：材料计算器 -->
+    <section class="view" id="view-mat">
+      <div class="view-head">
+        <h2 data-i18n="mat.title">材料计算器</h2>
+        <p data-i18n="mat.subtitle">钢材理论重量 · 密度与重量换算</p>
+      </div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <h3 data-i18n="mat.steel.title">钢材理论重量</h3>
+          <div class="row" style="margin-bottom:12px;">
+            <select id="matType" title="type" style="flex:1;"></select>
+          </div>
+          <div class="fields" id="matFields"></div>
+          <button class="primary-btn" id="matCalc" data-i18n="mat.steel.calc">计算重量</button>
+          <div class="result-box" id="matResult" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="note" id="matNote"></p>
+        </section>
+
+        <section class="card span2">
+          <h3 data-i18n="mat.dens.title">密度 / 重量 / 体积换算</h3>
+          <div class="row" style="margin-bottom:12px;">
+            <select id="densMat" title="material" style="flex:1;"></select>
+          </div>
+          <div class="fields">
+            <label data-i18n="mat.dens.vol">体积 (m³)<input type="number" id="densVol" value="1" step="any"></label>
+            <label data-i18n="mat.dens.weight">重量 (t)<input type="number" id="densWeight" value="" step="any" data-i18n-ph="mat.dens.weightPh" placeholder="填重量反算体积"></label>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button class="tbtn" id="densVolBtn" data-i18n="mat.dens.byVol">由体积算重量</button>
+            <button class="tbtn" id="densWeightBtn" data-i18n="mat.dens.byWeight">由重量算体积</button>
+          </div>
+          <div class="result-box" id="densResult" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="density-tip" data-i18n="mat.dens.tip">密度为常见参考值（t/m³），实际以材料质保书为准。</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 视图四：几何计算器 -->
+    <section class="view" id="view-geo">
+      <div class="view-head geo-view-head">
+        <div class="geo-head-txt">
+          <h2 data-i18n="geo.title">几何计算器</h2>
+          <p data-i18n="geo.subtitle">29 项常用几何面积 · 体积 · 周长计算</p>
+        </div>
+      </div>
+      <!-- 顶部横向平铺按钮导航：切换计算类型，每项独立网址，无下拉 -->
+      <div class="geo-chipbar" id="geoChipbar"></div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <select id="geoItem" title="item" class="geo-item-native" style="display:none;"></select>
+          <div class="geo-work">
+            <div class="geo-input">
+              <div class="fields" id="geoFields"></div>
+              <div class="row" style="margin-top:12px;">
+                <button class="primary-btn" id="geoCalc" data-i18n="common.calc" style="margin-top:0;">计算</button>
+                <button class="tbtn" id="geoClear" data-i18n="common.clear">清空</button>
+              </div>
+            </div>
+            <div class="geo-out">
+              <div class="geo-formula" id="geoFormula"></div>
+              <div class="result-box" id="geoResult" role="status" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </div>
+          <div class="geo-figure">
+            <div class="geo-fig-title" data-i18n="geo.figTitle">图形示意（标注所需参数位置）</div>
+            <div id="geoFigure"></div>
+          </div>
+          <p class="note" data-i18n="geo.note">长度单位统一为 mm，面积结果为 mm²、体积为 mm³、周长为 mm。</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 说明文档区：置于计算器下方，计算器功能优先展示 -->
+    <article class="tool-doc doc-lang-zh">
+<nav class="doc-crumb" aria-label="breadcrumb"><a href="/">首页</a> › <a href="/engineering/">工程计算器</a> › <a href="/engineering/influence-line/">影响线</a></nav>
+<h1>简支梁影响线与最不利荷载位置</h1>
+<p class="doc-lead">单位移动荷载 P=1 沿梁移动时，反力、剪力、弯矩随位置变化的图形与公式；用于确定移动荷载（车辆、吊车）的最不利布置。</p>
+<section class="doc-sec"><h2>影响线方程</h2><ul class="doc-formulas"><li><b>RA 影响线</b><span>y = (L − x) / L（左端 1，右端 0）</span></li><li><b>RB 影响线</b><span>y = x / L（左端 0，右端 1）</span></li><li><b>截面 C 弯矩 MC</b><span>峰值 = a·b / L（荷载位于 C 点时）</span></li><li><b>截面 C 剪力 VC（左侧）</b><span>荷载在 C 左：−(L−x)/L；在 C 右：x/L（在 C 处跃变 1）</span></li></ul><ul class="doc-vars"><li><b>L</b><span>梁跨度</span></li><li><b>x</b><span>单位荷载距左支座 A 的距离</span></li><li><b>a / b</b><span>截面 C 距左支座 A / 右支座 B 的距离，a + b = L</span></li></ul></section>
+<section class="doc-sec"><h2>四条基本影响线</h2><div class="teach-figs"><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="支座反力 RA 影响线" data-en="Influence line for reaction RA">支座反力 RA 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,30 270,115" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2.5"/><text x="38" y="26" data-zh="1" data-en="1">1</text><text x="96" y="75" data-zh="(L−x)/L" data-en="(L−x)/L">(L−x)/L</text></svg><figcaption data-zh="支座反力 RA 影响线" data-en="Influence line for reaction RA">支座反力 RA 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="支座反力 RB 影响线" data-en="Influence line for reaction RB">支座反力 RB 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 270,30" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2.5"/><text x="256" y="26" data-zh="1" data-en="1">1</text><text x="140" y="75" data-zh="x/L" data-en="x/L">x/L</text></svg><figcaption data-zh="支座反力 RB 影响线" data-en="Influence line for reaction RB">支座反力 RB 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="截面 C 剪力 VC 影响线" data-en="Influence line for shear at section C">截面 C 剪力 VC 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 120,35 120,115" fill="rgba(248,113,113,.2)" stroke="#f87171" stroke-width="2"/><polygon points="120,115 120,20 270,115" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2"/><line x1="120" y1="18" x2="120" y2="120" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/><text x="112" y="148" data-zh="C" data-en="C">C</text><text x="35" y="92" data-zh="−a/L" data-en="−a/L">−a/L</text><text x="200" y="92" data-zh="b/L" data-en="b/L">b/L</text></svg><figcaption data-zh="截面 C 剪力 VC 影响线" data-en="Influence line for shear at section C">截面 C 剪力 VC 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="截面 C 弯矩 MC 影响线" data-en="Influence line for moment at section C">截面 C 弯矩 MC 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 120,35 270,115" fill="rgba(111,157,255,.22)" stroke="#6f9dff" stroke-width="2.5"/><line x1="120" y1="18" x2="120" y2="120" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/><text x="112" y="148" data-zh="C" data-en="C">C</text><text x="125" y="30" data-zh="ab/L" data-en="ab/L">ab/L</text><text x="60" y="140" data-zh="a" data-en="a">a</text><text x="185" y="140" data-zh="b" data-en="b">b</text></svg><figcaption data-zh="截面 C 弯矩 MC 影响线" data-en="Influence line for moment at section C">截面 C 弯矩 MC 影响线</figcaption></figure></div></section>
+<section class="doc-sec"><h2>最不利荷载位置与机动法</h2><ol class="teach-steps"><li><b>单个集中力：</b>把荷载放在所求量值影响线的最大纵标处（求 MC 最大时置于截面 C；求 RA 最大时置于 A）。</li><li><b>均布活载：</b>沿影响线同号区满布（求最大正值时只布正区；求最小/负值时只布负区），总量 = q × 影响线该区面积。</li><li><b>一组移动集中力：</b>临界荷载位于某折点，且左右两段荷载合力与斜率满足变号条件：ΣP左 / a 与 ΣP右 / b 分处折点两侧时取得极值。</li><li><b>机动法（Müller-Breslau）：</b>撤去所求量值对应的约束，使体系沿该量值正方向发生单位虚位移，所得虚位移图即影响线形状（静定结构为折线图）。</li></ol></section>
+<section class="doc-sec"><h2>算例</h2><table class="doc-example"><thead><tr><th>项目</th><th>算例（L = 12 m，C 距 A 为 a = 4 m，b = 8 m）</th></tr></thead><tbody><tr><td>MC 影响线峰值</td><td>a·b/L = 4×8/12 = 2.667 m；P = 100 kN 置于 C 时 MC,max = 266.7 kN·m</td></tr><tr><td>RA 最大</td><td>P 置于 A：RA = 100 kN；均布 q = 20 kN/m 满跨：RA = qL/2 = 120 kN</td></tr><tr><td>VC（左截面）最大正/负</td><td>影响线正区面积 = b²/(2L)=2.667 m，负区面积 = −a²/(2L)=−0.667 m；q=20 kN/m 时 +53.3 / −13.3 kN</td></tr></tbody></table></section>
+<section class="doc-sec doc-faq"><h2>常见问题</h2><h3>影响线与内力图有什么区别？</h3><p>How is an influence line different from a force diagram?</p><h3>剪力影响线为什么在 C 点有跃变？</h3><p>Why does the shear influence line jump at C?</p><h3>机动法适用于超静定结构吗？</h3><p>Does the kinematic method apply to indeterminate structures?</p></section>
+<section class="doc-sec doc-related"><h2>相关工具</h2><ul><li><a href="/engineering/simply-supported-beam/">简支梁均布荷载</a></li><li><a href="/engineering/geometric-construction-analysis/">几何构造分析与静定结构判别</a></li><li><a href="/engineering/stress-check/">应力验算</a></li><li><a href="/engineering/radius-of-gyration-calculator/">截面回转半径计算器</a></li><li><a href="/engineering/unit-conversion/">单位换算</a></li><li><a href="/engineering/section-properties/">截面几何特性</a></li><li><a href="/materials/steel-weight/">钢材理论重量</a></li><li><a href="/materials/density-conversion/">密度重量体积换算</a></li><li><a href="/scientific/">科学计算器</a></li><li><a href="/">返回首页</a></li></ul></section>
+<section class="doc-sec doc-mistakes" data-mistakes="1"><h2 data-zh="常见错误与误用提示" data-en="Common mistakes &amp; misuse">常见错误与误用提示</h2><ul class="doc-vars"><li>影响线横轴是单位荷载位置，内力图横轴是结构坐标，两者含义不同不可混读。</li><li>剪力影响线在截面 C 处跃变 1，不能画成连续折线。</li><li>均布活载只应布置在影响线同号区，正负区同时布满会相互抵消并低估极值。</li></ul></section>
+  <section class="doc-sec doc-basis" data-basis="1"><h2>计算依据与版本</h2><ul class="doc-vars"><li><b>公式来源</b><span>影响线定义、静定梁平衡方程与 Müller-Breslau 机动法</span></li><li><b>参考规范</b><span>结构力学通用教材（静定结构影响线）及 GB 50017—2017 附录 B</span></li><li><b>数据版本</b><span>型钢数据依据 GB/T 11263—2024，2026-12 校核</span></li><li><b>适用范围</b><span>方案比选与快速校核；不替代施工图设计与正式计算书</span></li><li><b>维护单位</b><span>聊城鑫垚建筑设计有限公司（鑫垚设计）</span></li></ul></section>
+  <p class="doc-tip">依据结构力学影响线定义及静定梁平衡方程，机动法依据 Müller-Breslau 原理；与简支梁多荷载计算器结果一致。本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p>
+</article>
+<article class="tool-doc doc-lang-en">
+<nav class="doc-crumb" aria-label="breadcrumb"><a href="/">Home</a> › <a href="/engineering/">Engineering Calculator</a> › <a href="/engineering/influence-line/">Influence Lines</a></nav>
+<h1>Influence Lines of Simply Supported Beams</h1>
+<p class="doc-lead">Influence lines and equations for reactions, shear and bending moment under a unit moving load P=1, used to locate the worst-case position of moving loads.</p>
+<section class="doc-sec"><h2>Influence-line equations</h2><ul class="doc-formulas"><li><b>RA influence line</b><span>y = (L − x) / L (1 at A, 0 at B)</span></li><li><b>RB influence line</b><span>y = x / L (0 at A, 1 at B)</span></li><li><b>Moment at C</b><span>Peak = a·b / L (load at C)</span></li><li><b>Shear at C (left face)</b><span>Load left of C: −(L−x)/L; right of C: x/L (jump of 1 at C)</span></li></ul><ul class="doc-vars"><li><b>L</b><span>Span</span></li><li><b>x</b><span>Distance of unit load from left support A</span></li><li><b>a / b</b><span>Distance from C to A / B, a + b = L</span></li></ul></section>
+<section class="doc-sec"><h2>Four basic influence lines</h2><div class="teach-figs"><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="支座反力 RA 影响线" data-en="Influence line for reaction RA">支座反力 RA 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,30 270,115" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2.5"/><text x="38" y="26" data-zh="1" data-en="1">1</text><text x="96" y="75" data-zh="(L−x)/L" data-en="(L−x)/L">(L−x)/L</text></svg><figcaption data-zh="支座反力 RA 影响线" data-en="Influence line for reaction RA">支座反力 RA 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="支座反力 RB 影响线" data-en="Influence line for reaction RB">支座反力 RB 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 270,30" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2.5"/><text x="256" y="26" data-zh="1" data-en="1">1</text><text x="140" y="75" data-zh="x/L" data-en="x/L">x/L</text></svg><figcaption data-zh="支座反力 RB 影响线" data-en="Influence line for reaction RB">支座反力 RB 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="截面 C 剪力 VC 影响线" data-en="Influence line for shear at section C">截面 C 剪力 VC 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 120,35 120,115" fill="rgba(248,113,113,.2)" stroke="#f87171" stroke-width="2"/><polygon points="120,115 120,20 270,115" fill="rgba(111,157,255,.2)" stroke="#6f9dff" stroke-width="2"/><line x1="120" y1="18" x2="120" y2="120" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/><text x="112" y="148" data-zh="C" data-en="C">C</text><text x="35" y="92" data-zh="−a/L" data-en="−a/L">−a/L</text><text x="200" y="92" data-zh="b/L" data-en="b/L">b/L</text></svg><figcaption data-zh="截面 C 剪力 VC 影响线" data-en="Influence line for shear at section C">截面 C 剪力 VC 影响线</figcaption></figure><figure class="teach-fig"><svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" role="img"><title data-zh="截面 C 弯矩 MC 影响线" data-en="Influence line for moment at section C">截面 C 弯矩 MC 影响线</title><line x1="30" y1="115" x2="270" y2="115" stroke="#cbd5e1" stroke-width="1.5"/><line x1="30" y1="115" x2="30" y2="20" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="30" cy="115" r="4" fill="#6f9dff"/><circle cx="270" cy="115" r="4" fill="#6f9dff"/><text x="18" y="132" data-zh="A" data-en="A">A</text><text x="262" y="132" data-zh="B" data-en="B">B</text><text x="130" y="132" data-zh="L" data-en="L">L</text><polygon points="30,115 120,35 270,115" fill="rgba(111,157,255,.22)" stroke="#6f9dff" stroke-width="2.5"/><line x1="120" y1="18" x2="120" y2="120" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/><text x="112" y="148" data-zh="C" data-en="C">C</text><text x="125" y="30" data-zh="ab/L" data-en="ab/L">ab/L</text><text x="60" y="140" data-zh="a" data-en="a">a</text><text x="185" y="140" data-zh="b" data-en="b">b</text></svg><figcaption data-zh="截面 C 弯矩 MC 影响线" data-en="Influence line for moment at section C">截面 C 弯矩 MC 影响线</figcaption></figure></div></section>
+<section class="doc-sec"><h2>Worst-case loading &amp; kinematic method</h2><ol class="teach-steps"><li><b>Single concentrated load:</b> place it at the largest ordinate of the relevant influence line (at C for maximum MC, at A for maximum RA).</li><li><b>Uniform live load:</b> load the region of one sign fully; effect = q × signed area of that region.</li><li><b>Train of moving loads:</b> a critical load sits at a vertex when the resultant of loads on the left and right branches satisfies the slope-change criterion.</li><li><b>Kinematic method (Müller-Breslau):</b> release the constraint corresponding to the quantity and impose a unit virtual displacement in its positive direction; the displaced shape is the influence line.</li></ol></section>
+<section class="doc-sec"><h2>Worked examples</h2><table class="doc-example"><thead><tr><th>Item</th><th>Example (L = 12 m, C at a = 4 m from A, b = 8 m)</th></tr></thead><tbody><tr><td>Peak of MC influence line</td><td>a·b/L = 4×8/12 = 2.667 m; P = 100 kN at C gives MC,max = 266.7 kN·m</td></tr><tr><td>Maximum RA</td><td>P at A: RA = 100 kN; UDL q = 20 kN/m full span: RA = qL/2 = 120 kN</td></tr><tr><td>Max +/− shear at C (left face)</td><td>Positive area = b²/(2L)=2.667 m, negative = −a²/(2L)=−0.667 m; q=20 kN/m gives +53.3 / −13.3 kN</td></tr></tbody></table></section>
+<section class="doc-sec doc-faq"><h2>FAQ</h2><h3>内力图是固定荷载下沿结构位置画出的内力分布；影响线是固定截面处，随单位移动荷载位置变化的内力/反力分布。横轴含义不同。</h3><p>A force diagram plots internal force along the structure for fixed loads; an influence line plots a response at a fixed section versus the position of a unit moving load.</p><h3>集中力越过截面 C 时，左截面剪力定义从「左段合力」切换为「−右段合力」，差值恰为 1（单位荷载），因此出现大小为 1 的突变。</h3><p>As the unit load crosses C, the shear on the left face switches from the left-segment resultant to minus the right-segment resultant, a difference of exactly 1.</p><h3>适用。撤去相应约束后得到机构，其单位虚位移图按比例即为影响线形状（超静定结构为曲线）；静定结构为折线。</h3><p>Yes; the released mechanism's virtual displacement shape gives the influence line (curved for indeterminate structures, piecewise linear for determinate ones).</p></section>
+<section class="doc-sec doc-related"><h2>Related tools</h2><ul><li><a href="/engineering/simply-supported-beam/">Simply Supported Beam</a></li><li><a href="/engineering/geometric-construction-analysis/">Geometric Construction Analysis</a></li><li><a href="/engineering/stress-check/">Stress Check</a></li><li><a href="/engineering/radius-of-gyration-calculator/">Radius of Gyration Calculator</a></li><li><a href="/engineering/unit-conversion/">Unit Converter</a></li><li><a href="/engineering/section-properties/">Section Properties</a></li><li><a href="/materials/steel-weight/">Steel Theoretical Weight</a></li><li><a href="/materials/density-conversion/">Density Converter</a></li><li><a href="/scientific/">Scientific Calculator</a></li><li><a href="/">Back to home</a></li></ul></section>
+<section class="doc-sec doc-mistakes" data-mistakes="1"><h2 data-zh="Common mistakes &amp; misuse" data-en="Common mistakes &amp; misuse">Common mistakes &amp; misuse</h2><ul class="doc-vars"><li>The influence-line abscissa is the load position, not the structural coordinate of a force diagram.</li><li>The shear influence line jumps by 1 at section C; do not draw it as a continuous line.</li><li>Uniform live load should cover only one sign region; loading both signs cancels and underestimates the extreme.</li></ul></section>
+  <section class="doc-sec doc-basis" data-basis="1"><h2>Basis &amp; Version</h2><ul class="doc-vars"><li><b>Source</b><span>Influence-line definition, determinate beam equilibrium and Müller-Breslau kinematic principle</span></li><li><b>Reference code</b><span>Standard structural mechanics texts (influence lines) and GB 50017-2017 Appendix B</span></li><li><b>Data version</b><span>Steel data per GB/T 11263-2024, checked 2026-12</span></li><li><b>Scope</b><span>Scheme comparison and quick checks; not a substitute for construction drawings or formal calculations</span></li><li><b>Maintained by</b><span>Liaocheng Xinyao Architectural Design Co., Ltd.</span></li></ul></section>
+  <p class="doc-tip">Based on the definition of influence lines, equilibrium of determinate beams and the Müller-Breslau kinematic principle. Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p>
+</article>
+  </main>
+</div>
+
+<!-- 静态可读内容：供搜索引擎抓取，不影响上方交互工具 -->
+<footer class="seo-content">
+  <p class="seo-copy">© <a href="/about/">聊城鑫垚建筑设计有限公司</a>（鑫垚设计） · 工程计算工具箱 · <a href="/">返回首页</a> · <a href="/about/">关于</a> · <a href="/privacy/">隐私说明</a> · <a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p></footer>
+<script>
+/* P2-4 百度统计延迟到浏览器空闲时加载，避免影响首屏 LCP */
+var _hmt = _hmt || [];
+(function() {
+  var load = function() {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?57f22699c134975ea4c1863b5deeb3c3";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  };
+  if (window.requestIdleCallback) requestIdleCallback(load, {timeout:2000});
+  else window.addEventListener("load", function(){ setTimeout(load, 0); });
+})();
+</script>
+<script src="/i18n.js?v=20261206"></script>
+<script src="/app.js?v=20261206"></script>
+
+<script src="/traffic.js?v=20261206"></script>
+</body>
+</html>

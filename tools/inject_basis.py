@@ -11,14 +11,14 @@ MARK = 'data-basis="1"'
 # 路径 → (中文公式来源, 中文参考规范, 英文公式来源, 英文参考规范)
 BASIS = {
     # 工程
-    'engineering/simply-supported-beam': ('材料力学：等截面直梁、线弹性、小变形假设',
+    'engineering/simply-supported-beam': ('材料力学：等截面直梁、线弹性、小变形假设；静力平衡求 RA/RB，叠加原理处理 4 类荷载',
         'GB 50017—2017《钢结构设计标准》附录 B（挠度容许值）',
-        'Mechanics of materials: prismatic beam, linear elasticity, small deflection',
+        'Mechanics of materials: prismatic beam, linear elasticity, small deflection; equilibrium for RA/RB and superposition for 4 load cases',
         'GB 50017-2017 Standard for Design of Steel Structures, Appendix B (deflection limits)'),
-    'engineering/stress-check': ('材料力学：轴心受力 σ=N/A、受弯 σ=M/W',
-        'GB 50017—2017《钢结构设计标准》第 6.1、6.2 节（强度设计值）',
-        'Mechanics of materials: axial stress σ=N/A, bending stress σ=M/W',
-        'GB 50017-2017, Clauses 6.1 & 6.2 (strength design values)'),
+    'engineering/stress-check': ('材料力学：轴心受力 σ=N/A、受弯 σ=M/W；轴压稳定 N/(φA)≤f，φ 按 GB 50017 附录 D Perry-Robertson 型公式',
+        'GB 50017—2017《钢结构设计标准》第 6.1、6.2、7.2 节及附录 D（轴心受压稳定系数 φ）',
+        'Mechanics of materials: σ=N/A, σ=M/W and axial buckling N/(φA)≤f with φ from Perry-Robertson type formula',
+        'GB 50017-2017, Clauses 6.1, 6.2, 7.2 and Appendix D (axial compression stability factor φ)'),
     'engineering/section-properties': ('截面几何：面积、惯性矩、抵抗矩、回转半径的标准定义与积分',
         'GB 50017—2017《钢结构设计标准》第 3.1 节及附录',
         'Section geometry: standard definitions and integrals of area, moments of inertia, modulus and radius of gyration',
@@ -95,6 +95,23 @@ BASIS = {
         'GB/T 11263—2024《热轧 H 型钢和剖分 T 型钢》',
         'Split T-section dimensions, properties and centroid',
         'GB/T 11263-2024 Hot-rolled H and split T sections'),
+    # 新增页面（本轮任务书）
+    'engineering/geometric-construction-analysis': ('结构力学平面体系几何组成分析：计算自由度 W=3m−(3g+2h+r)、W=2j−b−r 及两刚片/三刚片/二元体规则',
+        '结构力学通用教材与 GB 50017—2017《钢结构设计标准》第 3 章（结构体系要求）',
+        'Structural mechanics composition rules: W=3m−(3g+2h+r), W=2j−b−r and two-body / three-body / dyad rules',
+        'Standard structural mechanics texts and GB 50017-2017, Clause 3 (structural system requirements)'),
+    'engineering/influence-line': ('影响线定义、静定梁平衡方程与 Müller-Breslau 机动法',
+        '结构力学通用教材（静定结构影响线）及 GB 50017—2017 附录 B',
+        'Influence-line definition, determinate beam equilibrium and Müller-Breslau kinematic principle',
+        'Standard structural mechanics texts (influence lines) and GB 50017-2017 Appendix B'),
+    'materials/steel-weight-lookup': ('理论重量 m=ρ·A，钢密度 ρ=7850 kg/m³；GB/T 702、GB/T 706、GB/T 8162、GB/T 3091、GB/T 6728、GB/T 11263 公称尺寸',
+        'GB/T 702—2017、GB/T 706—2016、GB/T 8162—2018、GB/T 3091—2015、GB/T 6728—2017、GB/T 11263—2024',
+        'Theoretical weight m=ρ·A at ρ=7850 kg/m³ from nominal standard dimensions',
+        'GB/T 702-2017, GB/T 706-2016, GB/T 8162-2018, GB/T 3091-2015, GB/T 6728-2017, GB/T 11263-2024'),
+    'materials/steel-database': ('H/HK/T 型钢采用 GB/T 11263—2024 标准表原值；其余按国标公称尺寸与同源截面引擎/解析式计算（ρ=7850 kg/m³）',
+        'GB/T 11263—2024、GB/T 706—2016、GB/T 702—2017、GB/T 8162—2018、GB/T 3091—2015、GB/T 6728—2017、GB/T 2978—2013、JG/T 137—2007、GB/T 709—2019、GB/T 3277—2013、GB/T 1499.2—2018、GB 2585—2021、GB/T 11264—2012、GB/T 20118—2017、YB/T 5055—2014',
+        'H/HK/T rows verbatim from GB/T 11263-2024; other rows computed from nominal standard dimensions at ρ=7850 kg/m³',
+        'GB/T 11263-2024, GB/T 706-2016, GB/T 702-2017, GB/T 8162-2018, GB/T 3091-2015, GB/T 6728-2017, GB/T 2978-2013, JG/T 137-2007, GB/T 709-2019, GB/T 3277-2013, GB/T 1499.2-2018, GB 2585-2021, GB/T 11264-2012, GB/T 20118-2017, YB/T 5055-2014'),
 }
 
 def get_basis(slug):

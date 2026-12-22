@@ -237,6 +237,7 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
         </select>
       </div>
       <button class="tbtn theme-btn" id="themeBtn" title="theme" aria-pressed="false" aria-label="切换深色模式 / Toggle dark mode">🌙 深色</button>
+      <button class="tbtn print-btn" id="printReportBtn" title="导出计算书 / Print report" data-zh="📄 导出计算书" data-en="📄 Print report" data-zh-title="导出计算书（A4 打印 / 存 PDF）" data-en-title="Export calculation report (A4 print / PDF)" data-aria-zh="导出计算书（A4 打印或另存为 PDF）" data-aria-en="Export calculation report (A4 print or save as PDF)" aria-label="导出计算书">📄 导出计算书</button>
     </div>
   </aside>
 
@@ -298,16 +299,24 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
         </section>
 
         <section class="card">
-          <h3 data-i18n="eng.beam.title">简支梁 · 均布荷载</h3>
+          <h3 data-i18n="eng.beam.title">简支梁 · 多荷载</h3>
           <div class="fields">
+            <label data-i18n="eng.beam.type">荷载类型<select id="beamType">
+              <option value="udl" data-i18n="eng.beam.t.udl">均布荷载 q</option>
+              <option value="point-mid" data-i18n="eng.beam.t.point">跨中集中力 P</option>
+              <option value="point-pos" data-i18n="eng.beam.t.pointpos">任意位置集中力 P</option>
+              <option value="udl-point" data-i18n="eng.beam.t.combo">均布 + 跨中集中力</option>
+            </select></label>
             <label data-i18n="eng.beam.q">均布荷载 q (kN/m)<input type="number" id="beamQ" value="10" step="any"></label>
+            <label data-i18n="eng.beam.P">集中力 P (kN)<input type="number" id="beamP" value="20" step="any"></label>
+            <label data-i18n="eng.beam.a">荷载位置 a (m，自左支座)<input type="number" id="beamA" value="2" step="any"></label>
             <label data-i18n="eng.beam.L">跨度 L (m)<input type="number" id="beamL" value="6" step="any"></label>
             <label data-i18n="eng.beam.E">弹性模量 E (GPa)<input type="number" id="beamE" value="206" step="any"></label>
             <label data-i18n="eng.beam.I">惯性矩 I (mm⁴)<input type="number" id="beamI" value="100000000" step="any"></label>
           </div>
           <button class="primary-btn" id="beamCalc" data-i18n="eng.beam.calc">计算内力与挠度</button>
           <div class="result-box" id="beamResult" role="status" aria-live="polite" aria-atomic="true"></div>
-          <p class="note" data-i18n="eng.beam.note">M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；挠度参考按 L/400 估算。</p>
+          <p class="note" data-i18n="eng.beam.note">均布：M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；集中力按静力公式；挠度参考按 L/400 估算。</p>
         </section>
 
         <section class="card span2">
@@ -319,8 +328,16 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
                 <label data-i18n="eng.stress.N">轴力 N (kN)<input type="number" id="stressN" value="100" step="any"></label>
                 <label data-i18n="eng.stress.A">面积 A (mm²)<input type="number" id="stressA" value="1000" step="any"></label>
                 <label data-i18n="eng.stress.f">强度设计值 f (MPa)<input type="number" id="stressFAxial" value="215" step="any"></label>
+                <label data-i18n="eng.stress.l0">计算长度 l₀ (mm)<input type="number" id="stressL0" value="3000" step="any"></label>
+                <label data-i18n="eng.stress.ix">回转半径 i (mm)<input type="number" id="stressIx" value="30" step="any"></label>
+                <label data-i18n="eng.stress.cls">截面分类<select id="stressCls">
+                  <option value="a" data-i18n="eng.stress.cls.a">a 类</option>
+                  <option value="b" selected data-i18n="eng.stress.cls.b">b 类</option>
+                  <option value="c" data-i18n="eng.stress.cls.c">c 类</option>
+                  <option value="d" data-i18n="eng.stress.cls.d">d 类</option>
+                </select></label>
               </div>
-              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算</button>
+              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算（含稳定）</button>
               <div class="result-box" id="stressAxialResult" role="status" aria-live="polite" aria-atomic="true"></div>
             </div>
             <div>
@@ -442,7 +459,7 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
 <footer class="seo-content">
 <!-- site-index:start -->
 <section class="seo-sec site-index" id="site-index">
-  <h2 data-zh="全部计算工具索引（共 49 项）" data-en="All calculators &amp; steel tables (49 tools)">全部计算工具索引（共 49 项）</h2>
+  <h2 data-zh="全部计算工具索引（共 53 项）" data-en="All calculators &amp; steel tables (53 tools)">全部计算工具索引（共 53 项）</h2>
   <p class="si-lead" data-zh="本站每项工具都有独立网址，可直接收藏、分享或从搜索引擎进入；点击下方任一名称即可打开对应计算器。型钢规格依据 GB/T 11263—2024 整理。" data-en="Every tool on this site has its own URL — bookmark, share or find it via search. Click any name below to open the calculator. Steel section data follows GB/T 11263—2024.">本站每项工具都有独立网址，可直接收藏、分享或从搜索引擎进入；点击下方任一名称即可打开对应计算器。型钢规格依据 GB/T 11263—2024 整理。</p>
   <div class="si-groups">
     <div class="si-group">
@@ -452,20 +469,24 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
       </ul>
     </div>
     <div class="si-group">
-      <h3><a href="/engineering/" data-zh="工程计算器" data-en="Engineering Calculator">工程计算器</a><span class="si-count">5</span></h3>
+      <h3><a href="/engineering/" data-zh="工程计算器" data-en="Engineering Calculator">工程计算器</a><span class="si-count">7</span></h3>
       <ul>
         <li><a href="/engineering/unit-conversion/" data-zh="工程单位换算器（长度 / 力 / 应力 / 力矩）" data-en="Engineering unit converter (length / force / stress / moment)">工程单位换算器（长度 / 力 / 应力 / 力矩）</a></li>
         <li><a href="/engineering/section-properties/" data-zh="截面几何特性计算（面积 / 惯性矩 / 截面模量 / 回转半径）" data-en="Section properties (area / moment of inertia / modulus / radius of gyration)">截面几何特性计算（面积 / 惯性矩 / 截面模量 / 回转半径）</a></li>
         <li><a href="/engineering/simply-supported-beam/" data-zh="简支梁均布荷载计算（弯矩 / 剪力 / 挠度）" data-en="Simply supported beam under uniform load (moment / shear / deflection)">简支梁均布荷载计算（弯矩 / 剪力 / 挠度）</a></li>
         <li><a href="/engineering/stress-check/" data-zh="构件应力验算（轴心受力 / 受弯）" data-en="Member stress check (axial force / bending)">构件应力验算（轴心受力 / 受弯）</a></li>
         <li><a href="/engineering/radius-of-gyration-calculator/" data-zh="截面回转半径计算器（i=√(I/A) · 长细比 λ=l₀/i · GB 50017-2017 容许值校核）" data-en="Radius of gyration calculator (i=√(I/A), slenderness λ=l₀/i, GB 50017-2017 allowable check)">截面回转半径计算器（i=√(I/A) · 长细比 λ=l₀/i · GB 50017-2017 容许值校核）</a></li>
+        <li><a href="/engineering/geometric-construction-analysis/" data-zh="几何构造分析与静定结构判别（计算自由度 W · 两刚片/三刚片/二元体规则）" data-en="Geometric construction analysis (DOF W, two-body / three-body / dyad rules)">几何构造分析与静定结构判别（计算自由度 W · 两刚片/三刚片/二元体规则）</a></li>
+        <li><a href="/engineering/influence-line/" data-zh="简支梁影响线与最不利荷载位置（反力 / 剪力 / 弯矩 · 机动法）" data-en="Influence lines & worst-case loading (reactions / shear / moment, kinematic method)">简支梁影响线与最不利荷载位置（反力 / 剪力 / 弯矩 · 机动法）</a></li>
       </ul>
     </div>
     <div class="si-group">
-      <h3><a href="/materials/" data-zh="材料计算器" data-en="Materials Calculator">材料计算器</a><span class="si-count">2</span></h3>
+      <h3><a href="/materials/" data-zh="材料计算器" data-en="Materials Calculator">材料计算器</a><span class="si-count">4</span></h3>
       <ul>
         <li><a href="/materials/steel-weight/" data-zh="钢材理论重量计算器（型钢 / 钢板 / 钢管）" data-en="Steel theoretical weight calculator (sections / plates / pipes)">钢材理论重量计算器（型钢 / 钢板 / 钢管）</a></li>
         <li><a href="/materials/density-conversion/" data-zh="密度重量体积换算（12 种工程材料）" data-en="Density–weight–volume converter (12 engineering materials)">密度重量体积换算（12 种工程材料）</a></li>
+        <li><a href="/materials/steel-weight-lookup/" data-zh="钢材理论重量速查（9 大类常用规格 + 长度 → 总重 / 吨数）" data-en="Steel weight quick lookup (9 categories, size + length → total weight / tonnes)">钢材理论重量速查（9 大类常用规格 + 长度 → 总重 / 吨数）</a></li>
+        <li><a href="/materials/steel-database/" data-zh="国标型材大数据库（25 类 3664 行 · 检索 / 收藏 / 单位切换 / CSV）" data-en="Chinese standard steel sections database (25 categories, 3,664 rows, search / favorites / CSV)">国标型材大数据库（25 类 3664 行 · 检索 / 收藏 / 单位切换 / CSV）</a></li>
       </ul>
     </div>
     <div class="si-group si-group-wide">

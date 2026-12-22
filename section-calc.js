@@ -224,6 +224,12 @@ window.SecEngine = { TYPES: TYPES, computeAll: computeAll, fmt: fmt, num: num,
     cx:{zh:'形心位置（距左边缘）',en:'Centroid from left edge'},cy:{zh:'形心位置（距下边缘）',en:'Centroid from bottom edge'},
     A:{zh:'截面面积 A',en:'Cross-sectional area A'},g:{zh:'理论重量',en:'Theoretical weight'},
     P:{zh:'每米外表面积',en:'Surface area per meter'},
+    shift:{zh:'移轴惯性矩（平行轴定理）',en:'Shifted inertia (parallel axis)'},
+    shiftD:{zh:'移轴距离 d (mm)',en:'Shift distance d (mm)'},
+    Ixs:{zh:"I'x = Ix + A·d²",en:"I'x = Ix + A·d²"},
+    Iys:{zh:"I'y = Iy + A·d²",en:"I'y = Iy + A·d²"},
+    galvan:{zh:'镀锌层重量系数',en:'Galvanizing weight factor'},
+    galvanNote:{zh:'镀锌钢管按锌层级别 A/B/C 取系数：A≈1.03、B≈1.06、C≈1.09（GB/T 3091—2015、GB/T 8162—2018 附录），实际以镀层重量为准。',en:'Galvanized steel tube factor by coating grade A/B/C: ≈1.03/1.06/1.09 (GB/T 3091-2015, GB/T 8162-2018 appendix); actual coating weight governs.'},
     note:{zh:'静矩 Sx、Sy 取过形心轴切开后的较大半截面（用于剪切验算 τ=VS/(I·t)）。',en:'Sx and Sy use the larger half-section cut through the centroidal axis (for shear check τ=VS/(I·t)).'},
     unit:{zh:'钢密度可改，默认 7850 kg/m³。截面图按实际轧制圆角绘制并标注主要尺寸；形心 x/y 轴以虚线标出。',en:'Density is editable (default 7850 kg/m³). The diagram shows rolling fillets, main dimensions and centroidal x/y axes.'}
   };
@@ -269,7 +275,9 @@ window.SecEngine = { TYPES: TYPES, computeAll: computeAll, fmt: fmt, num: num,
     var rolled=$('#scRolled',sc); if(rolled) rolled.addEventListener('change',recalc);
     var rst=$('#scReset',sc); if(rst) rst.onclick=function(){
       sel.value=''; T.params.forEach(function(pa,i){$('#in_'+pa[0],sc).value=T.def[i];});
-      $('#scRho',sc).value=7850; recalc();
+      $('#scRho',sc).value=7850;
+      var dEl=$('#scShiftD',sc); if(dEl) dEl.value='';
+      recalc();
     };
     var cp=$('#scCopy',sc); if(cp) cp.onclick=function(){
       if(!window.__secSummary)return;
@@ -314,6 +322,17 @@ window.SecEngine = { TYPES: TYPES, computeAll: computeAll, fmt: fmt, num: num,
     h+=row(t('cy'),fmt(r.cy0),'mm')+row(t('cx'),fmt(r.cx0),'mm');
     h+='<div class="sc-gtitle">'+t('phys')+'</div>';
     h+=row(t('A'),fmt(r.A/100),'cm²')+row(t('g'),fmt(r.g),'kg/m')+row(t('P'),fmt(r.P*1e-3),'m²/m');
+    // 移轴惯性矩（平行轴定理）：d 由结果面板scShiftD输入，>0 时输出
+    var dEl=$('#scShiftD',sc); var d=dEl?(parseFloat(dEl.value)||0):0;
+    if(d>0){
+      h+='<div class="sc-gtitle">'+t('shift')+'</div>';
+      h+=row(t('Ixs'),fmt((r.Ix+r.A*d*d)/1e4),'cm⁴')+row(t('Iys'),fmt((r.Iy+r.A*d*d)/1e4),'cm⁴');
+    }
+    // 圆管/矩形管：镀锌层重量系数提示
+    if(TYPE==='tube'||TYPE==='rect'){
+      h+='<div class="sc-gtitle">'+t('galvan')+'</div>';
+      h+='<p class="sc-note" style="margin:0 0 2px;">'+t('galvanNote')+'</p>';
+    }
     h+='<p class="sc-note">'+t('note')+'</p>';
     $('#scResult',sc).innerHTML=h;
     var capParams=T.params.map(function(pa){return pa[0]+'='+num(p[pa[0]]);}).join('  ');
@@ -378,6 +397,7 @@ window.SecEngine = { TYPES: TYPES, computeAll: computeAll, fmt: fmt, num: num,
   window.secCalcRelang=applyLangUI;
 
   buildForm(); recalc();
+  var shiftEl=$('#scShiftD',sc); if(shiftEl) shiftEl.addEventListener('input',recalc);
   $('#scNote',sc).textContent=t('unit');
   // 跟随站点语言切换
   var mo=new MutationObserver(function(){ var l=document.documentElement.lang; if(l!==window.__scLastLang){window.__scLastLang=l;applyLangUI();}});

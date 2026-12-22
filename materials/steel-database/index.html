@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国标型材数据库 | 3664 种规格查询 - 工程计算工具箱</title>
+<meta name="description" content="按 GB/T 11263、GB/T 706、GB/T 702、GB/T 8162、GB/T 3091、GB/T 6728 等国标整理 25 大类 3664 种型材规格，含尺寸、单位重量、截面面积、惯性矩、回转半径、截面模量、重心距离与外表面积，支持分类检索、收藏、单位切换与 CSV 导出。">
+<meta name="author" content="鑫垚设计">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="theme-color" content="#6366f1">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://engcalculator.work/materials/steel-database/">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="工程计算工具箱">
+<meta property="og:title" content="国标型材数据库 | 3664 种规格查询 - 工程计算工具箱">
+<meta property="og:description" content="按 GB/T 11263、GB/T 706、GB/T 702、GB/T 8162、GB/T 3091、GB/T 6728 等国标整理 25 大类 3664 种型材规格，含尺寸、单位重量、截面面积、惯性矩、回转半径、截面模量、重心距离与外表面积，支持分类检索、收藏、单位切换与 CSV 导出。">
+<meta property="og:url" content="https://engcalculator.work/materials/steel-database/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://engcalculator.work/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="国标型材数据库 | 3664 种规格查询 - 工程计算工具箱">
+<meta name="twitter:description" content="按 GB/T 11263、GB/T 706、GB/T 702、GB/T 8162、GB/T 3091、GB/T 6728 等国标整理 25 大类 3664 种型材规格，含尺寸、单位重量、截面面积、惯性矩、回转半径、截面模量、重心距离与外表面积，支持分类检索、收藏、单位切换与 CSV 导出。">
+<meta name="twitter:image" content="https://engcalculator.work/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "国标型材大数据库（25 大类 · 3664 行）",
+      "url": "https://engcalculator.work/materials/steel-database/",
+      "description": "按 GB/T 11263、GB/T 706、GB/T 702、GB/T 8162、GB/T 3091、GB/T 6728 等国标整理 25 大类 3664 种型材规格，含尺寸、单位重量、截面面积、惯性矩、回转半径、截面模量、重心距离与外表面积，支持分类检索、收藏、单位切换与 CSV 导出。",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": "型材数据库,国标型钢规格表,钢材规格查询,型钢理论重量,截面特性数据库,GB/T 706,GB/T 8162,GB/T 6728",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "工程计算工具箱",
+        "url": "https://engcalculator.work/"
+      },
+      "publisher": {
+        "@id": "https://engcalculator.work/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://engcalculator.work/#organization",
+      "name": "鑫垚设计",
+      "legalName": "聊城鑫垚建筑设计有限公司",
+      "url": "https://engcalculator.work/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://engcalculator.work/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://engcalculator.work/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "材料计算器",
+          "item": "https://engcalculator.work/materials/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "国标型材大数据库",
+          "item": "https://engcalculator.work/materials/steel-database/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "国标型材数据库包含哪些类别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "What categories are included?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "标准表值和理论计算值如何区分？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "How are standard-table and calculated values distinguished?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "收藏和单位切换会上传数据吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Is favorite or unit data uploaded?"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/json" id="seo-i18n">{"zh":{"title":"国标型材数据库 | 3664 种规格查询 - 工程计算工具箱","description":"按 GB/T 11263、GB/T 706、GB/T 702、GB/T 8162、GB/T 3091、GB/T 6728 等国标整理 25 大类 3664 种型材规格，含尺寸、单位重量、截面面积、惯性矩、回转半径、截面模量、重心距离与外表面积，支持分类检索、收藏、单位切换与 CSV 导出。"},"en":{"title":"Chinese Standard Steel Sections Database (25 categories · 3664 rows) - Engineering Calculator Toolbox","description":"Covers hot-rolled H/HK/T sections, I-beams, channels, angles, cold-formed C/Z purlins, HFW H-sections, seamless & welded tubes, SHS/RHS, steel bars, plates, chequered plates, rebar, rails, wire ropes and mining U-channels. Includes instant search, favorites, unit switch and CSV export."}}</script>
+<link rel="stylesheet" href="/style.css?v=20261206">
+</head>
+<body data-page="materials-steel-database" data-doc="1">
+<script>
+/* P2-4 主题初始化前置：避免深色用户首屏白闪（与 app.js 的 body[data-theme] + sci-calc-theme 保持一致） */
+try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.setAttribute('data-theme','dark');}catch(e){document.body.setAttribute('data-theme','dark');}
+</script>
+<a class="skip-link" href="#mainContent" data-i18n="common.skip">跳到计算区</a>
+<div class="app">
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">∑</span>
+      <span class="brand-txt"><strong data-i18n="app.name">工程计算工具箱</strong><small>Engineering Toolbox</small></span>
+    </div>
+    <div class="nav-caption" data-i18n="nav.section">工具</div>
+    <nav class="nav" aria-label="工具导航" data-aria-zh="工具导航" data-aria-en="Tools navigation">
+      <a class="nav-item" href="/scientific/" data-target="view-sci">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M7.5 7h9"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.sci">科学计算器</span><span class="nav-sub" data-i18n="nav.sci.sub">函数与运算</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-item nav-eng" href="/engineering/" data-target="view-eng">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L12 4 3 20z"/><path d="M8 13h8"/><path d="M12 4v16"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.eng">工程计算器</span><span class="nav-sub" data-i18n="nav.eng.sub">结构与力学</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-sub-item" href="/engineering/radius-of-gyration-calculator/" title="结构力学截面回转半径计算器" data-zh-title="结构力学截面回转半径计算器" data-en-title="Section Radius of Gyration Calculator" style="--sub-accent:#3b82f6">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l5.6-5.6"/></svg></span>
+        <span class="sub-txt" data-zh="结构力学截面回转半径计算器" data-en="Section Radius of Gyration Calculator">结构力学截面回转半径计算器</span>
+      </a>
+      <a class="nav-item active nav-mat" href="/materials/" data-target="view-mat">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.mat">材料计算器</span><span class="nav-sub" data-i18n="nav.mat.sub">重量与密度</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-item nav-geo" href="/geometry/" data-target="view-geo">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M12 3 19 12 12 21 5 12 12 3z"/></svg>
+        </span>
+        <span class="nav-txt"><span class="nav-title" data-i18n="nav.geo">几何计算器</span><span class="nav-sub" data-i18n="nav.geo.sub">面积与体积</span></span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/h-beam-calculator/" title="H型钢计算器" data-zh-title="H型钢计算器" data-en-title="H-beam Calculator" style="--sub-accent:#8b5cf6">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M4 5h16M4 19h16M12 5v14"/></svg></span>
+        <span class="sub-txt" data-zh="H型钢计算器" data-en="H-beam Calculator">H型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/i-beam-calculator/" title="工字钢计算器" data-zh-title="工字钢计算器" data-en-title="I-beam Calculator" style="--sub-accent:#06b6d4">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M8 4h8M8 20h8M12 4v16"/></svg></span>
+        <span class="sub-txt" data-zh="工字钢计算器" data-en="I-beam Calculator">工字钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/channel-calculator/" title="槽钢计算器" data-zh-title="槽钢计算器" data-en-title="Channel Calculator" style="--sub-accent:#84cc16">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.5 4H7v16h10.5v-3.6H10.6V7.6h6.9z"/></svg></span>
+        <span class="sub-txt" data-zh="槽钢计算器" data-en="Channel Calculator">槽钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/angle-calculator/" title="角钢计算器" data-zh-title="角钢计算器" data-en-title="Angle Calculator" style="--sub-accent:#f97316">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6.5 4h3.6v12.9H20v3.6H6.5z"/></svg></span>
+        <span class="sub-txt" data-zh="角钢计算器" data-en="Angle Calculator">角钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/cshape-calculator/" title="C型钢计算器" data-zh-title="C型钢计算器" data-en-title="C-channel Calculator" style="--sub-accent:#ef4444">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M17 6H9v12h8"/></svg></span>
+        <span class="sub-txt" data-zh="C型钢计算器" data-en="C-channel Calculator">C型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/zshape-calculator/" title="Z型钢计算器" data-zh-title="Z型钢计算器" data-en-title="Z-purlin Calculator" style="--sub-accent:#d946ef">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M17 6H9v6h6v6H7"/></svg></span>
+        <span class="sub-txt" data-zh="Z型钢计算器" data-en="Z-purlin Calculator">Z型钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/tube-calculator/" title="圆管重量计算器" data-zh-title="圆管重量计算器" data-en-title="Round Tube Weight Calculator" style="--sub-accent:#14b8a6">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/></svg></span>
+        <span class="sub-txt" data-zh="圆管重量计算器" data-en="Round Tube Weight Calculator">圆管重量计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/rect-tube-calculator/" title="矩形管重量计算器" data-zh-title="矩形管重量计算器" data-en-title="Rectangular Tube Weight Calculator" style="--sub-accent:#6366f1">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1"/><rect x="7" y="10" width="10" height="4" rx=".5"/></svg></span>
+        <span class="sub-txt" data-zh="矩形管重量计算器" data-en="Rectangular Tube Weight Calculator">矩形管重量计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/round-bar-calculator/" title="圆钢计算器" data-zh-title="圆钢计算器" data-en-title="Round Bar Weight Calculator" style="--sub-accent:#eab308">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="8"/></svg></span>
+        <span class="sub-txt" data-zh="圆钢计算器" data-en="Round Bar Weight Calculator">圆钢计算器</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/h-beam-size-list/" title="H型钢截面公称尺寸、截面面积、理论重量及截面特性" data-zh-title="H型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en-title="H-beam sections: nominal size, area, weight &amp; properties" style="--sub-accent:#22c55e">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M9.5 10v9M15 10v9"/></svg></span>
+        <span class="sub-txt" data-zh="H型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="H-beam sections: nominal size, area, weight &amp; properties">H型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/hk-beam-size-list/" title="HK型钢截面公称尺寸、截面面积、理论重量及截面特性" data-zh-title="HK型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en-title="HK-beam sections: nominal size, area, weight &amp; properties" style="--sub-accent:#22c55e">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M9.5 10v9M15 10v9"/></svg></span>
+        <span class="sub-txt" data-zh="HK型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="HK-beam sections: nominal size, area, weight &amp; properties">HK型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+      <a class="nav-sub-item" href="/geometry/t-beam-size-list/" title="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性" data-zh-title="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en-title="Split T-sections: nominal size, area, weight &amp; properties" style="--sub-accent:#22c55e">
+        <span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M9.5 10v9M15 10v9"/></svg></span>
+        <span class="sub-txt" data-zh="剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性" data-en="Split T-sections: nominal size, area, weight &amp; properties">剖分T型钢截面公称尺寸、截面面积、理论重量及截面特性</span>
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="lang-row">
+        <span class="lang-label" data-i18n="lang.label">语言</span>
+        <select class="lang-select" id="langSelect" title="Language" aria-label="界面语言 / Interface language">
+          <option value="zh">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <button class="tbtn theme-btn" id="themeBtn" title="theme" aria-pressed="false" aria-label="切换深色模式 / Toggle dark mode">🌙 深色</button>
+      <button class="tbtn print-btn" id="printReportBtn" title="导出计算书 / Print report" data-zh="📄 导出计算书" data-en="📄 Print report" data-zh-title="导出计算书（A4 打印 / 存 PDF）" data-en-title="Export calculation report (A4 print / PDF)" data-aria-zh="导出计算书（A4 打印或另存为 PDF）" data-aria-en="Export calculation report (A4 print or save as PDF)" aria-label="导出计算书">📄 导出计算书</button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent">
+    <article class="steel-doc" id="steelDb">
+  <div class="steel-toolbar db-toolbar">
+    <select id="dbCat" aria-label="category"></select>
+    <input type="text" id="dbSearch" data-zh-ph="搜索型号 / 尺寸 / 标准，如 φ159×6、H400、GB/T 706" data-en-ph="Search model / size / code, e.g. φ159×6, H400, GB/T 706" placeholder="搜索型号 / 尺寸 / 标准，如 φ159×6、H400、GB/T 706" aria-label="search">
+    <label class="steel-mark-toggle"><input type="checkbox" id="dbFavOnly"><span data-zh="只看 ★ 收藏" data-en="Favorites ★ only">只看 ★ 收藏</span></label>
+    <button type="button" id="dbUnit" class="db-btn" data-zh="单位：mm / kg" data-en="Units: mm / kg">单位：mm / kg</button>
+    <select id="dbMass" aria-label="weight unit"><option value="kg" data-zh="重量 kg/m" data-en="Weight kg/m">重量 kg/m</option><option value="t" data-zh="重量 t/m" data-en="Weight t/m">重量 t/m</option><option value="12m" data-zh="定尺 12m 重" data-en="12 m bar weight">定尺 12m 重</option></select>
+    <button type="button" id="dbCsv" class="db-btn" data-zh="导出 CSV" data-en="Export CSV">导出 CSV</button>
+    <button type="button" id="dbPrint" class="db-btn" data-zh="导出计算书" data-en="Print report">导出计算书</button>
+    <span class="steel-count" id="dbCount"></span>
+  </div>
+  <div class="steel-scroller db-scroller">
+    <table class="steel-table db-table" id="dbTable"><thead id="dbHead"></thead><tbody id="dbBody"></tbody></table>
+  </div>
+  <div class="db-more"><button type="button" id="dbMore" class="db-btn" data-zh="加载更多 200 行" data-en="Load 200 more">加载更多 200 行</button></div>
+  <p class="steel-note" data-zh="★ 收藏保存在本机浏览器（localStorage），刷新后保留。H/HK/T 型钢为 GB/T 11263—2024 标准表原值；其余为按国标公称尺寸理论计算值，订货以钢厂质保书为准。" data-en="★ Favorites are stored locally in your browser (localStorage). H/HK/T rows are verbatim GB/T 11263—2024 table values; other rows are calculated from nominal standard dimensions. Mill certificates govern ordering.">★ 收藏保存在本机浏览器（localStorage），刷新后保留。H/HK/T 型钢为 GB/T 11263—2024 标准表原值；其余为按国标公称尺寸理论计算值，订货以钢厂质保书为准。</p>
+</article>
+    <!-- 视图一：科学计算器 -->
+    <section class="view active" id="view-sci">
+      <div class="toolbar">
+        <button class="tbtn active" id="angleBtn" title="DEG/RAD">DEG</button>
+        <button class="tbtn" id="histBtn" data-i18n="sci.history">历史</button>
+      </div>
+      <div class="display">
+        <div class="expr" id="expr">0</div>
+        <div class="result" id="result">0</div>
+      </div>
+      <div class="keyboard">
+        <div class="panel sci-panel" id="sciPanel"></div>
+        <div class="panel base-panel" id="basePanel"></div>
+      </div>
+      <div class="history" id="history">
+        <div class="hist-head">
+          <h3 data-i18n="sci.histTitle">计算历史</h3>
+          <button class="hist-clear" id="histClear" data-i18n="common.clear">清空</button>
+        </div>
+        <div class="hist-list" id="histList"></div>
+      </div>
+      <div class="foot" data-i18n="sci.foot">支持键盘输入 · Enter 计算 · Esc 清空 · ↑↓ 翻历史</div>
+    </section>
+
+    <!-- 视图二：工程计算器 -->
+    <section class="view" id="view-eng">
+      <div class="view-head">
+        <h2 data-i18n="eng.title">工程计算器</h2>
+        <p data-i18n="eng.subtitle">单位换算 · 截面几何特性 · 简支梁 · 应力验算</p>
+      </div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <h3 data-i18n="eng.unit.title">单位换算</h3>
+          <div class="row">
+            <select id="uGroup" title="category"></select>
+            <input type="number" id="uValue" value="1" step="any">
+            <select id="uFrom" title="from"></select>
+            <span class="arrow">→</span>
+            <select id="uTo" title="to"></select>
+          </div>
+          <div id="uResults" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="note" data-i18n="eng.unit.note">修改数值即时换算；切换“目标单位”会把结果回填并作为新的原单位，可连续换算。</p>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="eng.sec.title">截面几何特性</h3>
+          <div class="tabs" id="secTabs">
+            <button class="tab active" data-sec="rect" data-i18n="eng.sec.rect">矩形</button>
+            <button class="tab" data-sec="circle" data-i18n="eng.sec.circle">圆形</button>
+            <button class="tab" data-sec="ring" data-i18n="eng.sec.ring">环形</button>
+          </div>
+          <div class="fields" id="secFields"></div>
+          <button class="primary-btn" id="secCalc" data-i18n="eng.sec.calc">计算截面特性</button>
+          <div class="result-box" id="secResult" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <section class="card">
+          <h3 data-i18n="eng.beam.title">简支梁 · 多荷载</h3>
+          <div class="fields">
+            <label data-i18n="eng.beam.type">荷载类型<select id="beamType">
+              <option value="udl" data-i18n="eng.beam.t.udl">均布荷载 q</option>
+              <option value="point-mid" data-i18n="eng.beam.t.point">跨中集中力 P</option>
+              <option value="point-pos" data-i18n="eng.beam.t.pointpos">任意位置集中力 P</option>
+              <option value="udl-point" data-i18n="eng.beam.t.combo">均布 + 跨中集中力</option>
+            </select></label>
+            <label data-i18n="eng.beam.q">均布荷载 q (kN/m)<input type="number" id="beamQ" value="10" step="any"></label>
+            <label data-i18n="eng.beam.P">集中力 P (kN)<input type="number" id="beamP" value="20" step="any"></label>
+            <label data-i18n="eng.beam.a">荷载位置 a (m，自左支座)<input type="number" id="beamA" value="2" step="any"></label>
+            <label data-i18n="eng.beam.L">跨度 L (m)<input type="number" id="beamL" value="6" step="any"></label>
+            <label data-i18n="eng.beam.E">弹性模量 E (GPa)<input type="number" id="beamE" value="206" step="any"></label>
+            <label data-i18n="eng.beam.I">惯性矩 I (mm⁴)<input type="number" id="beamI" value="100000000" step="any"></label>
+          </div>
+          <button class="primary-btn" id="beamCalc" data-i18n="eng.beam.calc">计算内力与挠度</button>
+          <div class="result-box" id="beamResult" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="note" data-i18n="eng.beam.note">均布：M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；集中力按静力公式；挠度参考按 L/400 估算。</p>
+        </section>
+
+        <section class="card span2">
+          <h3 data-i18n="eng.stress.title">应力验算</h3>
+          <div class="two-col">
+            <div>
+              <h4 data-i18n="eng.stress.axial">轴心受力 σ = N / A</h4>
+              <div class="fields">
+                <label data-i18n="eng.stress.N">轴力 N (kN)<input type="number" id="stressN" value="100" step="any"></label>
+                <label data-i18n="eng.stress.A">面积 A (mm²)<input type="number" id="stressA" value="1000" step="any"></label>
+                <label data-i18n="eng.stress.f">强度设计值 f (MPa)<input type="number" id="stressFAxial" value="215" step="any"></label>
+                <label data-i18n="eng.stress.l0">计算长度 l₀ (mm)<input type="number" id="stressL0" value="3000" step="any"></label>
+                <label data-i18n="eng.stress.ix">回转半径 i (mm)<input type="number" id="stressIx" value="30" step="any"></label>
+                <label data-i18n="eng.stress.cls">截面分类<select id="stressCls">
+                  <option value="a" data-i18n="eng.stress.cls.a">a 类</option>
+                  <option value="b" selected data-i18n="eng.stress.cls.b">b 类</option>
+                  <option value="c" data-i18n="eng.stress.cls.c">c 类</option>
+                  <option value="d" data-i18n="eng.stress.cls.d">d 类</option>
+                </select></label>
+              </div>
+              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算（含稳定）</button>
+              <div class="result-box" id="stressAxialResult" role="status" aria-live="polite" aria-atomic="true"></div>
+            </div>
+            <div>
+              <h4 data-i18n="eng.stress.bend">受弯 σ = M / W</h4>
+              <div class="fields">
+                <label data-i18n="eng.stress.M">弯矩 M (kN·m)<input type="number" id="stressM" value="50" step="any"></label>
+                <label data-i18n="eng.stress.W">截面模量 W (mm³)<input type="number" id="stressW" value="500000" step="any"></label>
+                <label data-i18n="eng.stress.f">强度设计值 f (MPa)<input type="number" id="stressFBend" value="215" step="any"></label>
+              </div>
+              <button class="primary-btn" id="stressBendCalc" data-i18n="common.calc">计算</button>
+              <div class="result-box" id="stressBendResult" role="status" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 视图三：材料计算器 -->
+    <section class="view" id="view-mat">
+      <div class="view-head">
+        <h2 data-i18n="mat.title">材料计算器</h2>
+        <p data-i18n="mat.subtitle">钢材理论重量 · 密度与重量换算</p>
+      </div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <h3 data-i18n="mat.steel.title">钢材理论重量</h3>
+          <div class="row" style="margin-bottom:12px;">
+            <select id="matType" title="type" style="flex:1;"></select>
+          </div>
+          <div class="fields" id="matFields"></div>
+          <button class="primary-btn" id="matCalc" data-i18n="mat.steel.calc">计算重量</button>
+          <div class="result-box" id="matResult" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="note" id="matNote"></p>
+        </section>
+
+        <section class="card span2">
+          <h3 data-i18n="mat.dens.title">密度 / 重量 / 体积换算</h3>
+          <div class="row" style="margin-bottom:12px;">
+            <select id="densMat" title="material" style="flex:1;"></select>
+          </div>
+          <div class="fields">
+            <label data-i18n="mat.dens.vol">体积 (m³)<input type="number" id="densVol" value="1" step="any"></label>
+            <label data-i18n="mat.dens.weight">重量 (t)<input type="number" id="densWeight" value="" step="any" data-i18n-ph="mat.dens.weightPh" placeholder="填重量反算体积"></label>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button class="tbtn" id="densVolBtn" data-i18n="mat.dens.byVol">由体积算重量</button>
+            <button class="tbtn" id="densWeightBtn" data-i18n="mat.dens.byWeight">由重量算体积</button>
+          </div>
+          <div class="result-box" id="densResult" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="density-tip" data-i18n="mat.dens.tip">密度为常见参考值（t/m³），实际以材料质保书为准。</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 视图四：几何计算器 -->
+    <section class="view" id="view-geo">
+      <div class="view-head geo-view-head">
+        <div class="geo-head-txt">
+          <h2 data-i18n="geo.title">几何计算器</h2>
+          <p data-i18n="geo.subtitle">29 项常用几何面积 · 体积 · 周长计算</p>
+        </div>
+      </div>
+      <!-- 顶部横向平铺按钮导航：切换计算类型，每项独立网址，无下拉 -->
+      <div class="geo-chipbar" id="geoChipbar"></div>
+      <div class="tool-grid">
+        <section class="card span2">
+          <select id="geoItem" title="item" class="geo-item-native" style="display:none;"></select>
+          <div class="geo-work">
+            <div class="geo-input">
+              <div class="fields" id="geoFields"></div>
+              <div class="row" style="margin-top:12px;">
+                <button class="primary-btn" id="geoCalc" data-i18n="common.calc" style="margin-top:0;">计算</button>
+                <button class="tbtn" id="geoClear" data-i18n="common.clear">清空</button>
+              </div>
+            </div>
+            <div class="geo-out">
+              <div class="geo-formula" id="geoFormula"></div>
+              <div class="result-box" id="geoResult" role="status" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </div>
+          <div class="geo-figure">
+            <div class="geo-fig-title" data-i18n="geo.figTitle">图形示意（标注所需参数位置）</div>
+            <div id="geoFigure"></div>
+          </div>
+          <p class="note" data-i18n="geo.note">长度单位统一为 mm，面积结果为 mm²、体积为 mm³、周长为 mm。</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 说明文档区：置于计算器下方，计算器功能优先展示 -->
+    <article class="tool-doc doc-lang-zh">
+<nav class="doc-crumb" aria-label="breadcrumb"><a href="/">首页</a> › <a href="/materials/">材料计算器</a> › <a href="/materials/steel-database/">国标型材大数据库</a></nav>
+<h1>国标型材大数据库（25 大类 · 3664 行）</h1>
+<p class="doc-lead">覆盖热轧 H/HK/T 型钢、工字钢、槽钢、角钢、冷弯 C/Z 型钢、高频焊接 H 型钢、无缝钢管、焊接钢管、方矩形管、圆钢/方钢/扁钢/六角钢/八角钢、钢板、花纹板、钢筋、钢轨、钢丝绳与矿用 U 型钢。支持关键字、标准号检索、★ 收藏与单位切换。</p>
+<section class="doc-sec"><h2>分类与标准</h2><ul class="doc-vars"><li><b>热轧H型钢 HW/HM/HN</b><span>GB/T 11263—2024 · 431 行</span></li><li><b>宽翼缘H型钢 HK/HE</b><span>GB/T 11263—2024 · 378 行</span></li><li><b>剖分T型钢</b><span>GB/T 11263—2024 · 80 行</span></li><li><b>热轧工字钢</b><span>GB/T 706—2016 · 61 行</span></li><li><b>热轧槽钢</b><span>GB/T 706—2016 · 35 行</span></li><li><b>等边角钢</b><span>GB/T 706—2016 · 85 行</span></li><li><b>不等边角钢</b><span>GB/T 706—2016 · 62 行</span></li><li><b>冷弯卷边槽钢 C型钢</b><span>GB/T 2978—2013 · 150 行</span></li><li><b>冷弯卷边Z型钢</b><span>GB/T 2978—2013 · 5 行</span></li><li><b>高频焊接薄壁H型钢</b><span>JG/T 137—2007 · 18 行</span></li><li><b>结构用无缝钢管</b><span>GB/T 8162—2018 · 927 行</span></li><li><b>焊接及镀锌钢管</b><span>GB/T 3091—2015 · 394 行</span></li><li><b>冷弯方形空心型钢</b><span>GB/T 6728—2017 · 136 行</span></li><li><b>冷弯矩形空心型钢</b><span>GB/T 6728—2017 · 296 行</span></li><li><b>热轧圆钢</b><span>GB/T 702—2017 · 59 行</span></li><li><b>热轧方钢</b><span>GB/T 702—2017 · 42 行</span></li><li><b>热轧扁钢</b><span>GB/T 702—2017 · 324 行</span></li><li><b>热轧六角钢</b><span>GB/T 702—2017 · 42 行</span></li><li><b>热轧八角钢</b><span>GB/T 702—2017 · 20 行</span></li><li><b>热轧钢板</b><span>GB/T 709—2019 · 59 行</span></li><li><b>花纹钢板</b><span>GB/T 3277—2013 · 10 行</span></li><li><b>热轧带肋钢筋</b><span>GB/T 1499.2—2018 · 15 行</span></li><li><b>钢轨与轻轨</b><span>GB 2585—2021 / GB/T 11264—2012 · 11 行</span></li><li><b>钢丝绳</b><span>GB/T 20118—2017 · 21 行</span></li><li><b>矿用U型钢</b><span>YB/T 5055—2014 · 3 行</span></li></ul><p>其中 H/HK/T 型钢 939 行为 GB/T 11263—2024 标准表原值（来源列标「标准表」）；其余按国标公称尺寸，采用本站同源截面引擎或解析式按 ρ=7850 kg/m³ 理论计算（来源列标「理论计算」），仅供方案比选与订货估算。</p></section>
+<section class="doc-sec"><h2>代表规格（标准表原值摘录）</h2><table class="doc-example"><thead><tr><th>型号</th><th>规格尺寸</th><th>标准</th><th>A (cm²)</th><th>理论重量 (kg/m)</th><th>Ix (cm⁴)</th><th>Wx (cm³)</th></tr></thead><tbody><tr><td>H100×50</td><td>H95×B48×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>7.620</td><td>5.98</td><td>115</td><td>24.2</td></tr><tr><td>H100×50</td><td>H97×B49×t14×t25.5×r8</td><td>GB/T 11263—2024</td><td>9.370</td><td>7.36</td><td>143</td><td>29.6</td></tr><tr><td>H100×50</td><td>H100×B50×t15×t27×r8</td><td>GB/T 11263—2024</td><td>11.84</td><td>9.30</td><td>187</td><td>37.5</td></tr><tr><td>H100×100</td><td>H96×B99×t14.5×t26×r8</td><td>GB/T 11263—2024</td><td>16.20</td><td>12.7</td><td>272</td><td>56.7</td></tr><tr><td>H100×100</td><td>H100×B100×t16×t28×r8</td><td>GB/T 11263—2024</td><td>21.58</td><td>16.9</td><td>378</td><td>75.6</td></tr><tr><td>H125×60</td><td>H118×B58×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>9.250</td><td>7.26</td><td>218</td><td>37.0</td></tr><tr><td>H125×60</td><td>H120×B59×t14×t25.5×r8</td><td>GB/T 11263—2024</td><td>11.39</td><td>8.94</td><td>271</td><td>45.2</td></tr><tr><td>H125×60</td><td>H125×B60×t16×t28×r8</td><td>GB/T 11263—2024</td><td>16.68</td><td>13.1</td><td>409</td><td>65.4</td></tr><tr><td>H125×125</td><td>H119×B123×t14.5×t26×r8</td><td>GB/T 11263—2024</td><td>20.12</td><td>15.8</td><td>532</td><td>89.5</td></tr><tr><td>H125×125</td><td>H125×B125×t16.5×t29×r8</td><td>GB/T 11263—2024</td><td>30.00</td><td>23.6</td><td>839</td><td>134</td></tr><tr><td>H150×75</td><td>H145×B73×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>11.47</td><td>9.00</td><td>416</td><td>57.3</td></tr><tr><td>H150×75</td><td>H147×B74×t14×t25.5×r8</td><td>GB/T 11263—2024</td><td>14.12</td><td>11.1</td><td>516</td><td>70.2</td></tr><tr><td>H150×75</td><td>H148×B74.5×t14.5×t26×r8</td><td>GB/T 11263—2024</td><td>15.61</td><td>12.3</td><td>569</td><td>76.9</td></tr><tr><td>H150×75</td><td>H150×B75×t15×t27×r8</td><td>GB/T 11263—2024</td><td>17.84</td><td>14.0</td><td>666</td><td>88.8</td></tr><tr><td>H150×100</td><td>H139×B97×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>13.43</td><td>10.6</td><td>476</td><td>68.4</td></tr><tr><td>H150×100</td><td>H142×B99×t14.5×t26×r8</td><td>GB/T 11263—2024</td><td>18.27</td><td>14.3</td><td>654</td><td>92.1</td></tr><tr><td>H150×100</td><td>H148×B100×t16×t29×r8</td><td>GB/T 11263—2024</td><td>26.34</td><td>20.7</td><td>1000</td><td>135</td></tr><tr><td>H150×100</td><td>H150×B100×t16×t210×r8</td><td>GB/T 11263—2024</td><td>28.35</td><td>22.3</td><td>1110</td><td>148</td></tr><tr><td>H150×150</td><td>H144×B148×t15×t27×r8</td><td>GB/T 11263—2024</td><td>27.76</td><td>21.8</td><td>1090</td><td>151</td></tr><tr><td>H150×150</td><td>H147×B149×t16×t28.5×r8</td><td>GB/T 11263—2024</td><td>33.67</td><td>26.4</td><td>1350</td><td>183</td></tr><tr><td>H150×150</td><td>H150×B150×t17×t210×r8</td><td>GB/T 11263—2024</td><td>39.64</td><td>31.1</td><td>1620</td><td>216</td></tr><tr><td>H175×90</td><td>H168×B88×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>13.55</td><td>10.6</td><td>670</td><td>79.7</td></tr><tr><td>H175×90</td><td>H171×B89×t14×t26×r8</td><td>GB/T 11263—2024</td><td>17.58</td><td>13.8</td><td>894</td><td>105</td></tr><tr><td>H175×90</td><td>H175×B90×t15×t28×r8</td><td>GB/T 11263—2024</td><td>22.89</td><td>18.0</td><td>1210</td><td>138</td></tr><tr><td>H175×175</td><td>H167×B173×t15×t27×r13</td><td>GB/T 11263—2024</td><td>33.32</td><td>26.2</td><td>1780</td><td>213</td></tr><tr><td>H175×175</td><td>H172×B175×t16.5×t29.5×r13</td><td>GB/T 11263—2024</td><td>44.64</td><td>35.0</td><td>2470</td><td>287</td></tr><tr><td>H175×175</td><td>H175×B175×t17.5×t211×r13</td><td>GB/T 11263—2024</td><td>51.42</td><td>40.4</td><td>2900</td><td>331</td></tr><tr><td>H200×100</td><td>H193×B98×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>15.25</td><td>12.0</td><td>994</td><td>103</td></tr><tr><td>H200×100</td><td>H196×B99×t14×t26×r8</td><td>GB/T 11263—2024</td><td>19.78</td><td>15.5</td><td>1320</td><td>135</td></tr><tr><td>H200×100</td><td>H198×B99×t14.5×t27×r8</td><td>GB/T 11263—2024</td><td>22.68</td><td>17.8</td><td>1540</td><td>156</td></tr></tbody></table></section>
+<section class="doc-sec"><h2>字段说明</h2><p>A 截面面积 (cm²)；Ix/Iy 强/弱轴惯性矩 (cm⁴)；ix/iy 回转半径 (cm)；Wx/Wy 截面模量 (cm³)；Cx/Cy 重心距边缘距离 (cm)；外表面积 (m²/m)；单位重量 kg/m（钢板为 kg/m²，钢丝绳为 kg/m 参考值）。</p></section>
+<section class="doc-sec doc-faq"><h2>常见问题</h2><h3>国标型材数据库包含哪些类别？</h3><p>What categories are included?</p><h3>标准表值和理论计算值如何区分？</h3><p>How are standard-table and calculated values distinguished?</p><h3>收藏和单位切换会上传数据吗？</h3><p>Is favorite or unit data uploaded?</p></section>
+<section class="doc-sec doc-related"><h2>相关工具</h2><ul><li><a href="/materials/steel-weight-lookup/">钢材理论重量速查</a></li><li><a href="/materials/steel-weight/">钢材理论重量</a></li><li><a href="/geometry/h-beam-size-list/">H型钢规格表</a></li><li><a href="/geometry/h-beam-calculator/">H型钢计算器</a></li><li><a href="/engineering/unit-conversion/">单位换算</a></li><li><a href="/engineering/section-properties/">截面几何特性</a></li><li><a href="/engineering/simply-supported-beam/">简支梁均布荷载</a></li><li><a href="/engineering/stress-check/">应力验算</a></li><li><a href="/engineering/radius-of-gyration-calculator/">截面回转半径计算器</a></li><li><a href="/materials/density-conversion/">密度重量体积换算</a></li><li><a href="/">返回首页</a></li></ul></section>
+<section class="doc-sec doc-mistakes" data-mistakes="1"><h2 data-zh="常见错误与误用提示" data-en="Common mistakes &amp; misuse">常见错误与误用提示</h2><ul class="doc-vars"><li>「标准表」与「理论计算」来源不同，理论计算值不适合直接作结算依据。</li><li>单位混淆：尺寸以 mm 输入，惯性矩结果以 cm⁴、抵抗矩以 cm³ 输出；跨单位代入会导致 10²～10⁴ 倍错误。</li><li>把理论重量当作结算重量：未计入尺寸负偏差、轧制圆角与镀锌层，采购结算应以质保书或过磅为准。</li></ul></section>
+  <section class="doc-sec doc-basis" data-basis="1"><h2>计算依据与版本</h2><ul class="doc-vars"><li><b>公式来源</b><span>H/HK/T 型钢采用 GB/T 11263—2024 标准表原值；其余按国标公称尺寸与同源截面引擎/解析式计算（ρ=7850 kg/m³）</span></li><li><b>参考规范</b><span>GB/T 11263—2024、GB/T 706—2016、GB/T 702—2017、GB/T 8162—2018、GB/T 3091—2015、GB/T 6728—2017、GB/T 2978—2013、JG/T 137—2007、GB/T 709—2019、GB/T 3277—2013、GB/T 1499.2—2018、GB 2585—2021、GB/T 11264—2012、GB/T 20118—2017、YB/T 5055—2014</span></li><li><b>数据版本</b><span>型钢数据依据 GB/T 11263—2024，2026-12 校核</span></li><li><b>适用范围</b><span>方案比选与快速校核；不替代施工图设计与正式计算书</span></li><li><b>维护单位</b><span>聊城鑫垚建筑设计有限公司（鑫垚设计）</span></li></ul></section>
+  <p class="doc-tip">数据来源：GB/T 11263—2024、GB/T 706—2016、GB/T 702—2017、GB/T 8162—2018、GB/T 3091—2015、GB/T 6728—2017、GB/T 2978—2013、JG/T 137—2007、GB/T 709—2019、GB/T 3277—2013、GB/T 1499.2—2018、GB 2585—2021、GB/T 11264—2012、GB/T 20118—2017、YB/T 5055—2014。本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p>
+</article>
+<article class="tool-doc doc-lang-en">
+<nav class="doc-crumb" aria-label="breadcrumb"><a href="/">Home</a> › <a href="/materials/">Materials Calculator</a> › <a href="/materials/steel-database/">Steel Sections Database</a></nav>
+<h1>Chinese Standard Steel Sections Database (25 categories · 3664 rows)</h1>
+<p class="doc-lead">Covers hot-rolled H/HK/T sections, I-beams, channels, angles, cold-formed C/Z purlins, HFW H-sections, seamless &amp; welded tubes, SHS/RHS, steel bars, plates, chequered plates, rebar, rails, wire ropes and mining U-channels. Includes instant search, favorites, unit switch and CSV export.</p>
+<section class="doc-sec"><h2>Categories &amp; standards</h2><ul class="doc-vars"><li><b>Hot-rolled H-sections HW/HM/HN</b><span>GB/T 11263—2024 · 431 rows</span></li><li><b>Wide-flange H-sections HK/HE</b><span>GB/T 11263—2024 · 378 rows</span></li><li><b>Split T-sections</b><span>GB/T 11263—2024 · 80 rows</span></li><li><b>Hot-rolled I-beams</b><span>GB/T 706—2016 · 61 rows</span></li><li><b>Hot-rolled channels</b><span>GB/T 706—2016 · 35 rows</span></li><li><b>Equal-leg angles</b><span>GB/T 706—2016 · 85 rows</span></li><li><b>Unequal-leg angles</b><span>GB/T 706—2016 · 62 rows</span></li><li><b>Cold-formed lipped C-channels</b><span>GB/T 2978—2013 · 150 rows</span></li><li><b>Cold-formed lipped Z-purlins</b><span>GB/T 2978—2013 · 5 rows</span></li><li><b>HFW thin-wall H-sections</b><span>JG/T 137—2007 · 18 rows</span></li><li><b>Seamless steel tubes</b><span>GB/T 8162—2018 · 927 rows</span></li><li><b>Welded &amp; galvanized steel tubes</b><span>GB/T 3091—2015 · 394 rows</span></li><li><b>Cold-formed square hollow sections</b><span>GB/T 6728—2017 · 136 rows</span></li><li><b>Cold-formed rectangular hollow sections</b><span>GB/T 6728—2017 · 296 rows</span></li><li><b>Hot-rolled round bars</b><span>GB/T 702—2017 · 59 rows</span></li><li><b>Hot-rolled square bars</b><span>GB/T 702—2017 · 42 rows</span></li><li><b>Hot-rolled flat bars</b><span>GB/T 702—2017 · 324 rows</span></li><li><b>Hot-rolled hexagonal bars</b><span>GB/T 702—2017 · 42 rows</span></li><li><b>Hot-rolled octagonal bars</b><span>GB/T 702—2017 · 20 rows</span></li><li><b>Hot-rolled steel plates</b><span>GB/T 709—2019 · 59 rows</span></li><li><b>Chequered steel plates</b><span>GB/T 3277—2013 · 10 rows</span></li><li><b>Ribbed steel bars for reinforcement</b><span>GB/T 1499.2—2018 · 15 rows</span></li><li><b>Steel rails &amp; light rails</b><span>GB 2585—2021 / GB/T 11264—2012 · 11 rows</span></li><li><b>Steel wire ropes</b><span>GB/T 20118—2017 · 21 rows</span></li><li><b>Mining U-channel steel</b><span>YB/T 5055—2014 · 3 rows</span></li></ul><p>H/HK/T sections (939 rows) are verbatim values from GB/T 11263—2024 (marked 'Standard table'). All other rows are theoretically computed from nominal standard dimensions using the site's own section engine or closed-form formulas at ρ=7850 kg/m³ (marked 'Calculated'), for scheme comparison and ordering estimates only.</p></section>
+<section class="doc-sec"><h2>Representative standard-table rows</h2><table class="doc-example"><thead><tr><th>型号</th><th>规格尺寸</th><th>标准</th><th>A (cm²)</th><th>理论重量 (kg/m)</th><th>Ix (cm⁴)</th><th>Wx (cm³)</th></tr></thead><tbody><tr><td>H100×50</td><td>H95×B48×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>7.620</td><td>5.98</td><td>115</td><td>24.2</td></tr><tr><td>H100×50</td><td>H97×B49×t14×t25.5×r8</td><td>GB/T 11263—2024</td><td>9.370</td><td>7.36</td><td>143</td><td>29.6</td></tr><tr><td>H100×50</td><td>H100×B50×t15×t27×r8</td><td>GB/T 11263—2024</td><td>11.84</td><td>9.30</td><td>187</td><td>37.5</td></tr><tr><td>H100×100</td><td>H96×B99×t14.5×t26×r8</td><td>GB/T 11263—2024</td><td>16.20</td><td>12.7</td><td>272</td><td>56.7</td></tr><tr><td>H100×100</td><td>H100×B100×t16×t28×r8</td><td>GB/T 11263—2024</td><td>21.58</td><td>16.9</td><td>378</td><td>75.6</td></tr><tr><td>H125×60</td><td>H118×B58×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>9.250</td><td>7.26</td><td>218</td><td>37.0</td></tr><tr><td>H125×60</td><td>H120×B59×t14×t25.5×r8</td><td>GB/T 11263—2024</td><td>11.39</td><td>8.94</td><td>271</td><td>45.2</td></tr><tr><td>H125×60</td><td>H125×B60×t16×t28×r8</td><td>GB/T 11263—2024</td><td>16.68</td><td>13.1</td><td>409</td><td>65.4</td></tr><tr><td>H125×125</td><td>H119×B123×t14.5×t26×r8</td><td>GB/T 11263—2024</td><td>20.12</td><td>15.8</td><td>532</td><td>89.5</td></tr><tr><td>H125×125</td><td>H125×B125×t16.5×t29×r8</td><td>GB/T 11263—2024</td><td>30.00</td><td>23.6</td><td>839</td><td>134</td></tr><tr><td>H150×75</td><td>H145×B73×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>11.47</td><td>9.00</td><td>416</td><td>57.3</td></tr><tr><td>H150×75</td><td>H147×B74×t14×t25.5×r8</td><td>GB/T 11263—2024</td><td>14.12</td><td>11.1</td><td>516</td><td>70.2</td></tr><tr><td>H150×75</td><td>H148×B74.5×t14.5×t26×r8</td><td>GB/T 11263—2024</td><td>15.61</td><td>12.3</td><td>569</td><td>76.9</td></tr><tr><td>H150×75</td><td>H150×B75×t15×t27×r8</td><td>GB/T 11263—2024</td><td>17.84</td><td>14.0</td><td>666</td><td>88.8</td></tr><tr><td>H150×100</td><td>H139×B97×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>13.43</td><td>10.6</td><td>476</td><td>68.4</td></tr><tr><td>H150×100</td><td>H142×B99×t14.5×t26×r8</td><td>GB/T 11263—2024</td><td>18.27</td><td>14.3</td><td>654</td><td>92.1</td></tr><tr><td>H150×100</td><td>H148×B100×t16×t29×r8</td><td>GB/T 11263—2024</td><td>26.34</td><td>20.7</td><td>1000</td><td>135</td></tr><tr><td>H150×100</td><td>H150×B100×t16×t210×r8</td><td>GB/T 11263—2024</td><td>28.35</td><td>22.3</td><td>1110</td><td>148</td></tr><tr><td>H150×150</td><td>H144×B148×t15×t27×r8</td><td>GB/T 11263—2024</td><td>27.76</td><td>21.8</td><td>1090</td><td>151</td></tr><tr><td>H150×150</td><td>H147×B149×t16×t28.5×r8</td><td>GB/T 11263—2024</td><td>33.67</td><td>26.4</td><td>1350</td><td>183</td></tr><tr><td>H150×150</td><td>H150×B150×t17×t210×r8</td><td>GB/T 11263—2024</td><td>39.64</td><td>31.1</td><td>1620</td><td>216</td></tr><tr><td>H175×90</td><td>H168×B88×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>13.55</td><td>10.6</td><td>670</td><td>79.7</td></tr><tr><td>H175×90</td><td>H171×B89×t14×t26×r8</td><td>GB/T 11263—2024</td><td>17.58</td><td>13.8</td><td>894</td><td>105</td></tr><tr><td>H175×90</td><td>H175×B90×t15×t28×r8</td><td>GB/T 11263—2024</td><td>22.89</td><td>18.0</td><td>1210</td><td>138</td></tr><tr><td>H175×175</td><td>H167×B173×t15×t27×r13</td><td>GB/T 11263—2024</td><td>33.32</td><td>26.2</td><td>1780</td><td>213</td></tr><tr><td>H175×175</td><td>H172×B175×t16.5×t29.5×r13</td><td>GB/T 11263—2024</td><td>44.64</td><td>35.0</td><td>2470</td><td>287</td></tr><tr><td>H175×175</td><td>H175×B175×t17.5×t211×r13</td><td>GB/T 11263—2024</td><td>51.42</td><td>40.4</td><td>2900</td><td>331</td></tr><tr><td>H200×100</td><td>H193×B98×t13.2×t24.5×r8</td><td>GB/T 11263—2024</td><td>15.25</td><td>12.0</td><td>994</td><td>103</td></tr><tr><td>H200×100</td><td>H196×B99×t14×t26×r8</td><td>GB/T 11263—2024</td><td>19.78</td><td>15.5</td><td>1320</td><td>135</td></tr><tr><td>H200×100</td><td>H198×B99×t14.5×t27×r8</td><td>GB/T 11263—2024</td><td>22.68</td><td>17.8</td><td>1540</td><td>156</td></tr></tbody></table></section>
+<section class="doc-sec"><h2>Field definitions</h2><p>A area (cm²); Ix/Iy strong/weak-axis second moment (cm⁴); ix/iy radius of gyration (cm); Wx/Wy section modulus (cm³); Cx/Cy centroid distances (cm); surface area (m²/m); unit weight kg/m (plates kg/m², wire ropes reference kg/m).</p></section>
+<section class="doc-sec doc-faq"><h2>FAQ</h2><h3>共 25 大类 3664 行，涵盖热轧 H/HK/T 型钢、工字钢、槽钢、等边与不等边角钢、C/Z 型钢、高频焊接 H 型钢、无缝与焊接钢管、方矩形管、圆钢/方钢/扁钢/六角钢/八角钢、钢板与花纹板、钢筋、钢轨、钢丝绳及矿用 U 型钢。</h3><p>25 categories and 3,664 rows: H/HK/T sections, I-beams, channels, equal &amp; unequal angles, C/Z purlins, HFW H-sections, seamless &amp; welded tubes, SHS/RHS, round/square/flat/hex/octagonal bars, plates &amp; chequered plates, rebar, rails, wire ropes and mining U-channels.</p><h3>来源列标注「标准表」的为 GB/T 11263—2024 附录原值；标注「理论计算」的按标准公称尺寸与 ρ=7850 kg/m³ 计算，可能与实际轧制圆角、公差有差异。</h3><p>Rows marked 'Standard table' are verbatim GB/T 11263—2024 appendix values; rows marked 'Calculated' use nominal standard dimensions at ρ=7850 kg/m³ and may differ from actual rolling fillets and tolerances.</p><h3>不会。收藏仅保存在本机 localStorage，单位切换仅改变本页显示，不向服务器提交任何数据。</h3><p>No. Favorites stay in local localStorage and unit switching only changes on-page display; nothing is sent to a server.</p></section>
+<section class="doc-sec doc-related"><h2>Related tools</h2><ul><li><a href="/materials/steel-weight-lookup/">Steel Weight Quick Lookup</a></li><li><a href="/materials/steel-weight/">Steel Theoretical Weight</a></li><li><a href="/geometry/h-beam-size-list/">H-beam Size List</a></li><li><a href="/geometry/h-beam-calculator/">H-beam Calculator</a></li><li><a href="/engineering/unit-conversion/">Unit Converter</a></li><li><a href="/engineering/section-properties/">Section Properties</a></li><li><a href="/engineering/simply-supported-beam/">Simply Supported Beam</a></li><li><a href="/engineering/stress-check/">Stress Check</a></li><li><a href="/engineering/radius-of-gyration-calculator/">Radius of Gyration Calculator</a></li><li><a href="/materials/density-conversion/">Density Converter</a></li><li><a href="/">Back to home</a></li></ul></section>
+<section class="doc-sec doc-mistakes" data-mistakes="1"><h2 data-zh="Common mistakes &amp; misuse" data-en="Common mistakes &amp; misuse">Common mistakes &amp; misuse</h2><ul class="doc-vars"><li>'Standard table' and 'Calculated' rows have different provenance; calculated values are not for settlement.</li><li>Unit mix-up: dimensions are entered in mm while I is reported in cm⁴ and W in cm³; mixing units causes 10²–10⁴ times errors.</li><li>Treating theoretical weight as settlement weight: tolerances, rolling fillets and zinc coating are excluded; use mill certificates or weighing.</li></ul></section>
+  <section class="doc-sec doc-basis" data-basis="1"><h2>Basis &amp; Version</h2><ul class="doc-vars"><li><b>Source</b><span>H/HK/T rows verbatim from GB/T 11263-2024; other rows computed from nominal standard dimensions at ρ=7850 kg/m³</span></li><li><b>Reference code</b><span>GB/T 11263-2024, GB/T 706-2016, GB/T 702-2017, GB/T 8162-2018, GB/T 3091-2015, GB/T 6728-2017, GB/T 2978-2013, JG/T 137-2007, GB/T 709-2019, GB/T 3277-2013, GB/T 1499.2-2018, GB 2585-2021, GB/T 11264-2012, GB/T 20118-2017, YB/T 5055-2014</span></li><li><b>Data version</b><span>Steel data per GB/T 11263-2024, checked 2026-12</span></li><li><b>Scope</b><span>Scheme comparison and quick checks; not a substitute for construction drawings or formal calculations</span></li><li><b>Maintained by</b><span>Liaocheng Xinyao Architectural Design Co., Ltd.</span></li></ul></section>
+  <p class="doc-tip">Sources: GB/T 11263-2024, GB/T 706-2016, GB/T 702-2017, GB/T 8162-2018, GB/T 3091-2015, GB/T 6728-2017, GB/T 2978-2013, JG/T 137-2007, GB/T 709-2019, GB/T 3277-2013, GB/T 1499.2-2018, GB 2585-2021, GB/T 11264-2012, GB/T 20118-2017, YB/T 5055-2014. Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p>
+</article>
+  </main>
+</div>
+
+<!-- 静态可读内容：供搜索引擎抓取，不影响上方交互工具 -->
+<footer class="seo-content">
+  <p class="seo-copy">© <a href="/about/">聊城鑫垚建筑设计有限公司</a>（鑫垚设计） · 工程计算工具箱 · <a href="/">返回首页</a> · <a href="/about/">关于</a> · <a href="/privacy/">隐私说明</a> · <a href="#" id="trafficLink" data-zh="流量统计" data-en="Traffic stats">流量统计</a></p></footer>
+<script>
+/* P2-4 百度统计延迟到浏览器空闲时加载，避免影响首屏 LCP */
+var _hmt = _hmt || [];
+(function() {
+  var load = function() {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?57f22699c134975ea4c1863b5deeb3c3";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  };
+  if (window.requestIdleCallback) requestIdleCallback(load, {timeout:2000});
+  else window.addEventListener("load", function(){ setTimeout(load, 0); });
+})();
+</script>
+<script src="/i18n.js?v=20261206"></script>
+<script src="/app.js?v=20261206"></script>
+<script src="/steel-database-data.js?v=20261206"></script>
+<script src="/steel-db.js?v=20261206"></script>
+<script src="/traffic.js?v=20261206"></script>
+</body>
+</html>

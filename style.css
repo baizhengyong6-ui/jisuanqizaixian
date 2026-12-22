@@ -207,6 +207,7 @@
   .tbtn:hover{background:var(--key-hover);}
   .tbtn.active{background:var(--op-bg);color:var(--op-color);border-color:transparent;}
   .theme-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .print-btn{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
   .lang-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
   .lang-label{font-size:11px;color:var(--text-muted);white-space:nowrap;}
   .lang-select{flex:1;min-width:0;padding:7px 8px;font-size:12px;font-family:inherit;}
@@ -372,7 +373,7 @@
   }
 
   /* ===== 型钢数据表页 ===== */
-  body[data-steel] .view{display:none!important;}
+  body[data-steel] .view,body[data-doc] .view{display:none!important;}
   .steel-doc{flex:none;}
   .steel-toolbar{
     display:flex;flex-wrap:wrap;align-items:center;gap:10px;
@@ -703,6 +704,13 @@
 .sc-fig{display:flex;flex-direction:column;gap:8px;align-items:center;flex:1;justify-content:center;}
 .sc-fig svg{width:100%;height:auto;max-width:560px;display:block;}
 .sc-fig-note{font-size:11.5px;color:var(--text-muted);line-height:1.55;margin:0;text-align:center;}
+.sc-extra{margin:0 0 8px;}
+.sc-extra label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--text-muted);}
+.sc-extra input{
+  width:96px;background:var(--input-bg);border:1px solid var(--card-border);color:var(--text);
+  border-radius:8px;padding:5px 8px;font-size:12px;font-family:inherit;outline:none;-moz-appearance:textfield;
+}
+.sc-extra input:focus{border-color:#6f9dff;box-shadow:0 0 0 2px rgba(111,157,255,.14);}
 .sc-results{display:flex;flex-direction:column;gap:5px;}
 .sc-gtitle{
   font-size:11px;color:var(--nav-active-color);font-weight:600;
@@ -784,13 +792,77 @@ select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{
 /* P2-4 CLS：结果框预留最小高度，避免结果出现瞬间推动下方内容 */
 .result-box{min-height:42px;}
 
-/* P1-6 打印样式：只保留结果/输入/公式/依据，A4 一页 */
+/* ============ 国标型材大数据库 & 钢材重量速查 ============ */
+.db-toolbar{flex-wrap:wrap;gap:8px;}
+.db-toolbar select,.db-toolbar input[type="text"]{
+  background:var(--input-bg);border:1px solid var(--card-border);color:var(--text);
+  border-radius:8px;padding:7px 10px;font-size:12px;font-family:inherit;outline:none;
+}
+.db-toolbar #dbSearch{flex:1 1 240px;min-width:180px;}
+.db-toolbar #dbCat{min-width:190px;}
+.db-toolbar #dbMass{min-width:110px;}
+.db-btn{
+  border:1px solid var(--tool-border);background:var(--tool-bg);color:var(--text);
+  border-radius:8px;padding:7px 11px;font-size:11.5px;font-family:inherit;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.db-btn:hover{border-color:var(--op-color);color:var(--op-color);}
+.db-scroller{max-height:620px;overflow:auto;border:1px solid var(--card-border);border-radius:10px;}
+.db-table{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums;}
+.db-table th,.db-table td{padding:6px 8px;border-bottom:1px solid var(--card-border);text-align:right;white-space:nowrap;}
+.db-table th.grp{text-align:center;background:rgba(111,157,255,.10);}
+.db-table thead th{position:sticky;top:0;z-index:2;background:var(--card);color:var(--nav-active-color);font-weight:600;}
+.db-table thead tr:nth-child(2) th{top:32px;}
+.db-table td.db-model,.db-table td.db-dim,.db-table td.db-std{text-align:left;}
+.db-table td.db-model{font-weight:600;color:var(--nav-active-color);}
+.db-table td.db-std{font-size:10.5px;color:var(--text-muted);}
+.db-table td.db-g b{color:var(--op-color);}
+.db-table tbody tr:hover{background:rgba(111,157,255,.08);}
+.db-table tbody tr.is-fav{background:rgba(245,158,11,.10);}
+.db-fav{border:0;background:transparent;color:var(--text-muted);font-size:16px;line-height:1;cursor:pointer;padding:0 2px;}
+.is-fav .db-fav{color:#f59e0b;}
+.db-more{text-align:center;margin:10px 0 0;}
+.wl-grid{grid-template-columns:1fr 1fr;}
+.wl-grid .sc-field select{
+  background:var(--input-bg);border:1px solid var(--card-border);color:var(--text);
+  border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;width:100%;
+}
+.wl-grid .sc-field select:focus{border-color:#6f9dff;box-shadow:0 0 0 2px rgba(111,157,255,.14);}
+@media(max-width:720px){.wl-grid{grid-template-columns:1fr;}.db-toolbar #dbCat,.db-toolbar #dbMass{flex:1 1 140px;}}
+
+/* ============ 结构力学教学页（几何构造分析 / 影响线） ============ */
+.teach-hero{border:1px solid var(--card-border);background:rgba(111,157,255,.06);border-radius:14px;padding:16px 20px;margin-bottom:16px;}
+.teach-hero h2{font-size:16px;margin:0 0 6px;color:var(--nav-active-color);}
+.teach-hero p{font-size:12.5px;color:var(--text-muted);margin:0 0 12px;line-height:1.7;}
+.teach-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0;}
+.teach-fig{margin:0;border:1px solid var(--card-border);border-radius:12px;padding:8px;background:var(--card);}
+.teach-fig svg{width:100%;height:auto;display:block;color:var(--text);}
+.teach-fig svg text{font-size:11px;fill:var(--text-muted);font-family:inherit;}
+.teach-fig figcaption{font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:6px;line-height:1.5;}
+.teach-steps{padding-left:20px;font-size:12.5px;line-height:1.85;color:var(--text);}
+.teach-steps li{margin:6px 0;}
+@media(max-width:720px){.teach-figs{grid-template-columns:1fr;}}
+
+/* P2-3 导出计算书：屏幕隐藏打印页眉 */
+.print-header{display:none;}
+
+/* P1-6 / P2-3 打印样式：只保留输入/结果/公式/依据，A4 一页 */
+@page{size:A4;margin:14mm;}
 @media print{
   .sidebar,.keyboard,.geo-chipbar,.toolbar,.site-index,.seo-sec,.skip-link,
-  .nav,.brand,.sidebar-foot,.footer,.seo-copy,#trafficLink,.copy-btn,.share-btn,.print-btn{display:none!important;}
-  body{padding:0;background:#fff;color:#000;}
-  .app,.main,.view,.seo-content,.doc-wrap{width:100%;max-width:none;box-shadow:none;background:#fff;backdrop-filter:none;}
-  .view{display:block!important;}
-  .result-box,.doc-basis,.doc-formulas,.doc-vars,.doc-example{break-inside:avoid;}
+  .nav,.brand,.sidebar-foot,.footer,.seo-copy,#trafficLink,.copy-btn,.share-btn,.print-btn,
+  .tbtn,.primary-btn,.db-btn,.db-more,.db-fav,.steel-mark-toggle,.steel-count,.history,.foot,
+  .sc-actions,.sc-toolbar button,.sc-extra{display:none!important;}
+  body{padding:0;background:#fff;color:#000;font-size:10.5pt;line-height:1.5;}
+  .app,.main,.seo-content,.doc-wrap{width:100%;max-width:none;margin:0;padding:0;box-shadow:none;background:#fff;backdrop-filter:none;}
+  .view{display:none!important;}
+  .view.active{display:block!important;}
+  .print-header{display:block!important;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;}
+  .print-header h1{font-size:16pt;margin:4px 0;}
+  .print-header .ph-brand,.print-header .ph-meta{font-size:8.5pt;color:#333;}
+  .card,.sc-panel,.steel-doc,.teach-hero,.tool-doc{background:#fff!important;border-color:#999!important;color:#000!important;}
+  .doc-lead,.doc-tip,.steel-note,.note{color:#333!important;}
+  .result-box,.doc-basis,.doc-formulas,.doc-vars,.doc-example,.card,.sc-panel{break-inside:avoid;}
+  .steel-scroller,.db-scroller{max-height:none;overflow:visible;}
   a{color:#000;text-decoration:none;}
 }

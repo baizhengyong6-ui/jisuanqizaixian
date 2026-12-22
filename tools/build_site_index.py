@@ -45,12 +45,20 @@ ENG = [("/engineering/unit-conversion/", "工程单位换算器（长度 / 力 /
        ("/engineering/stress-check/", "构件应力验算（轴心受力 / 受弯）",
         "Member stress check (axial force / bending)"),
        ("/engineering/radius-of-gyration-calculator/", "截面回转半径计算器（i=√(I/A) · 长细比 λ=l₀/i · GB 50017-2017 容许值校核）",
-        "Radius of gyration calculator (i=√(I/A), slenderness λ=l₀/i, GB 50017-2017 allowable check)")]
+        "Radius of gyration calculator (i=√(I/A), slenderness λ=l₀/i, GB 50017-2017 allowable check)"),
+       ("/engineering/geometric-construction-analysis/", "几何构造分析与静定结构判别（计算自由度 W · 两刚片/三刚片/二元体规则）",
+        "Geometric construction analysis (DOF W, two-body / three-body / dyad rules)"),
+       ("/engineering/influence-line/", "简支梁影响线与最不利荷载位置（反力 / 剪力 / 弯矩 · 机动法）",
+        "Influence lines & worst-case loading (reactions / shear / moment, kinematic method)")]
 
 MAT = [("/materials/steel-weight/", "钢材理论重量计算器（型钢 / 钢板 / 钢管）",
         "Steel theoretical weight calculator (sections / plates / pipes)"),
        ("/materials/density-conversion/", "密度重量体积换算（12 种工程材料）",
-        "Density–weight–volume converter (12 engineering materials)")]
+        "Density–weight–volume converter (12 engineering materials)"),
+       ("/materials/steel-weight-lookup/", "钢材理论重量速查（9 大类常用规格 + 长度 → 总重 / 吨数）",
+        "Steel weight quick lookup (9 categories, size + length → total weight / tonnes)"),
+       ("/materials/steel-database/", "国标型材大数据库（25 类 3664 行 · 检索 / 收藏 / 单位切换 / CSV）",
+        "Chinese standard steel sections database (25 categories, 3,664 rows, search / favorites / CSV)")]
 
 STEEL = [("/geometry/h-beam-size-list/", "H 型钢规格表 · 公称尺寸 / 截面面积 / 理论重量 / 截面特性（431 行）",
           "H-beam size list · dimensions / area / weight / properties (431 rows)"),

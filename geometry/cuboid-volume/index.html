@@ -243,6 +243,7 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
         </select>
       </div>
       <button class="tbtn theme-btn" id="themeBtn" title="theme" aria-pressed="false" aria-label="切换深色模式 / Toggle dark mode">🌙 深色</button>
+      <button class="tbtn print-btn" id="printReportBtn" title="导出计算书 / Print report" data-zh="📄 导出计算书" data-en="📄 Print report" data-zh-title="导出计算书（A4 打印 / 存 PDF）" data-en-title="Export calculation report (A4 print / PDF)" data-aria-zh="导出计算书（A4 打印或另存为 PDF）" data-aria-en="Export calculation report (A4 print or save as PDF)" aria-label="导出计算书">📄 导出计算书</button>
     </div>
   </aside>
 
@@ -304,16 +305,24 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
         </section>
 
         <section class="card">
-          <h3 data-i18n="eng.beam.title">简支梁 · 均布荷载</h3>
+          <h3 data-i18n="eng.beam.title">简支梁 · 多荷载</h3>
           <div class="fields">
+            <label data-i18n="eng.beam.type">荷载类型<select id="beamType">
+              <option value="udl" data-i18n="eng.beam.t.udl">均布荷载 q</option>
+              <option value="point-mid" data-i18n="eng.beam.t.point">跨中集中力 P</option>
+              <option value="point-pos" data-i18n="eng.beam.t.pointpos">任意位置集中力 P</option>
+              <option value="udl-point" data-i18n="eng.beam.t.combo">均布 + 跨中集中力</option>
+            </select></label>
             <label data-i18n="eng.beam.q">均布荷载 q (kN/m)<input type="number" id="beamQ" value="10" step="any"></label>
+            <label data-i18n="eng.beam.P">集中力 P (kN)<input type="number" id="beamP" value="20" step="any"></label>
+            <label data-i18n="eng.beam.a">荷载位置 a (m，自左支座)<input type="number" id="beamA" value="2" step="any"></label>
             <label data-i18n="eng.beam.L">跨度 L (m)<input type="number" id="beamL" value="6" step="any"></label>
             <label data-i18n="eng.beam.E">弹性模量 E (GPa)<input type="number" id="beamE" value="206" step="any"></label>
             <label data-i18n="eng.beam.I">惯性矩 I (mm⁴)<input type="number" id="beamI" value="100000000" step="any"></label>
           </div>
           <button class="primary-btn" id="beamCalc" data-i18n="eng.beam.calc">计算内力与挠度</button>
           <div class="result-box" id="beamResult" role="status" aria-live="polite" aria-atomic="true"></div>
-          <p class="note" data-i18n="eng.beam.note">M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；挠度参考按 L/400 估算。</p>
+          <p class="note" data-i18n="eng.beam.note">均布：M=qL²/8，V=qL/2，f=5qL⁴/(384EI)；集中力按静力公式；挠度参考按 L/400 估算。</p>
         </section>
 
         <section class="card span2">
@@ -325,8 +334,16 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
                 <label data-i18n="eng.stress.N">轴力 N (kN)<input type="number" id="stressN" value="100" step="any"></label>
                 <label data-i18n="eng.stress.A">面积 A (mm²)<input type="number" id="stressA" value="1000" step="any"></label>
                 <label data-i18n="eng.stress.f">强度设计值 f (MPa)<input type="number" id="stressFAxial" value="215" step="any"></label>
+                <label data-i18n="eng.stress.l0">计算长度 l₀ (mm)<input type="number" id="stressL0" value="3000" step="any"></label>
+                <label data-i18n="eng.stress.ix">回转半径 i (mm)<input type="number" id="stressIx" value="30" step="any"></label>
+                <label data-i18n="eng.stress.cls">截面分类<select id="stressCls">
+                  <option value="a" data-i18n="eng.stress.cls.a">a 类</option>
+                  <option value="b" selected data-i18n="eng.stress.cls.b">b 类</option>
+                  <option value="c" data-i18n="eng.stress.cls.c">c 类</option>
+                  <option value="d" data-i18n="eng.stress.cls.d">d 类</option>
+                </select></label>
               </div>
-              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算</button>
+              <button class="primary-btn" id="stressAxialCalc" data-i18n="common.calc">计算（含稳定）</button>
               <div class="result-box" id="stressAxialResult" role="status" aria-live="polite" aria-atomic="true"></div>
             </div>
             <div>
@@ -426,6 +443,7 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
   <section class="doc-sec"><h2>计算示例</h2><table class="doc-example"><tr><th>代入</th><td>边/长 a=100、边/宽 b=80、高 h=200</td></tr><tr><th>体积</th><td>1,600,000 mm³，≈ 1.6 L（1 L = 10⁶ mm³）</td></tr><tr><th>说明</th><td>以上为默认参数下的代入结果，修改参数即时重算</td></tr></table></section>
   <section class="doc-sec doc-faq"><h2>常见问题</h2><h3>这个计算器使用什么公式？</h3><p>本页与上方计算器使用同一套公式：计算公式：V = a·b·c。</p><h3>有没有带单位的算例？</h3><p>有。按下列取值：代入：边/长 a=100、边/宽 b=80、高 h=200；体积：1,600,000 mm³，≈ 1.6 L（1 L = 10⁶ mm³）；说明：以上为默认参数下的代入结果，修改参数即时重算。</p><h3>结果可以直接用于施工图或正式计算书吗？</h3><p>本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p><h3>输入的数会上传到服务器吗？</h3><p>不会。数值在您的浏览器里计算，不会提交到本站服务器。本机 localStorage 只保留语言、主题、科学计算器历史、上次选用的几何项，以及流量弹窗用的本机访问记录。</p></section>
   <section class="doc-sec doc-related"><h2>相关工具</h2><ul><li><a href="/geometry/cuboid-surface-area/">长方体表面积</a></li><li><a href="/geometry/cube-volume/">正方体体积</a></li><li><a href="/geometry/">几何计算器</a></li><li><a href="/engineering/section-properties/">截面几何特性</a></li><li><a href="/geometry/circle-area/">圆形面积</a></li><li><a href="/geometry/triangle-area/">等腰/直角三角形面积</a></li><li><a href="/geometry/rectangle-area/">长方形面积</a></li><li><a href="/geometry/square-area/">正方形面积</a></li><li><a href="/geometry/cylinder-volume/">圆柱体积</a></li><li><a href="/geometry/cone-volume/">圆锥体积</a></li><li><a href="/">返回首页</a></li></ul></section>
+  <section class="doc-sec doc-mistakes" data-mistakes="1"><h2 data-zh="常见错误与误用提示" data-en="Common mistakes &amp; misuse">常见错误与误用提示</h2><ul class="doc-vars"><li>单位混淆：尺寸以 mm 输入，惯性矩结果以 cm⁴、抵抗矩以 cm³ 输出；跨单位代入会导致 10²～10⁴ 倍错误。</li><li>把理论重量当作结算重量：未计入尺寸负偏差、轧制圆角与镀锌层，采购结算应以质保书或过磅为准。</li><li>将截面特性直接用于稳定验算：强度 σ≤f 合格不代表整体稳定合格，还须按 GB 50017—2017 验算长细比与 φ 稳定系数。</li></ul></section>
   <section class="doc-sec doc-basis" data-basis="1"><h2>计算依据与版本</h2><ul class="doc-vars"><li><b>公式来源</b><span>初等几何，公式为标准解析式</span></li><li><b>参考规范</b><span>初等几何学通用公式（无特定行业规范）</span></li><li><b>数据版本</b><span>型钢数据依据 GB/T 11263—2024，2026-12 校核</span></li><li><b>适用范围</b><span>方案比选与快速校核；不替代施工图设计与正式计算书</span></li><li><b>维护单位</b><span>聊城鑫垚建筑设计有限公司（鑫垚设计）</span></li></ul></section>
   <p class="doc-tip">以上结果由本页计算器实时生成，修改参数即时重算。所有计算均在浏览器本地完成，数据不上传服务器。本页结果为估算，供方案比选与校核参考。正式设计、施工图与计算书须符合现行规范，并由具备资格的工程师复核。</p>
 </article>
@@ -438,6 +456,7 @@ try{var _t=localStorage.getItem('sci-calc-theme');if(_t!=='light')document.body.
   <section class="doc-sec"><h2>Worked example</h2><table class="doc-example"><tr><th>Substitute</th><td>Side/Length a (mm) = 100, Side/Width b (mm) = 80, Height h (mm) = 200</td></tr><tr><th>Volume</th><td>1,600,000 mm³; ≈ 1.6 L（1 L = 10⁶ mm³）</td></tr><tr><th>Note</th><td>Results above use the default parameters; they update instantly when you change inputs.</td></tr></table></section>
   <section class="doc-sec doc-faq"><h2>FAQ</h2><h3>What formula does this calculator use?</h3><p>This page uses the same formula as the calculator above: Formula: V = a·b·c.</p><h3>Is there a worked example with units?</h3><p>Yes. Using these values: Substitute: Side/Length a (mm) = 100, Side/Width b (mm) = 80, Height h (mm) = 200; Volume: 1,600,000 mm³; ≈ 1.6 L（1 L = 10⁶ mm³）; Note: Results above use the default parameters; they update instantly when you change inputs..</p><h3>Can the result go straight into drawings or a formal calculation report?</h3><p>Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p><h3>Are the numbers I type uploaded?</h3><p>No. Numbers are calculated in your browser and are not submitted to this site's server. localStorage on this device keeps only language, theme, scientific-calculator history, the last geometry item, and a local visit log for the stats dialog.</p></section>
   <section class="doc-sec doc-related"><h2>Related tools</h2><ul><li><a href="/geometry/cuboid-surface-area/">Cuboid surface area</a></li><li><a href="/geometry/cube-volume/">Cube volume</a></li><li><a href="/geometry/">Geometry Calculator</a></li><li><a href="/engineering/section-properties/">Section Properties</a></li><li><a href="/geometry/circle-area/">Circle area</a></li><li><a href="/geometry/triangle-area/">Isosceles/Right triangle area</a></li><li><a href="/geometry/rectangle-area/">Rectangle area</a></li><li><a href="/geometry/square-area/">Square area</a></li><li><a href="/geometry/cylinder-volume/">Cylinder volume</a></li><li><a href="/geometry/cone-volume/">Cone volume</a></li><li><a href="/">Back to home</a></li></ul></section>
+  <section class="doc-sec doc-mistakes" data-mistakes="1"><h2 data-zh="Common mistakes &amp; misuse" data-en="Common mistakes &amp; misuse">Common mistakes &amp; misuse</h2><ul class="doc-vars"><li>Unit mix-up: dimensions are entered in mm while I is reported in cm⁴ and W in cm³; mixing units causes 10²–10⁴ times errors.</li><li>Treating theoretical weight as settlement weight: tolerances, rolling fillets and zinc coating are excluded; use mill certificates or weighing.</li><li>Using section properties directly for stability: passing σ≤f does not guarantee buckling safety; check slenderness and φ per GB 50017-2017.</li></ul></section>
   <section class="doc-sec doc-basis" data-basis="1"><h2>Basis &amp; Version</h2><ul class="doc-vars"><li><b>Source</b><span>Elementary geometry, standard analytical formulas</span></li><li><b>Reference code</b><span>General elementary geometry formulas (no specific industry code)</span></li><li><b>Data version</b><span>Steel data per GB/T 11263-2024, checked 2026-12</span></li><li><b>Scope</b><span>Scheme comparison and quick checks; not a substitute for construction drawings or formal calculations</span></li><li><b>Maintained by</b><span>Liaocheng Xinyao Architectural Design Co., Ltd.</span></li></ul></section>
   <p class="doc-tip">Results are generated live by the on-page calculator and update instantly as you change parameters. All calculations run locally in your browser — no data is uploaded. Results on this page are estimates for scheme comparison and checking. Formal design, drawings and calculation reports must follow the current codes and be reviewed by a qualified engineer.</p>
 </article>
