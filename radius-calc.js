@@ -38,6 +38,20 @@
     bar:{d:'Diameter d'}
   };
 
+  // 切换默认计算长度，仅在用户未手动改动过时生效
+  var L0_DEF = {
+    angle: ['1500', '1500'],   // 单角钢多用于桁架腹杆/支撑，节点间距常 1.5m 左右
+    _: ['6000', '3000']
+  };
+  function l0Defaults(k){ return L0_DEF[k] || L0_DEF._; }
+  function setL0IfDefault(prevKey, newKey){
+    var ex=$('#rgL0x',root), ey=$('#rgL0y',root);
+    var pd=l0Defaults(prevKey), nd=l0Defaults(newKey);
+    if(String(parseFloat(ex.value))===String(parseFloat(pd[0])) && String(parseFloat(ey.value))===String(parseFloat(pd[1]))){
+      ex.value=nd[0]; ey.value=nd[1];
+    }
+  }
+
   function buildTypeTabs(){
     var box = $('#rgTypeTabs',root);
     box.innerHTML = order.map(function(k){
@@ -45,7 +59,12 @@
       return '<button type="button" data-k="'+k+'" class="'+(k===curType?'active':'')+'">'+nm+'</button>';
     }).join('');
     $$('button',box).forEach(function(b){
-      b.onclick=function(){ curType=b.dataset.k; $('#rgPreset',root).value=''; buildTypeTabs(); buildForm(); recalc(); };
+      b.onclick=function(){
+        var prev=curType;
+        curType=b.dataset.k;
+        setL0IfDefault(prev,curType);
+        $('#rgPreset',root).value=''; buildTypeTabs(); buildForm(); recalc();
+      };
     });
   }
 
@@ -104,12 +123,17 @@
     var rolledEl=$('#rgRolled',root), rolled=rolledEl?rolledEl.checked:true;
     var r=computeAll(curType,p,7850,rolled);
     var ix=r.ix/10, iy=r.iy/10;             // mm → cm
-    var imin=Math.min(ix,iy);
-    var lamx=l0x/r.ix, lamy=l0y/r.iy, lammax=Math.max(lamx,lamy);
+    var isAngle = curType==='angle';
+    // 角钢 Ixy≠0：最小回转半径在主轴 v 上（GB/T 706 表中的 i_min = i_v），不能用 min(ix,iy)
+    var iu=r.iu/10, iv=r.iv/10, imin=iv;
+    var lamx=l0x/r.ix, lamy=l0y/r.iy;
+    var lamv = isAngle ? Math.max(l0x,l0y)/r.iv : 0;   // 单角钢绕最小主轴失稳，按最不利方向计
+    var lammax=Math.max(lamx,lamy,lamv);
     var catSel=$('#rgCat',root);
     var opt=catSel.options[catSel.selectedIndex];
     var lamAllow = isFinite(lamInput)&&lamInput>0 ? lamInput : (opt?+opt.getAttribute('data-lam'):150);
     var ok = lammax <= lamAllow;
+    var l0max = lamAllow * r.iv;             // 满足限值的最大计算长度（mm），沿最小回转半径方向
 
     var h='';
     h+='<div class="sc-gtitle">'+t('截面几何特性','Section properties')+'</div>';
@@ -119,26 +143,37 @@
     h+='<div class="sc-gtitle">'+t('回转半径 i = √(I/A)','Radius of gyration i = √(I/A)')+'</div>';
     h+=row(t('回转半径 ix','Radius ix'),fmt(ix),'cm','rg-hl');
     h+=row(t('回转半径 iy','Radius iy'),fmt(iy),'cm','rg-hl');
-    h+=row(t('最小回转半径 imin','Minimum radius imin'),fmt(imin),'cm');
+    if(isAngle){
+      h+=row(t('回转半径 iu（主轴 u）','Radius iu (major u)'),fmt(iu),'cm');
+      h+=row(t('最小回转半径 iv（主轴 v）','Min radius iv (minor v)'),fmt(iv),'cm','rg-hl');
+    }else{
+      h+=row(t('最小回转半径 imin','Minimum radius imin'),fmt(imin),'cm');
+    }
     h+='<div class="sc-gtitle">'+t('长细比 λ = l₀ / i（GB 50017-2017）','Slenderness λ = l₀ / i (GB 50017-2017)')+'</div>';
     h+=row(t('长细比 λx','Slenderness λx'),fmt(lamx),'');
     h+=row(t('长细比 λy','Slenderness λy'),fmt(lamy),'');
+    if(isAngle) h+=row(t('长细比 λv（绕主轴 v）','Slenderness λv (minor v)'),fmt(lamv),'');
     h+=row(t('最大长细比 λmax','Max slenderness λmax'),fmt(lammax),'','rg-hl');
     h+=row(t('容许长细比 [λ]','Allowable [λ]'),fmt(lamAllow),'');
+    h+=row(t('允许的最大计算长度 l₀,max','Max effective length l₀,max'),fmt(l0max),'mm');
     h+='<div class="rg-verdict '+(ok?'ok':'bad')+'">'+(ok
         ? t('✓ 满足：λmax ≤ [λ]，长细比符合 GB 50017-2017 限值要求。','✓ OK: λmax ≤ [λ], slenderness meets GB 50017-2017 limit.')
-        : t('✗ 不满足：λmax > [λ]，长细比超过 GB 50017-2017 限值，需增大截面或减小计算长度。',
-            '✗ Not OK: λmax > [λ], slenderness exceeds the GB 50017-2017 limit — enlarge section or reduce effective length.'))+'</div>';
+        : t('✗ 超限提示：λmax='+fmt(lammax)+' > [λ]='+fmt(lamAllow)+'，长细比验算未通过（这是验算结论，不是程序错误）。'+
+            '若保持截面，计算长度须 ≤ '+fmt(l0max)+' mm；或增大截面。',
+            '✗ Over limit: λmax='+fmt(lammax)+' > [λ]='+fmt(lamAllow)+' — slenderness check not satisfied (a check result, not a program error). '+
+            'Keep section and reduce effective length to ≤ '+fmt(l0max)+' mm, or enlarge the section.'))+'</div>';
     $('#rgResult',root).innerHTML=h;
 
     // 截面简图（复用引擎绘图数据，配色与型钢计算器一致）
     drawMini(r);
     window.__rgSummary = (isZh()?TYPES[curType].name:NAME_EN[curType])+' · '+
       t('回转半径','Radius of gyration')+'\n'+
-      'A='+fmt(r.A/100)+' cm², ix='+fmt(ix)+' cm, iy='+fmt(iy)+' cm, imin='+fmt(imin)+' cm\n'+
+      'A='+fmt(r.A/100)+' cm², ix='+fmt(ix)+' cm, iy='+fmt(iy)+' cm, imin='+fmt(imin)+' cm'+
+      (isAngle?'（iu='+fmt(iu)+' cm, iv='+fmt(iv)+' cm）':'')+'\n'+
       'Ix='+fmt(r.Ix/1e4)+' cm⁴, Iy='+fmt(r.Iy/1e4)+' cm⁴\n'+
       'l0x='+num(l0x)+' mm, l0y='+num(l0y)+' mm\n'+
-      'λx='+fmt(lamx)+', λy='+fmt(lamy)+', λmax='+fmt(lammax)+', [λ]='+fmt(lamAllow)+'\n'+
+      'λx='+fmt(lamx)+', λy='+fmt(lamy)+(isAngle?', λv='+fmt(lamv):'')+', λmax='+fmt(lammax)+', [λ]='+fmt(lamAllow)+'\n'+
+      'l0,max='+fmt(l0max)+' mm\n'+
       (ok?t('结论：满足规范限值','Verdict: meets limit'):t('结论：超过规范限值','Verdict: exceeds limit'));
   }
 

@@ -23,16 +23,17 @@ const TYPES={
 const TAB_ORDER=["h","ibeam","channel","angle","cshape","zshape","tube","rect","bar"];
 
 function loopRaw(pts){
-  const n=pts.length;let A=0,Qx=0,Qy=0,Ixo=0,Iyo=0,P=0;
+  const n=pts.length;let A=0,Qx=0,Qy=0,Ixo=0,Iyo=0,Ixyo=0,P=0;
   for(let i=0;i<n;i++){const p1=pts[i],p2=pts[(i+1)%n];
     const C=p1[0]*p2[1]-p2[0]*p1[1];
     A+=C;Qx+=(p1[1]+p2[1])*C;Qy+=(p1[0]+p2[0])*C;
     Ixo+=(p1[1]*p1[1]+p1[1]*p2[1]+p2[1]*p2[1])*C;
     Iyo+=(p1[0]*p1[0]+p1[0]*p2[0]+p2[0]*p2[0])*C;
+    Ixyo+=(p1[0]*p2[1]+2*p1[0]*p1[1]+2*p2[0]*p2[1]+p2[0]*p1[1])*C;
     P+=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]);}
-  A/=2;Qx/=6;Qy/=6;Ixo/=12;Iyo/=12;
+  A/=2;Qx/=6;Qy/=6;Ixo/=12;Iyo/=12;Ixyo/=24;
   const cx=Qy/A,cy=Qx/A;
-  return {A:Math.abs(A),cx,cy,P,Ixc:Math.abs(Ixo-A*cy*cy),Iyc:Math.abs(Iyo-A*cx*cx)};
+  return {A:Math.abs(A),cx,cy,P,Ixc:Math.abs(Ixo-A*cy*cy),Iyc:Math.abs(Iyo-A*cx*cx),Ixyc:Ixyo-A*cx*cy};
 }
 function ccw(pts){let A=0;const n=pts.length;
   for(let i=0;i<n;i++){const p1=pts[i],p2=pts[(i+1)%n];A+=p1[0]*p2[1]-p2[0]*p1[1];}
@@ -70,14 +71,15 @@ function filletPts(pts,radii,seg){
   return out;
 }
 function loopsProps(loops){
-  let A=0,Qx=0,Qy=0,Ixo=0,Iyo=0,P=0;
+  let A=0,Qx=0,Qy=0,Ixo=0,Iyo=0,Ixyo=0,P=0;
   for(const L of loops){const pr=loopRaw(L.pts),s=L.hole?-1:1;
     A+=s*pr.A;Qx+=s*pr.A*pr.cy;Qy+=s*pr.A*pr.cx;
     Ixo+=s*(pr.Ixc+pr.A*pr.cy*pr.cy);
     Iyo+=s*(pr.Iyc+pr.A*pr.cx*pr.cx);
+    Ixyo+=s*(pr.Ixyc+pr.A*pr.cx*pr.cy);
     if(!L.hole)P+=pr.P;}
   const cx=Qy/A,cy=Qx/A;
-  return {A:Math.abs(A),cx,cy,P,Ix:Math.abs(Ixo-A*cy*cy),Iy:Math.abs(Iyo-A*cx*cx)};
+  return {A:Math.abs(A),cx,cy,P,Ix:Math.abs(Ixo-A*cy*cy),Iy:Math.abs(Iyo-A*cx*cx),Ixy:Ixyo-A*cx*cy};
 }
 function clipHalf(pts,f){
   const out=[];const n=pts.length;
@@ -164,6 +166,8 @@ function buildDims(type,p,bw,bh){
 function pack(type,p,m,rho,draw,dims){
   return {A:m.A,Ix:m.Ix,Iy:m.Iy,P:m.P,g:m.A*rho*1e-6,
     ix:Math.sqrt(m.Ix/m.A),iy:Math.sqrt(m.Iy/m.A),
+    Ixy:m.Ixy||0,Iu:m.Iu||m.Ix,Iv:m.Iv||m.Iy,
+    iu:Math.sqrt((m.Iu||m.Ix)/m.A),iv:Math.sqrt((m.Iv||m.Iy)/m.A),imin:Math.sqrt((m.Iv||Math.min(m.Ix,m.Iy))/m.A),
     WxT:m.WxT,WxB:m.WxB,WyR:m.WyR,WyL:m.WyL,Sx:m.Sx,Sy:m.Sy,cx0:m.cx0,cy0:m.cy0,r:m.r,draw,dims};
 }
 function computeAll(type,p,rho,rolled){
@@ -185,7 +189,10 @@ function computeAll(type,p,rho,rolled){
   for(const q of loops[0].pts){bw=Math.max(bw,q[0]);bh=Math.max(bh,q[1]);}
   const yTop=bh-pr.cy,yBot=pr.cy,xL=pr.cx,xR=bw-pr.cx;
   const rMax=Math.max(...raw[0].radii,0);
-  return pack(type,p,{A:pr.A,Ix:pr.Ix,Iy:pr.Iy,P:pr.P,cx0:pr.cx,cy0:pr.cy,
+  // 主轴惯性矩（用于角钢等 Ixy≠0 的截面取真正的最小回转半径）
+  const Iavg=(pr.Ix+pr.Iy)/2, Irad=Math.sqrt(((pr.Ix-pr.Iy)/2)**2+pr.Ixy*pr.Ixy);
+  const Iu=Iavg+Irad, Iv=Math.max(Iavg-Irad,1e-9);
+  return pack(type,p,{A:pr.A,Ix:pr.Ix,Iy:pr.Iy,Ixy:pr.Ixy,Iu,Iv,P:pr.P,cx0:pr.cx,cy0:pr.cy,
     WxT:pr.Ix/yTop,WxB:pr.Ix/yBot,WyR:pr.Iy/xR,WyL:pr.Iy/xL,
     Sx:halfStaticMoment(loops,pr.cx,pr.cy,'y'),Sy:halfStaticMoment(loops,pr.cx,pr.cy,'x'),r:rMax},rho,
     {kind:'poly',loops,cx:pr.cx,cy:pr.cy,bbox:[bw,bh]},buildDims(type,p,bw,bh));

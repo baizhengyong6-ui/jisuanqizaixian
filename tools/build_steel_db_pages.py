@@ -61,7 +61,7 @@ def shell(path, title, desc, h1, h1_en, lead, lead_en, widget, article, crumbs, 
     html = re.sub(r'(<main class="main"[^>]*>)', lambda m: m.group(1) + '\n    ' + widget, html, count=1)
     html = html.replace("  </main>", "    " + article + "\n  </main>", 1)
     html = re.sub(r'<script src="/app\.js(?:\?[^"]*)?"></script>',
-                  '<script src="/app.js?v=20261206"></script>\n' + scripts, html, count=1)
+                  '<script src="/app.js?v=20261222"></script>\n' + scripts, html, count=1)
     target = os.path.join(ROOT, path, "index.html")
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with io.open(target, "w", encoding="utf-8") as f:
@@ -148,7 +148,7 @@ def build_database():
                        "Sources: GB/T 11263-2024, GB/T 706-2016, GB/T 702-2017, GB/T 8162-2018, GB/T 3091-2015, GB/T 6728-2017, GB/T 2978-2013, JG/T 137-2007, GB/T 709-2019, GB/T 3277-2013, GB/T 1499.2-2018, GB 2585-2021, GB/T 11264-2012, GB/T 20118-2017, YB/T 5055-2014.")
     return shell(path, title, desc, h1, h1_en, lead, lead_en, widget, article, crumbs, crumbs_en, faqs,
                  "型材数据库,国标型钢规格表,钢材规格查询,型钢理论重量,截面特性数据库,GB/T 706,GB/T 8162,GB/T 6728",
-                 '<script src="/steel-database-data.js?v=20261206"></script>\n<script src="/steel-db.js?v=20261206"></script>')
+                 '<script src="/steel-database-data.js?v=20261222"></script>\n<script src="/steel-db.js?v=20261222"></script>')
 
 
 def build_lookup():
@@ -208,7 +208,7 @@ def build_lookup():
                        "Theoretical weight m = ρ·A with ρ=7850 kg/m³; nominal dimensions per GB/T 702-2017, GB/T 706-2016, GB/T 8162-2018, GB/T 3091-2015, GB/T 6728-2017 and GB/T 11263-2024.")
     return shell(path, title, desc, h1, h1_en, lead, lead_en, widget, article, crumbs, crumbs_en, faqs,
                  "钢材理论重量速查,钢材重量计算器,型钢总重量,钢管每米重量,钢材吨数换算,12米定尺重量",
-                 '<script src="/weight-lookup-data.js?v=20261206"></script>\n<script src="/weight-lookup.js?v=20261206"></script>')
+                 '<script src="/weight-lookup-data.js?v=20261222"></script>\n<script src="/weight-lookup.js?v=20261222"></script>')
 
 
 if __name__ == "__main__":

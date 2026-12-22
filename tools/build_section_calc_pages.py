@@ -416,7 +416,7 @@ def build_page(p):
     html = html.replace('</head>', hide + '</head>', 1)
     # 引入 section-calc.js
     html = re.sub(r'<script src="/traffic\.js(?:\?[^"]*)?"></script>',
-                  '<script src="/section-calc.js?v=20261206"></script>\n<script src="/traffic.js?v=20261206"></script>',
+                  '<script src="/section-calc.js?v=20261222"></script>\n<script src="/traffic.js?v=20261222"></script>',
                   html, count=1)
     # sr-only h1 去掉，避免与可见 H1 重复
     html = re.sub(r'<h1 class="sr-only">.*?</h1>\s*', '', html, count=1, flags=re.S)

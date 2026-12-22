@@ -30,6 +30,46 @@ const { chromium } = require('playwright-core');
   check('回转半径页加载', st.types === 9 && st.fields === 4 && st.cats === 8 && st.rows >= 10 && st.svg > 0 && st.visibleViews === 0, JSON.stringify(st));
   check('回转半径 默认判定满足', st.verdict.indexOf('满足') >= 0 && st.verdict.indexOf('不满足') < 0, st.verdict.slice(0, 60));
 
+  // 角钢：切类型自动套用 1.5m 默认计算长度；最小回转半径取主轴 v（GB/T 706 的 i_min）
+  await page.click('#rgTypeTabs button[data-k="angle"]');
+  await page.waitForTimeout(250);
+  let ag = await page.evaluate(() => ({
+    l0x: document.querySelector('#rgL0x').value, l0y: document.querySelector('#rgL0y').value,
+    verdict: document.querySelector('.rg-verdict').className,
+    rows: Array.from(document.querySelectorAll('#rgResult .sc-row')).map(r => r.innerText.replace(/\s+/g, ' ')),
+    txt: document.querySelector('.rg-verdict').textContent.trim(),
+  }));
+  const ivRow = ag.rows.find(r => r.indexOf('iv') >= 0);
+  const lamvRow = ag.rows.find(r => r.indexOf('λv') >= 0);
+  check('角钢切换后默认计算长度 1500', ag.l0x === '1500' && ag.l0y === '1500', ag.l0x + '/' + ag.l0y);
+  check('角钢默认规格判定满足(不再一点就红)', ag.verdict.indexOf('ok') >= 0, ag.txt.slice(0, 50));
+  check('角钢最小回转半径取主轴 iv≈1.35cm', /iv/.test(ivRow || '') && /1\.3[45]/.test(ivRow || ''), ivRow);
+  check('角钢长细比含 λv 且为控制值', /λv/.test(lamvRow || '') && /11[01]\./.test(lamvRow || ''), lamvRow);
+
+  await page.selectOption('#rgPreset', '∠70×7');
+  await page.waitForTimeout(200);
+  const a70 = await page.evaluate(() => ({
+    verdict: document.querySelector('.rg-verdict').className,
+    iv: ([...document.querySelectorAll('#rgResult .sc-row')].map(r => r.innerText.replace(/\s+/g, ' ')).find(r => r.indexOf('iv') >= 0) || ''),
+  }));
+  check('∠70×7 主轴 iv=1.360cm 判定满足', a70.verdict.indexOf('ok') >= 0 && /1\.360/.test(a70.iv), a70.iv);
+
+  await page.selectOption('#rgPreset', '∠40×4');
+  await page.waitForTimeout(200);
+  const a40 = await page.evaluate(() => ({
+    verdict: document.querySelector('.rg-verdict').className,
+    txt: document.querySelector('.rg-verdict').textContent.trim(),
+  }));
+  check('∠40×4 真实超限给出提示与最大计算长度', a40.verdict.indexOf('bad') >= 0 && a40.txt.indexOf('超限提示') >= 0 && /\d+\s*mm/.test(a40.txt), a40.txt.slice(0, 80));
+
+  // 切回 H 型钢，计算长度自动恢复 6000/3000
+  await page.click('#rgTypeTabs button[data-k="h"]');
+  await page.waitForTimeout(200);
+  const back = await page.evaluate(() => ({ l0x: document.querySelector('#rgL0x').value, l0y: document.querySelector('#rgL0y').value }));
+  check('切回其它截面恢复默认计算长度 6000/3000', back.l0x === '6000' && back.l0y === '3000', back.l0x + '/' + back.l0y);
+  await page.click('#rgTypeTabs button[data-k="bar"]');
+  await page.waitForTimeout(200);
+
   // 切到圆钢，用 φ25，l0=1000 → λ=1000/6.25=160 > 150 → 不满足
   await page.evaluate(() => {
     Array.from(document.querySelectorAll('#rgTypeTabs button')).find(b => b.dataset.k === 'bar').click();

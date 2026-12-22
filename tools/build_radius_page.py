@@ -189,7 +189,7 @@ if site_m:
 html = re.sub(r'(<main class="main"[^>]*>)', lambda m: m.group(1) + '\n    ' + widget, html, count=1)
 html = html.replace('  </main>', '    ' + article + "\n  </main>", 1)
 html = re.sub(r'<script src="/traffic\.js(?:\?[^"]*)?"></script>',
-              '<script src="/section-calc.js?v=20261206"></script>\n<script src="/radius-calc.js?v=20261206"></script>\n<script src="/traffic.js?v=20261206"></script>',
+              '<script src="/section-calc.js?v=20261222"></script>\n<script src="/radius-calc.js?v=20261222"></script>\n<script src="/traffic.js?v=20261222"></script>',
               html, count=1)
 html = re.sub(r'<h1 class="sr-only">.*?</h1>\s*', '', html, count=1, flags=re.S)
 target = os.path.join(ROOT, PATH, "index.html")

@@ -224,7 +224,7 @@ def build_page(key, path, title, desc, kw, h1, lead, formulas, example_rows, tip
     html = re.sub(r'(<main class="main"[^>]*>)', lambda m: m.group(1) + '\n    ' + widget, html, count=1)
     html = html.replace("  </main>", "    " + article + "\n  </main>", 1)
     html = re.sub(r'<script src="/app\.js(?:\?[^"]*)?"></script>',
-                  '<script src="/app.js?v=20261206"></script>\n<script src="/steel-table.js?v=20261206"></script>',
+                  '<script src="/app.js?v=20261222"></script>\n<script src="/steel-table.js?v=20261222"></script>',
                   html, count=1)
     target = os.path.join(ROOT, path, "index.html")
     os.makedirs(os.path.dirname(target), exist_ok=True)

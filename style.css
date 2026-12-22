@@ -741,7 +741,7 @@
   margin-top:12px;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.6;font-weight:600;
 }
 .rg-verdict.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;}
-.rg-verdict.bad{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5;}
+.rg-verdict.bad{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);color:#fcd34d;}
 
 /* ============ 任务书 P1/P2 增量：应力判定 / 无障碍 / 打印 / 性能 ============ */
 /* P1-2 应力验算满足/不满足判定条（与 .rg-verdict 同款，浅色用深色字保证对比度） */
