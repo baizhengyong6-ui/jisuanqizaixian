@@ -140,6 +140,25 @@ function ok(name, cond, info) {
     ok('P2-4 ' + slug + ' 常见错误 ≥3', n >= 3, 'items=' + n);
   }
 
+  // 入口链接：侧栏 + 分类页正文
+  for (const slug of ['geometric-construction-analysis', 'influence-line']) {
+    await page.goto(BASE + '/engineering/', { waitUntil: 'domcontentloaded' });
+    const inNav = await page.locator('.nav a.nav-sub-item[href="/engineering/' + slug + '/"]').count();
+    const inHub = await page.locator('.hub-links a[href="/engineering/' + slug + '/"]').count();
+    ok('入口 /engineering/' + slug, inNav >= 1 && inHub >= 1, 'nav=' + inNav + ' hub=' + inHub);
+  }
+  for (const slug of ['steel-weight-lookup', 'steel-database']) {
+    await page.goto(BASE + '/materials/', { waitUntil: 'domcontentloaded' });
+    const inNav = await page.locator('.nav a.nav-sub-item[href="/materials/' + slug + '/"]').count();
+    const inHub = await page.locator('.hub-links a[href="/materials/' + slug + '/"]').count();
+    ok('入口 /materials/' + slug, inNav >= 1 && inHub >= 1, 'nav=' + inNav + ' hub=' + inHub);
+  }
+  const hubCount = await page.evaluate(() => document.querySelectorAll('.tool-doc.doc-lang-zh .hub-links a').length);
+  ok('材料分类页工具入口数=4', hubCount === 4, 'links=' + hubCount);
+  await page.goto(BASE + '/engineering/', { waitUntil: 'domcontentloaded' });
+  const engHubCount = await page.evaluate(() => document.querySelectorAll('.tool-doc.doc-lang-zh .hub-links a').length);
+  ok('工程分类页工具入口数=7', engHubCount === 7, 'links=' + engHubCount);
+
   // 全站 URL 200
   const sitemap = await (await page.request.get(BASE + '/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://engcalculator.work', BASE));

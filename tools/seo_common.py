@@ -98,11 +98,11 @@ FIXED = {
 
 RELATED = {
     "scientific": ["engineering/unit-conversion", "geometry/circle-area", "engineering/simply-supported-beam", "materials/steel-weight"],
-    "engineering": ["engineering/unit-conversion", "engineering/section-properties", "engineering/simply-supported-beam", "engineering/stress-check"],
+    "engineering": ["engineering/unit-conversion", "engineering/section-properties", "engineering/simply-supported-beam", "engineering/stress-check", "engineering/radius-of-gyration-calculator", "engineering/geometric-construction-analysis", "engineering/influence-line"],
     "engineering/unit-conversion": ["engineering/section-properties", "materials/density-conversion", "scientific", "geometry/circle-area"],
-    "engineering/section-properties": ["engineering/radius-of-gyration-calculator", "engineering/stress-check", "engineering/simply-supported-beam", "materials/steel-weight"],
-    "engineering/simply-supported-beam": ["engineering/section-properties", "engineering/stress-check", "geometry/h-beam-size-list", "materials/steel-weight"],
-    "engineering/stress-check": ["engineering/section-properties", "engineering/simply-supported-beam", "materials/steel-weight", "engineering/unit-conversion"],
+    "engineering/section-properties": ["engineering/geometric-construction-analysis", "engineering/radius-of-gyration-calculator", "engineering/stress-check", "engineering/simply-supported-beam", "materials/steel-weight"],
+    "engineering/simply-supported-beam": ["engineering/influence-line", "engineering/section-properties", "engineering/stress-check", "geometry/h-beam-size-list", "materials/steel-weight"],
+    "engineering/stress-check": ["engineering/geometric-construction-analysis", "engineering/section-properties", "engineering/simply-supported-beam", "materials/steel-weight", "engineering/unit-conversion"],
     "engineering/radius-of-gyration-calculator": ["engineering/section-properties", "engineering/stress-check", "geometry/h-beam-calculator", "materials/steel-weight"],
     "engineering/geometric-construction-analysis": ["engineering/simply-supported-beam", "engineering/influence-line", "engineering/stress-check", "engineering/section-properties"],
     "engineering/influence-line": ["engineering/simply-supported-beam", "engineering/geometric-construction-analysis", "engineering/stress-check", "engineering/radius-of-gyration-calculator"],

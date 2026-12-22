@@ -303,13 +303,30 @@ def build_article(h1, lead, formulas, example, crumbs, path,
     en_html = _one(h1_en, lead_en, formulas_en, example_en, crumbs_en, "doc-lang-en")
     return zh_html + "\n" + en_html, faqs
 
+def inject_hub_links(article, hub_links):
+    """分类页正文插入可点击的工具入口（真实 <a>，双语），避免只藏在页脚索引里。"""
+    zh_items, en_items = hub_links
+    def block(items, zh):
+        lis = "".join('<li><a href="%s">%s</a><span>%s</span></li>' %
+                      (esc(u), esc(n), esc(u)) for n, u in items)
+        title = "本分类工具 · 点击进入独立页面" if zh else "Tools in this category · open the dedicated page"
+        return ('<section class="doc-sec doc-hub-links"><h2>%s</h2><ul class="hub-links">%s</ul></section>'
+                % (esc(title), lis))
+    for cls, items, zh in (("doc-lang-zh", zh_items, True), ("doc-lang-en", en_items, False)):
+        m = re.search(r'(<article class="tool-doc %s">.*?<p class="doc-lead">.*?</p>)' % cls, article, flags=re.S)
+        if m:
+            article = article[:m.end()] + block(items, zh) + article[m.end():]
+    return article
+
 def make_page(path, title, desc, keywords, h1, lead, formulas, example, active_view, sub, nav_active, crumbs,
               geo_item=None, h1_en=None, lead_en=None, formulas_en=None, example_en=None, crumbs_en=None,
-              title_en=None, desc_en=None):
+              title_en=None, desc_en=None, hub_links=None):
     canonical = BASE + "/" + path + "/"
     article, faqs = build_article(h1, lead, formulas, example, crumbs, path,
                             h1_en=h1_en, lead_en=lead_en, formulas_en=formulas_en,
                             example_en=example_en, crumbs_en=crumbs_en)
+    if hub_links:
+        article = inject_hub_links(article, hub_links)
     title_en = title_en or ((h1_en or h1) + " - Engineering Calculator Toolbox")
     desc_en = desc_en or (lead_en or desc)
     # 替换 head 中的 SEO meta（用标记法）
@@ -374,17 +391,22 @@ HUBS = [
          h1="工程计算器", desc="免费在线工程计算器，包含单位换算、截面几何特性、简支梁均布荷载与构件应力验算，附公式与算例。",
          kw="工程计算器,单位换算,截面特性,简支梁计算,应力验算",
          subs=[("单位换算","/engineering/unit-conversion/"),("截面几何特性","/engineering/section-properties/"),
-               ("简支梁均布荷载","/engineering/simply-supported-beam/"),("应力验算","/engineering/stress-check/")],
+               ("简支梁均布荷载","/engineering/simply-supported-beam/"),("应力验算","/engineering/stress-check/"),
+               ("截面回转半径计算器","/engineering/radius-of-gyration-calculator/"),
+               ("几何构造分析","/engineering/geometric-construction-analysis/"),
+               ("影响线","/engineering/influence-line/")],
          nameen="Engineering Calculator", h1en="Engineering Calculator",
-         leaden="This category contains: Unit Converter, Section Properties, Simply Supported Beam (uniform load) and Stress Check. Open a tool from the side navigation or from the site index below.",
-         subsen=["Unit Converter","Section Properties","Simply Supported Beam","Stress Check"]),
+         leaden="This category contains: Unit Converter, Section Properties, Simply Supported Beam, Stress Check, Radius of Gyration, Geometric Construction Analysis and Influence Lines. Open a tool from the side navigation or from the list below.",
+         subsen=["Unit Converter","Section Properties","Simply Supported Beam","Stress Check",
+                 "Radius of Gyration","Geometric Analysis","Influence Lines"]),
     dict(path="materials", view="view-mat", nav="mat", name="材料计算器",
          h1="材料计算器", desc="免费在线材料计算器，包含钢材理论重量计算与密度重量体积换算，覆盖常用钢材与 12 种工程材料。",
          kw="材料计算器,钢材理论重量,密度换算,重量体积换算",
-         subs=[("钢材理论重量","/materials/steel-weight/"),("密度重量体积换算","/materials/density-conversion/")],
+         subs=[("钢材理论重量","/materials/steel-weight/"),("密度重量体积换算","/materials/density-conversion/"),
+               ("钢材理论重量速查","/materials/steel-weight-lookup/"),("国标型材大数据库","/materials/steel-database/")],
          nameen="Materials Calculator", h1en="Materials Calculator",
-         leaden="This category contains: Steel Theoretical Weight and Density–Weight–Volume Converter. Open a tool from the side navigation or from the site index below.",
-         subsen=["Steel Theoretical Weight","Density–Weight–Volume Converter"]),
+         leaden="This category contains: Steel Theoretical Weight, Density–Weight–Volume Converter, Steel Weight Quick Lookup and the Chinese Standard Steel Sections Database. Open a tool from the side navigation or from the list below.",
+         subsen=["Steel Theoretical Weight","Density–Weight–Volume Converter","Steel Weight Lookup","Steel Sections Database"]),
 ]
 for h in HUBS:
     # lead 改纯文本（原先嵌 <a> 会被 esc 转义成可见源码）
@@ -400,7 +422,8 @@ for h in HUBS:
               h["h1"], lead, formulas, example, h["view"], None, h["nav"],
               [("首页","/"),(h["name"],"/"+h["path"]+"/")],
               h1_en=h["h1en"], lead_en=leaden, formulas_en=formulasen, example_en=exampleen,
-              crumbs_en=[("Home","/"),(h["nameen"],"/"+h["path"]+"/")])
+              crumbs_en=[("Home","/"),(h["nameen"],"/"+h["path"]+"/")],
+              hub_links=(h["subs"], list(zip(h["subsen"], [u for _, u in h["subs"]]))))
     count += 1
 
 for t in TOOLS:
