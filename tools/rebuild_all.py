@@ -12,6 +12,7 @@ ROOT = os.path.dirname(HERE)
 
 STEPS = [
     'gen_steel_database.py',
+    'export_steel_csv.py',
     'build_pages.py',
     'build_section_calc_pages.py',
     'build_radius_page.py',

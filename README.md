@@ -21,7 +21,8 @@
 | 项目 | 说明 |
 | --- | --- |
 | 在线地址 | <https://engcalculator.work/> |
-| 站点规模 | 45 个页面（首页 + 栏目页 + 功能页 + 关于 / 隐私） |
+| 站点规模 | 59 个页面（首页 + 栏目页 + 功能页 + 教学页 + 关于 / 隐私） |
+| 开放数据 | [`data/steel-database.csv`](data/steel-database.csv) — 3664 行 / 25 类国标型材数据库 |
 | 技术形态 | 纯静态 HTML / CSS / JavaScript，无框架、无构建、无后端 |
 | 数据存储 | 无。所有计算在浏览器端实时完成 |
 | 托管 | 腾讯云 EdgeOne Makers（全球边缘加速 + HTTPS） |
@@ -41,8 +42,11 @@
 | --- | --- | --- |
 | 单位换算 | `/engineering/unit-conversion/` | 长度、面积、体积、质量、力、压力、力矩等常用工程单位互转 |
 | 截面几何特性 | `/engineering/section-properties/` | 矩形、圆形、圆环、工字形等截面的面积 A、惯性矩 I、抵抗矩 W、回转半径 i |
-| 简支梁计算 | `/engineering/simply-supported-beam/` | 均布荷载下支座反力、剪力、弯矩、挠度 |
-| 构件应力验算 | `/engineering/stress-check/` | 轴向应力、弯曲应力与强度校核 |
+| 简支梁计算 | `/engineering/simply-supported-beam/` | 4 种荷载叠加、支座反力、剪力、弯矩、挠度 |
+| 构件应力验算 | `/engineering/stress-check/` | 轴向应力、弯曲应力、长细比轴压稳定 φ（GB 50017—2017 附录 D） |
+| 回转半径与长细比 | `/engineering/radius-of-gyration-calculator/` | 9 类截面回转半径、最小主轴回转半径、长细比验算与允许最大计算长度 |
+| 几何构造分析（教学） | `/engineering/geometric-construction-analysis/` | 二元体、两刚片/三刚片规则图解 |
+| 影响线（教学） | `/engineering/influence-line/` | 简支梁反力、弯矩、剪力影响线图解 |
 
 ### 📐 几何计算器 — [/geometry/](https://engcalculator.work/geometry/)
 
@@ -74,7 +78,28 @@
 | 工具 | 网址 | 说明 |
 | --- | --- | --- |
 | 钢材理论重量 | `/materials/steel-weight/` | 按规格与长度算钢材理论重量（密度 7.85 g/cm³） |
+| 钢材重量速查 | `/materials/steel-weight-lookup/` | 9 大类常用规格线性重量、总重 / 吨 / 市斤 / 磅速查 |
+| 国标型材数据库 | `/materials/steel-database/` | 25 类 3664 行型钢检索、收藏、单位切换与 CSV 导出 |
 | 密度重量体积换算 | `/materials/density-conversion/` | 已知密度，在质量 / 体积 / 尺寸之间互算，内置 12 种常用工程材料 |
+
+> 另含 9 个型钢截面计算器（H / 工字 / 槽 / 角 / C / Z / 圆管 / 矩形管 / 圆钢），支持移轴惯性矩与镀锌系数；结果可一键导出 A4 计算书，常用页附常见错误 FAQ。
+
+---
+
+## 📊 开放数据集：3664 行国标型材数据库
+
+把全站最核心的型钢数据单独导出成一份 CSV，方便在 Excel、Python、CAD 二次开发或招投标清单中直接复用：
+
+| 入口 | 地址 |
+| --- | --- |
+| **在线交互查询** | <https://engcalculator.work/materials/steel-database/> |
+| **GitHub CSV 文件** | [`data/steel-database.csv`](data/steel-database.csv) |
+| **Raw 直接下载** | <https://raw.githubusercontent.com/baizhengyong6-ui/jisuanqizaixian/main/data/steel-database.csv> |
+
+- **规模**：25 个类别、**3664 行**规格（标准表原文 939 行 + 按国标公称尺寸理论计算 2725 行），编码 UTF-8 with BOM，Excel 双击不乱码。
+- **覆盖类别**：热轧 H / HK / 剖分 T 型钢、工字钢、槽钢、等边/不等边角钢、C/Z 型钢、高频焊接薄壁 H 型钢、无缝/焊接钢管、方/矩形空心型钢、圆/方/扁/六角/八角钢、钢板与花纹板、带肋钢筋、钢轨、钢丝绳、矿用 U 型钢。
+- **字段（18 列）**：类别代码、类别、型号、规格尺寸、执行标准、截面面积 A (cm²)、惯性矩 Ix/Iy (cm⁴)、回转半径 ix/iy (cm)、截面模数 Wx/Wy (cm³)、重心距 Cx/Cy (cm)、单位重量与单位、外表面积 (m²/m)、数据来源（标准表 / 理论计算）。
+- **口径说明**：标注 `标准表` 的行直接取自 GB/T 11263—2024 等现行标准表原文；标注 `理论计算` 的行按国标公称尺寸，用与本站截面计算器同源的几何引擎计算（钢材密度 7850 kg/m³）。正式设计请以现行规范原文与注册工程师复核为准。
 
 ---
 
@@ -97,20 +122,34 @@
 ├── style.css                   # 全站样式（深色毛玻璃主题）
 ├── app.js                      # 计算逻辑、几何切换、多语言绑定
 ├── i18n.js                     # 中英文文案表
+├── section-calc.js             # 9 类型钢截面几何引擎（含主轴惯性矩计算）
+├── radius-calc.js              # 回转半径与长细比验算
 ├── steel-table.js              # 型钢规格表筛选（关键字 / △ 基准规格）
+├── steel-db.js                 # 3664 行型材数据库检索 / 收藏 / 导出
+├── weight-lookup.js            # 钢材重量速查
+├── steel-database-data.js      # 站点用型材库数据（window.STEEL_DB）
+├── weight-lookup-data.js       # 站点用速查子集
+│
+├── data/
+│   └── steel-database.csv      # 3664 行国标型材数据库 CSV（开放数据集）
 │
 ├── scientific/index.html       # 科学计算器
-├── engineering/                # 工程计算器（4 项）
-├── geometry/                   # 几何计算器（29 项 + 3 张型钢规格表）
+├── engineering/                # 工程计算器 + 教学页（7 项）
+├── geometry/                   # 几何计算器（29 项 + 3 张型钢规格表 + 9 个截面计算器）
 │   ├── index.html
 │   ├── circle-area/            # 每项一个目录，内含 index.html
 │   ├── h-beam-size-list/       # H 型钢规格表
 │   ├── hk-beam-size-list/      # HK 型钢规格表
 │   └── t-beam-size-list/       # 剖分 T 型钢规格表
-├── materials/                  # 材料计算器（2 项）
+├── materials/                  # 材料计算器与数据库（4 项）
 │
 ├── tools/                      # 构建与数据脚本
 │   ├── build_pages.py          # 由首页模板批量生成各功能页
+│   ├── gen_steel_database.py   # 生成型材库 JS 数据（标准表 + 理论计算）
+│   ├── export_steel_csv.py     # 从 JS 数据导出 data/steel-database.csv
+│   ├── build_steel_db_pages.py # 生成数据库页与重量速查页
+│   ├── build_teaching_pages.py # 生成几何构造分析 / 影响线教学页
+│   ├── audit_entry_links.py    # 全站入口链接审计
 │   ├── gen_sitemap.py          # 扫描目录自动生成 sitemap.xml
 │   ├── parse_steel_data.py     # 解析型钢规格表源数据 → steel_data.json
 │   ├── build_steel_pages.py    # 用 steel_data.json 生成 3 张规格表页面
@@ -165,6 +204,9 @@ python tools/build_pages.py            # 功能页 + 4 个分类页（同步导�
 python tools/build_section_calc_pages.py  # 9 个型钢截面计算器
 python tools/build_radius_page.py      # 回转半径计算器
 python tools/build_steel_pages.py      # 3 张型钢规格表
+python tools/build_steel_db_pages.py   # 型材数据库页 + 钢材重量速查页
+python tools/build_teaching_pages.py   # 几何构造分析 / 影响线教学页
+python tools/export_steel_csv.py       # 导出 data/steel-database.csv
 python tools/build_site_index.py       # 首页全站索引
 python tools/postbuild.py              # 后处理：依据区块 / 删子页索引 / 删 keywords
 python tools/gen_sitemap.py            # sitemap.xml
@@ -213,7 +255,7 @@ python tools/notify_indexnow.py --send    # 向 https://api.indexnow.org/indexno
 
 ## 数据来源与免责
 
-- 型钢截面数据依据 **GB/T 11263—2024《热轧 H 型钢和剖分 T 型钢》**整理，共 889 行规格；已逐行校验物理一致性（`A × 0.785 ≈ 理论重量`、`i = √(I/A)`、`W = I/(H/2)`）。
+- 型钢截面数据依据 **GB/T 11263—2024《热轧 H 型钢和剖分 T 型钢》**、**GB/T 706—2016** 等现行标准整理：标准表原文 939 行，其余 2725 行按国标公称尺寸理论计算，共 **3664 行 / 25 类**（见 [`data/steel-database.csv`](data/steel-database.csv)）；标准表数据已逐行校验物理一致性（`A × 0.785 ≈ 理论重量`、`i = √(I/A)`、`W = I/(H/2)`）。
 - 钢材理论重量按密度 **7.85 g/cm³** 计算；其他材料密度取常用工程推荐值。
 - 本站计算结果供方案比选、估算与校核参考。**正式设计文件、施工图与报审计算书，请以现行规范原文及注册工程师复核结果为准。**
 
@@ -228,4 +270,8 @@ python tools/notify_indexnow.py --send    # 向 https://api.indexnow.org/indexno
 
 <p align="center">
   <a href="https://engcalculator.work/"><b>🌐 立即使用 · engcalculator.work</b></a>
+  ·
+  <a href="https://engcalculator.work/materials/steel-database/"><b>📊 在线查型材数据库</b></a>
+  ·
+  <a href="data/steel-database.csv"><b>⬇ 下载 3664 行 CSV</b></a>
 </p>
